@@ -6,6 +6,7 @@
 <title>الجامعة الحرة للتعليم · المكتب الإقليمي بتاونات</title>
 <meta name="description" content="الموقع الرسمي للمكتب الإقليمي للجامعة الحرة للتعليم بتاونات (الاتحاد العام للشغالين بالمغرب): بلاغات، تقارير، أنشطة وخدمات المنخرطين. Site du bureau provincial de la FAE-UGTM à Taounate.">
 <meta name="theme-color" content="#7A1145">
+<script>try{var t=localStorage.getItem('fae-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -643,6 +644,10 @@ html.big{font-size:18px}html.big body{font-size:18px}
 .a11y{border:1px solid color-mix(in srgb,currentColor 35%,transparent);background:transparent;color:inherit;font:700 .85rem var(--ff-body);border-radius:999px;padding:.25rem .7rem;cursor:pointer;margin-inline-end:.5rem}
 .a11y[aria-pressed="true"]{background:var(--gold);color:#1B1406;border-color:var(--gold)}
 .util-r{display:flex;align-items:center;gap:.3rem}
+.a11y.thm{display:inline-grid;place-items:center;padding:.3rem .5rem;line-height:0}
+.thm .i-sun{display:none}
+:root[data-theme="dark"] .thm .i-sun{display:block}:root[data-theme="dark"] .thm .i-moon{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .thm .i-sun{display:block}:root:not([data-theme="light"]) .thm .i-moon{display:none}}
 .ph-tag{display:inline-block;font-size:.68rem;font-weight:700;padding:.1rem .55rem;border-radius:999px;background:color-mix(in srgb,var(--gold) 25%,transparent);color:color-mix(in srgb,var(--gold) 45%,var(--ink));vertical-align:middle;letter-spacing:0}
 .svc-band .ph-tag{color:var(--gold)}
 .svc-tabs{margin-bottom:1.6rem;background:color-mix(in srgb,var(--on-green) 8%,transparent);border-color:color-mix(in srgb,var(--on-green) 15%,transparent)}
@@ -768,7 +773,7 @@ html.big{font-size:18px}html.big body{font-size:18px}
         <div class="t2"><span class="ar"><b>المكتب الإقليمي بتاونات</b> · الاتحاد العام للشغالين بالمغرب</span><span class="fr"><b>Bureau provincial de Taounate</b> · UGTM</span></div>
       </div>
     </a>
-    <div class="util-r"><button type="button" class="a11y" id="a11yBtn" aria-pressed="false" title="تكبير الخط / Agrandir le texte">A+</button><div class="lang" role="group" aria-label="Langue / اللغة">
+    <div class="util-r"><button type="button" class="a11y thm" id="themeBtn" aria-label="الوضع الليلي / Mode sombre" title="الوضع الليلي / Mode sombre"><svg class="i-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button type="button" class="a11y" id="a11yBtn" aria-pressed="false" title="تكبير الخط / Agrandir le texte">A+</button><div class="lang" role="group" aria-label="Langue / اللغة">
       <button type="button" id="btnAr" data-lang="ar" aria-pressed="true"><span class="lg-long">العربية</span><span class="lg-short">ع</span></button>
       <button type="button" id="btnFr" data-lang="fr" aria-pressed="false"><span class="lg-long">Français</span><span class="lg-short">FR</span></button>
     </div></div>
@@ -1627,6 +1632,14 @@ html.big{font-size:18px}html.big body{font-size:18px}
   (function(){var today=new Date().toISOString().slice(0,10);
     document.querySelectorAll('.ev-filter .chip').forEach(function(c){c.addEventListener('click',function(){document.querySelectorAll('.ev-filter .chip').forEach(function(x){x.setAttribute('aria-pressed',String(x===c))});var k=c.dataset.ev;document.querySelectorAll('#evs .ev').forEach(function(ev){ev.hidden=!(k==='all'||ev.classList.contains('ev-'+k))})})})})();
   /* larger text */
+  (function(){var b=document.getElementById('themeBtn'),mq=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)');
+    function isDark(){var t=root.getAttribute('data-theme');return t?t==='dark':!!(mq&&mq.matches)}
+    function sync(){var d=isDark();var l=root.lang==='ar'?(d?'الوضع النهاري':'الوضع الليلي'):(d?'Mode clair':'Mode sombre');b.title=l;b.setAttribute('aria-label',l)}
+    var saved='';try{saved=localStorage.getItem('fae-theme')||''}catch(e){} if(saved)root.setAttribute('data-theme',saved);
+    b.addEventListener('click',function(){var t=isDark()?'light':'dark';root.setAttribute('data-theme',t);try{localStorage.setItem('fae-theme',t)}catch(e){}sync()});
+    document.querySelectorAll('.lang button').forEach(function(x){x.addEventListener('click',sync)});
+    if(mq&&mq.addEventListener)mq.addEventListener('change',sync); sync();
+  })();
   (function(){var b=document.getElementById('a11yBtn');function set(on){root.classList.toggle('big',on);b.setAttribute('aria-pressed',String(on));try{localStorage.setItem('fae-big',on?'1':'')}catch(e){}}
     var s=false;try{s=localStorage.getItem('fae-big')==='1'}catch(e){}set(s);b.addEventListener('click',function(){set(!root.classList.contains('big'))})})();
   /* archive: open real PDFs in the viewer when a document has a file */
