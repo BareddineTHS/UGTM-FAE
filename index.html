@@ -1935,7 +1935,7 @@ form.f.art-f .or::before,form.f.art-f .or::after{content:"";flex:1;height:1px;ba
   function waLink(txt){return 'https://wa.me/'+waNum()+'?text='+encodeURIComponent(txt)}
 
   /* ----- 1. Urgent banner: switch on/off here ----- */
-  var ALERT={on:true, until:'2026-12-18', link:'#statements',
+  var ALERT={on:false, until:'2026-12-18', link:'#statements',
     ar:'مثال: إضراب إقليمي ووقفة احتجاجية أمام المديرية الإقليمية يوم 17 دجنبر. التفاصيل في البلاغات.',
     fr:'Exemple : grève provinciale et sit-in devant la direction le 17 décembre. Détails dans les communiqués.'};
   (function(){var el=document.getElementById('alert'),t=document.getElementById('alertT'),key='fae-alert-'+ALERT.until+ALERT.ar.length;
