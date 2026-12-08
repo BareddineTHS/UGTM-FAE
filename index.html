@@ -696,13 +696,6 @@ dialog.cdlg::backdrop{background:rgba(20,4,12,.72);backdrop-filter:blur(3px)}
 .trk-row .btn{padding:.5rem 1.1rem}
 .trk-box p{font-size:.8rem;opacity:.8;margin:.5rem 0 0}
 .lg-hours{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:0 0 1rem;padding:.7rem .9rem;border-radius:12px;background:color-mix(in srgb,var(--gold) 16%,transparent);font-weight:600;font-size:.9rem}
-.nextdl{display:flex;align-items:center;gap:1rem;margin-bottom:1rem;padding:1rem 1.2rem;border-radius:var(--r);background:linear-gradient(120deg,var(--green),var(--green-deep));color:var(--on-green);position:relative;overflow:hidden}
-.nextdl .nd-n{font-family:var(--ff-ar-display);font-size:2.6rem;line-height:1;color:var(--gold);font-variant-numeric:tabular-nums;min-width:3.2rem;text-align:center}
-.nextdl .nd-u{display:block;font-size:.75rem;color:var(--on-green-soft);text-align:center}
-.nextdl .nd-k{font-size:.75rem;color:var(--gold);font-weight:700;display:block}
-.nextdl .nd-t{font-weight:700;font-size:1.02rem;line-height:1.4}
-.ev-cd{display:inline-block;margin-inline-start:.4rem;font-size:.72rem;font-weight:700;padding:.1rem .55rem;border-radius:999px;background:color-mix(in srgb,var(--green) 12%,transparent);color:var(--green)}
-.ev-cd.soon{background:#B3261E;color:#fff}
 .ex-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem}
 .ex-c{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.1rem 1.2rem;border-top:4px solid var(--green-zel)}
 .ex-c h3{font-size:1.05rem;margin-bottom:.5rem}
@@ -725,12 +718,6 @@ dialog.cdlg::backdrop{background:rgba(20,4,12,.72);backdrop-filter:blur(3px)}
 .pl-bar div{display:flex;justify-content:space-between;font-size:.86rem;margin-bottom:.25rem}
 .pl-bar span.t{height:8px;border-radius:99px;background:var(--paper-2);display:block;overflow:hidden}
 .pl-bar span.t i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--green-zel));border-radius:99px}
-.office{margin-top:2.5rem;padding-top:1.8rem;border-top:1px solid var(--line)}
-.women{margin-top:1rem;display:flex;align-items:center;gap:1.1rem;flex-wrap:wrap;padding:1.1rem 1.3rem;border-radius:var(--r);background:color-mix(in srgb,var(--green) 6%,var(--card));border:1px solid var(--line);border-inline-start:5px solid var(--green-zel)}
-.women .w-ic{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:var(--gold);font-size:1.4rem;font-weight:700}
-.women>div:not(.w-ic){flex:1;min-width:220px}
-.women h3{font-size:1.08rem;margin-bottom:.25rem}
-.women p{font-size:.9rem;color:var(--ink-soft);margin:0;line-height:1.6}
 .notes{margin-top:2.2rem}
 .nt-row{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem}
 .nt{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:.9rem 1rem;border-top:4px solid var(--gold);font-size:.9rem;line-height:1.65}
@@ -740,7 +727,7 @@ dialog.cdlg::backdrop{background:rgba(20,4,12,.72);backdrop-filter:blur(3px)}
 .nt.taazi .nt-k{color:var(--ink-soft)}
 .inst{display:none}
 @media (max-width:960px){.off-grid,.nt-row{grid-template-columns:1fr 1fr}.poll{grid-template-columns:1fr}}
-@media (max-width:640px){.off-grid{grid-template-columns:1fr 1fr}.off.lead{grid-column:1/-1}.nt-row{grid-template-columns:1fr 1fr;gap:.6rem}.nt{aspect-ratio:1;display:flex;flex-direction:column;padding:.7rem .75rem;font-size:.8rem;line-height:1.55}.nt .nt-k{font-size:.7rem}.nt time{margin-top:auto;padding-top:.3rem;font-size:.68rem}.off{flex-direction:column;text-align:center;padding:.8rem .5rem}.off.lead{flex-direction:row;text-align:start}.mcard-box{flex-direction:column;align-items:flex-start}.mc-qr{width:92px;height:92px}.nextdl .nd-n{font-size:2.1rem}.svc-tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}.svc-tabs button{flex:none}}
+@media (max-width:640px){.off-grid{grid-template-columns:1fr 1fr}.off.lead{grid-column:1/-1}.nt-row{grid-template-columns:1fr 1fr;gap:.6rem}.nt{aspect-ratio:1;display:flex;flex-direction:column;padding:.7rem .75rem;font-size:.8rem;line-height:1.55}.nt .nt-k{font-size:.7rem}.nt time{margin-top:auto;padding-top:.3rem;font-size:.68rem}.off{flex-direction:column;text-align:center;padding:.8rem .5rem}.off.lead{flex-direction:row;text-align:start}.mcard-box{flex-direction:column;align-items:flex-start}.mc-qr{width:92px;height:92px}.svc-tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}.svc-tabs button{flex:none}}
 @media (hover:hover){.off,.ex-c,.nt{transition:transform .25s ease,box-shadow .25s ease}.off:hover,.ex-c:hover,.nt:hover{transform:translateY(-3px);box-shadow:0 14px 28px -18px color-mix(in srgb,var(--green) 55%,transparent)}}
 .mem-id{margin-top:.6rem;display:grid;gap:.3rem}
 .mem-id label{font-size:.82rem;font-weight:600}
@@ -794,19 +781,6 @@ html.big{font-size:18px}html.big body{font-size:18px}
 .acc-b ul{margin:0 0 .8rem;padding-inline-start:1.2rem;display:grid;gap:.35rem}
 .acc-l{display:flex;flex-wrap:wrap;gap:.4rem 1rem;align-items:center;font-size:.85rem}
 .acc-l a{color:var(--green-zel);font-weight:600;text-decoration:none}
-.agenda{background:var(--paper-2)}
-.ev-filter{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.2rem}
-.evs{list-style:none;margin:0;padding:0;display:grid;gap:.7rem}
-.ev{display:grid;grid-template-columns:86px 1fr;gap:1rem;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:.8rem;border-inline-start:5px solid var(--green-zel)}
-.ev-sit,.ev-strike{border-inline-start-color:var(--green)}
-.ev-dead{border-inline-start-color:var(--gold)}
-.ev-train{border-inline-start-color:var(--red)}
-.ev-d{text-align:center;background:var(--paper-2);border-radius:10px;padding:.4rem .2rem}
-.ev-d b{display:block;font-family:var(--ff-ar-display);font-size:1.7rem;line-height:1.1;color:var(--green);font-variant-numeric:tabular-nums}
-.ev-d span{font-size:.72rem;color:var(--ink-soft)}
-.ev-t{font-size:.72rem;font-weight:700;color:var(--green-zel)}
-.ev h3{font-size:1rem;margin-block:.1rem}
-.ev p{font-size:.84rem;color:var(--ink-soft)}
 .wa-ch{margin-top:1.4rem;display:flex;align-items:center;gap:1rem;padding:1rem 1.2rem;border-radius:var(--r);background:#E7F8EE;color:#0B3B22;text-decoration:none;border:1px solid #BDE8CF}
 .wa-ch svg{color:#1FA855;flex:none}
 .wa-ch span{flex:1;font-size:.86rem;color:#2E5B43}.wa-ch b{display:block;font-size:1rem;color:#0B3B22}
@@ -840,13 +814,11 @@ form.f.art-f .or::before,form.f.art-f .or::after{content:"";flex:1;height:1px;ba
 .rd .rd-meta{font-size:.85rem;color:#7a5566;margin:.2rem 0 1.2rem}
 .rd .rd-body p{margin:0 0 1rem}
 @media (max-width:960px){.art-w{grid-template-columns:1fr;gap:1.6rem}form.f.art-f{position:static}}
-@media (max-width:640px){form.f.art-f{grid-template-columns:1fr}.ev{grid-template-columns:70px 1fr}.wa-ch{flex-wrap:wrap}.wa-ch i{width:100%;text-align:center}.svc-tabs button{padding-inline:.6rem;font-size:.82rem}}
+@media (max-width:640px){form.f.art-f{grid-template-columns:1fr}.wa-ch{flex-wrap:wrap}.wa-ch i{width:100%;text-align:center}.svc-tabs button{padding-inline:.6rem;font-size:.82rem}}
 /* ===== hover animations (mouse only, respects reduced motion) ===== */
 @media (hover:hover) and (prefers-reduced-motion:no-preference){
-  .card,.rep,.dc,.sch,.pillar,.tc,.ev,.qa{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+  .card,.rep,.dc,.sch,.pillar,.tc,.qa{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
   .card:hover,.rep:hover,.dc:hover,.sch:hover,.pillar:hover,.tc:hover{transform:translateY(-4px);box-shadow:0 16px 32px -18px color-mix(in srgb,var(--green) 55%,transparent);border-color:color-mix(in srgb,var(--gold) 60%,var(--line))}
-  .ev:hover{transform:translateX(-4px);box-shadow:0 10px 24px -16px color-mix(in srgb,var(--green) 50%,transparent)}
-  html[dir="ltr"] .ev:hover{transform:translateX(4px)}
   .thumb .photo,.strip .ph .photo,.arch .photo{transition:transform .6s ease}
   .card:hover .thumb .photo,.strip figure:hover .photo{transform:scale(1.05)}
   .arch:hover .photo{transform:scale(1.03)}
@@ -895,7 +867,7 @@ form.f.art-f .or::before,form.f.art-f .or::after{content:"";flex:1;height:1px;ba
 
 
 
-<div class="alert" id="alert" hidden role="status"><div class="wrap"><span class="al-dot" aria-hidden="true"></span><span class="al-k"><span class="ar">عاجل</span><span class="fr">Urgent</span></span><a class="al-t" id="alertT" href="#agenda"></a><button type="button" class="al-x" id="alertX" aria-label="إغلاق / Fermer">×</button></div></div>
+<div class="alert" id="alert" hidden role="status"><div class="wrap"><span class="al-dot" aria-hidden="true"></span><span class="al-k"><span class="ar">عاجل</span><span class="fr">Urgent</span></span><a class="al-t" id="alertT" href="#statements"></a><button type="button" class="al-x" id="alertX" aria-label="إغلاق / Fermer">×</button></div></div>
 <header class="crest" id="top">
   <div class="wrap">
     <a class="brand" href="#top">
@@ -919,7 +891,6 @@ form.f.art-f .or::before,form.f.art-f .or::after{content:"";flex:1;height:1px;ba
       <li><a href="#top" class="on"><span class="ar">الرئيسية</span><span class="fr">Accueil</span></a></li>
       <li><a href="#about"><span class="ar">من نحن</span><span class="fr">Qui sommes-nous</span></a></li>
       <li><a href="#news"><span class="ar">الأنشطة</span><span class="fr">Activités</span></a></li>
-      <li><a href="#agenda"><span class="ar">الأجندة</span><span class="fr">Agenda</span></a></li>
       <li><a href="#statements"><span class="ar">البلاغات</span><span class="fr">Communiqués</span></a></li>
       <li><a href="#guide"><span class="ar">دليل الأستاذ</span><span class="fr">Guide</span></a></li>
       <li><a href="#voices"><span class="ar">صوت المنخرطين</span><span class="fr">Voix des adhérents</span></a></li>
@@ -979,13 +950,6 @@ form.f.art-f .or::before,form.f.art-f .or::after{content:"";flex:1;height:1px;ba
           <div class="pillar"><div class="n">٢</div><h3><span class="ar">الإنصات والتأطير</span><span class="fr">Écouter et encadrer</span></h3><p><span class="ar">استقبال المنخرطين ومواكبتهم في ملفاتهم.</span><span class="fr">Accueil et accompagnement des adhérents.</span></p></div>
           <div class="pillar"><div class="n">٣</div><h3><span class="ar">الحوار والترافع</span><span class="fr">Dialoguer et plaider</span></h3><p><span class="ar">تمثيل الشغيلة التعليمية لدى الإدارة.</span><span class="fr">Représenter le personnel auprès de l'administration.</span></p></div>
           <div class="pillar"><div class="n">٤</div><h3><span class="ar">الإعلام والشفافية</span><span class="fr">Informer en transparence</span></h3><p><span class="ar">نشر البلاغات والتقارير ومستجدات القطاع.</span><span class="fr">Publier communiqués, rapports et actualités.</span></p></div>
-        </div>
-      </div>
-      <div class="office">
-        <div class="women">
-          <div class="w-ic" aria-hidden="true">♀</div>
-          <div><h3><span class="ar">لجنة المرأة</span><span class="fr">Commission de la femme</span></h3><p><span class="ar">فضاء للأستاذات والإداريات: الإنصات لقضايا المرأة في المؤسسة التعليمية، الأمومة والرخص، الحماية من التحرش والعنف، وأنشطة 8 مارس.</span><span class="fr">Un espace pour les enseignantes et cadres : écoute, maternité et congés, protection contre le harcèlement et la violence, activités du 8 mars.</span></p></div>
-          <a class="btn btn-ink btn-sm" href="#services" data-tab="tabContact" data-slug="contact"><span class="ar">تواصلي مع اللجنة</span><span class="fr">Contacter la commission</span></a>
         </div>
       </div>
     </div>
@@ -1075,20 +1039,6 @@ form.f.art-f .or::before,form.f.art-f .or::after{content:"";flex:1;height:1px;ba
     </div>
   </section>
 
-  <section id="agenda" class="agenda">
-    <div class="wrap">
-      <div class="sec-head">
-        <div><div class="eyebrow"><span class="ar">الأجندة</span><span class="fr">Agenda</span></div><h2><span class="ar">المواعيد القادمة</span><span class="fr">Prochains rendez-vous</span></h2></div>
-        <p><span class="ar">اجتماعات، وقفات، إضرابات وآجال إدارية لا ينبغي تفويتها.</span><span class="fr">Réunions, sit-in, grèves et délais administratifs à ne pas manquer.</span> <span class="ph-tag"><span class="ar">محتوى مؤقت</span><span class="fr">Contenu provisoire</span></span></p>
-      </div>
-      <div class="ev-filter" role="group">
-        <button type="button" class="chip" data-ev="all" aria-pressed="true"><span class="ar">الكل</span><span class="fr">Tout</span></button><button type="button" class="chip" data-ev="meet" aria-pressed="false"><span class="ar">اجتماع</span><span class="fr">Réunion</span></button><button type="button" class="chip" data-ev="sit" aria-pressed="false"><span class="ar">وقفة</span><span class="fr">Sit-in</span></button><button type="button" class="chip" data-ev="dead" aria-pressed="false"><span class="ar">أجل</span><span class="fr">Délai</span></button><button type="button" class="chip" data-ev="train" aria-pressed="false"><span class="ar">تكوين</span><span class="fr">Formation</span></button><button type="button" class="chip" data-ev="strike" aria-pressed="false"><span class="ar">إضراب</span><span class="fr">Grève</span></button>
-      </div>
-      <div class="nextdl" id="nextdl" hidden><div><span class="nd-n" id="ndN">0</span><span class="nd-u" id="ndU"></span></div><div><span class="nd-k"><span class="ar">أقرب موعد</span><span class="fr">Prochaine échéance</span></span><div class="nd-t" id="ndT"></div></div></div>
-      <ol class="evs" id="evs"><li class="ev ev-meet" data-date="2026-12-12"><div class="ev-d"><b>12</b><span><span class="ar">دجنبر 2026</span><span class="fr">déc. 2026</span></span></div><div class="ev-b"><span class="ev-t"><span class="ar">اجتماع</span><span class="fr">Réunion</span></span><h3><span class="ar">اجتماع المكتب الإقليمي الموسع</span><span class="fr">Réunion élargie du bureau provincial</span></h3><p>📍 <span class="ar">مقر الاتحاد، تاونات</span><span class="fr">Siège de l'UGTM, Taounate</span></p></div></li><li class="ev ev-sit" data-date="2026-12-17"><div class="ev-d"><b>17</b><span><span class="ar">دجنبر 2026</span><span class="fr">déc. 2026</span></span></div><div class="ev-b"><span class="ev-t"><span class="ar">وقفة</span><span class="fr">Sit-in</span></span><h3><span class="ar">وقفة احتجاجية أمام المديرية الإقليمية</span><span class="fr">Sit-in devant la direction provinciale</span></h3><p>📍 <span class="ar">المديرية الإقليمية، تاونات</span><span class="fr">Direction provinciale, Taounate</span></p></div></li><li class="ev ev-dead" data-date="2026-12-26"><div class="ev-d"><b>26</b><span><span class="ar">دجنبر 2026</span><span class="fr">déc. 2026</span></span></div><div class="ev-b"><span class="ev-t"><span class="ar">أجل</span><span class="fr">Délai</span></span><h3><span class="ar">آخر أجل لإيداع طلبات الترقية بالاختيار</span><span class="fr">Date limite : promotion au choix</span></h3><p>📍 <span class="ar">عبر منصة الوزارة</span><span class="fr">Sur la plateforme du ministère</span></p></div></li><li class="ev ev-train" data-date="2027-01-08"><div class="ev-d"><b>8</b><span><span class="ar">يناير 2027</span><span class="fr">janv. 2027</span></span></div><div class="ev-b"><span class="ev-t"><span class="ar">تكوين</span><span class="fr">Formation</span></span><h3><span class="ar">يوم تكويني: المستجدات التشريعية</span><span class="fr">Formation : nouveautés réglementaires</span></h3><p>📍 <span class="ar">ثانوية نموذجية، غفساي</span><span class="fr">Lycée (exemple), Ghafsai</span></p></div></li><li class="ev ev-strike" data-date="2027-01-15"><div class="ev-d"><b>15</b><span><span class="ar">يناير 2027</span><span class="fr">janv. 2027</span></span></div><div class="ev-b"><span class="ev-t"><span class="ar">إضراب</span><span class="fr">Grève</span></span><h3><span class="ar">إضراب وطني (حسب قرار المكتب الوطني)</span><span class="fr">Grève nationale (selon le bureau national)</span></h3><p>📍 <span class="ar">كل المؤسسات</span><span class="fr">Tous les établissements</span></p></div></li></ol>
-      <a class="wa-ch" data-link="channel" href="https://whatsapp.com/channel/" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg><span><b><span class="ar">تابع قناتنا على واتساب</span><span class="fr">Suivez notre chaîne WhatsApp</span></b><span class="ar">توصّل بالمواعيد والبلاغات فور صدورها</span><span class="fr">Recevez rendez-vous et communiqués dès leur parution</span></span><i><span class="ar">متابعة</span><span class="fr">Suivre</span></i></a>
-    </div>
-  </section>
 
   <section class="stmt-band" id="statements">
     <div class="wrap">
@@ -1187,7 +1137,6 @@ form.f.art-f .or::before,form.f.art-f .or::after{content:"";flex:1;height:1px;ba
       <div id="pExam" role="tabpanel" aria-labelledby="tabExam" hidden>
         <p class="g-intro"><span class="ar">فضاء للتحضير لامتحانات الكفاءة المهنية والترقية، بتأطير من أساتذة مكوّنين.</span><span class="fr">Un espace pour préparer les examens d'aptitude professionnelle et de promotion, encadré par des formateurs.</span> <span class="ph-tag"><span class="ar">محتوى مؤقت</span><span class="fr">Contenu provisoire</span></span></p>
         <div class="ex-grid">
-          <div class="ex-c"><h3><span class="ar">📅 المواعيد</span><span class="fr">📅 Calendrier</span></h3><p><span class="ar">آجال التسجيل وتواريخ الاختبارات الكتابية والشفوية، مع عدّاد للأيام المتبقية.</span><span class="fr">Inscriptions et dates des épreuves, avec compte à rebours.</span></p><a class="btn btn-ink btn-sm" href="#agenda"><span class="ar">الأجندة</span><span class="fr">Agenda</span></a></div>
           <div class="ex-c"><h3><span class="ar">📝 مواضيع الدورات السابقة</span><span class="fr">📝 Sujets des sessions passées</span></h3><ul><li><span class="ar">الثقافة العامة والتشريع المدرسي</span><span class="fr">Culture générale et législation</span><span class="soonb"><span class="ar">قريبًا</span><span class="fr">bientôt</span></span></li><li><span class="ar">الديداكتيك وعلوم التربية</span><span class="fr">Didactique et sciences de l'éducation</span><span class="soonb"><span class="ar">قريبًا</span><span class="fr">bientôt</span></span></li><li><span class="ar">نماذج التصحيح وسلالم التنقيط</span><span class="fr">Corrigés et barèmes</span><span class="soonb"><span class="ar">قريبًا</span><span class="fr">bientôt</span></span></li></ul></div>
           <div class="ex-c"><h3><span class="ar">📚 لائحة المراجع</span><span class="fr">📚 Bibliographie</span></h3><ul><li><span class="ar">النظام الأساسي لموظفي قطاع التربية الوطنية</span><span class="fr">Statut des fonctionnaires de l'Éducation nationale</span></li><li><span class="ar">القانون الإطار 51.17</span><span class="fr">Loi-cadre 51.17</span></li><li><span class="ar">المذكرة المنظمة للامتحان (السنة الجارية)</span><span class="fr">Note organisant l'examen (année en cours)</span></li></ul></div>
           <div class="ex-c"><h3><span class="ar">🎓 حصص تحضيرية</span><span class="fr">🎓 Séances de préparation</span></h3><p><span class="ar">حصص جماعية لفائدة المنخرطين قبل كل دورة. سجّل اسمك لتتوصل بالبرنامج.</span><span class="fr">Séances collectives pour les adhérents avant chaque session. Inscrivez-vous pour recevoir le programme.</span></p><a class="btn btn-ink btn-sm" data-link="whatsapp" id="examWa" href="https://wa.me/212600000000" target="_blank" rel="noopener"><span class="ar">التسجيل عبر واتساب</span><span class="fr">S'inscrire via WhatsApp</span></a></div>
@@ -1964,9 +1913,6 @@ form.f.art-f .or::before,form.f.art-f .or::after{content:"";flex:1;height:1px;ba
     var h=location.hash.slice(1);if(SL[h])setTimeout(function(){go(SL[h],false)},60);
     window.addEventListener('hashchange',function(){var k=location.hash.slice(1);if(SL[k])go(SL[k],true)})})();
   document.querySelectorAll('a[href="#guide"]').forEach(function(a){if(/طعن|recours/i.test(a.textContent))a.addEventListener('click',function(){document.getElementById('tabDocs').click();dq.value='طعن';renderDocs()})});
-  /* agenda filter + hide past events */
-  (function(){var today=new Date().toISOString().slice(0,10);
-    document.querySelectorAll('.ev-filter .chip').forEach(function(c){c.addEventListener('click',function(){document.querySelectorAll('.ev-filter .chip').forEach(function(x){x.setAttribute('aria-pressed',String(x===c))});var k=c.dataset.ev;document.querySelectorAll('#evs .ev').forEach(function(ev){ev.hidden=!(k==='all'||ev.classList.contains('ev-'+k))})})})})();
   /* larger text */
   (function(){var b=document.getElementById('themeBtn'),mq=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)');
     function isDark(){var t=root.getAttribute('data-theme');return t?t==='dark':!!(mq&&mq.matches)}
@@ -1989,9 +1935,9 @@ form.f.art-f .or::before,form.f.art-f .or::after{content:"";flex:1;height:1px;ba
   function waLink(txt){return 'https://wa.me/'+waNum()+'?text='+encodeURIComponent(txt)}
 
   /* ----- 1. Urgent banner: switch on/off here ----- */
-  var ALERT={on:true, until:'2026-12-18', link:'#agenda',
-    ar:'مثال: إضراب إقليمي ووقفة احتجاجية أمام المديرية الإقليمية يوم 17 دجنبر. التفاصيل في الأجندة.',
-    fr:'Exemple : grève provinciale et sit-in devant la direction le 17 décembre. Détails dans l\'agenda.'};
+  var ALERT={on:true, until:'2026-12-18', link:'#statements',
+    ar:'مثال: إضراب إقليمي ووقفة احتجاجية أمام المديرية الإقليمية يوم 17 دجنبر. التفاصيل في البلاغات.',
+    fr:'Exemple : grève provinciale et sit-in devant la direction le 17 décembre. Détails dans les communiqués.'};
   (function(){var el=document.getElementById('alert'),t=document.getElementById('alertT'),key='fae-alert-'+ALERT.until+ALERT.ar.length;
     var today=new Date().toISOString().slice(0,10),hid=false;try{hid=sessionStorage.getItem(key)==='1'}catch(e){}
     function draw(){t.textContent=L(ALERT.ar,ALERT.fr);t.href=ALERT.link||'#'}
@@ -2070,21 +2016,6 @@ form.f.art-f .or::before,form.f.art-f .or::after{content:"";flex:1;height:1px;ba
       return '<input type="radio" name="date_souhaitee" id="ls'+j+'" value="'+v+'"'+((cur?cur===v:j===0)?' checked':'')+'><label for="ls'+j+'">'+lab+'</label>'}).join('')}
   slots();onLang(slots);
   wire('legalForm','legal','طلب استشارة قانونية');
-
-  /* ----- 5. Agenda countdowns ----- */
-  function cd(){var now=new Date();now.setHours(0,0,0,0);var best=null;
-    document.querySelectorAll('#evs .ev[data-date]').forEach(function(ev){var d=new Date(ev.dataset.date+'T00:00:00');var n=Math.round((d-now)/864e5);
-      var b=ev.querySelector('.ev-cd');if(!b){b=document.createElement('span');b.className='ev-cd';ev.querySelector('.ev-t').after(b)}
-      if(n<0){ev.classList.add('ev-past');ev.style.display='none';return}
-      b.textContent=n===0?L('اليوم','Aujourd\'hui'):n===1?L('غدًا','Demain'):L('بعد '+n+(n===2?' يومين':n<=10?' أيام':' يومًا'),'Dans '+n+' jours');
-      if(n===2&&root.lang==='ar')b.textContent='بعد يومين';
-      b.classList.toggle('soon',n<=3);
-      if(!best||n<best.n)best={n:n,ev:ev}});
-    var box=document.getElementById('nextdl');if(!best){box.hidden=true;return}
-    box.hidden=false;document.getElementById('ndN').textContent=best.n;
-    document.getElementById('ndU').textContent=best.n===1?L('يوم','jour'):L(best.n>=3&&best.n<=10?'أيام':'يومًا','jours');
-    var h=best.ev.querySelector('h3').cloneNode(true);document.getElementById('ndT').innerHTML='';document.getElementById('ndT').appendChild(h);h.style.cssText='font-size:inherit;margin:0'}
-  cd();onLang(cd);
 
   /* ----- 6. Members' poll ----- */
   var POLL={id:'2026-12', q:{ar:'ما هو الملف الذي تريد أن يعطيه المكتب الأولوية هذا الموسم؟',fr:'Quel dossier le bureau doit-il prioriser cette saison ?'},
