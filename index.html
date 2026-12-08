@@ -674,14 +674,6 @@ dialog.cdlg::backdrop{background:rgba(20,4,12,.72);backdrop-filter:blur(3px)}
 .pl-bar span.t{height:8px;border-radius:99px;background:var(--paper-2);display:block;overflow:hidden}
 .pl-bar span.t i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--green-zel));border-radius:99px}
 .office{margin-top:2.5rem;padding-top:1.8rem;border-top:1px solid var(--line)}
-.off-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem}
-.off{display:flex;align-items:center;gap:.75rem;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:.8rem .9rem}
-.off .av{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-family:var(--ff-ar-display);font-weight:700;font-size:1.1rem;color:var(--on-green);background:linear-gradient(135deg,var(--green),var(--green-zel));border:2px solid var(--gold)}
-.off.lead{grid-column:span 2;border-color:color-mix(in srgb,var(--gold) 60%,var(--line))}
-.off.lead .av{width:56px;height:56px;font-size:1.3rem}
-.off b{display:block;font-size:.93rem;line-height:1.35}
-.off span{font-size:.78rem;color:var(--ink-soft)}
-.off.ph b{color:var(--ink-soft);font-weight:600}
 .women{margin-top:1rem;display:flex;align-items:center;gap:1.1rem;flex-wrap:wrap;padding:1.1rem 1.3rem;border-radius:var(--r);background:color-mix(in srgb,var(--green) 6%,var(--card));border:1px solid var(--line);border-inline-start:5px solid var(--green-zel)}
 .women .w-ic{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:var(--gold);font-size:1.4rem;font-weight:700}
 .women>div:not(.w-ic){flex:1;min-width:220px}
@@ -926,8 +918,6 @@ html.big{font-size:18px}html.big body{font-size:18px}
         <div class="ach-row"><div class="ach-c"><span class="ach-y">2026</span><p><span class="ar">تسوية وضعية 37 أستاذًا جديدًا في التعويضات المتأخرة</span><span class="fr">Régularisation des indemnités de 37 nouveaux enseignants</span></p></div><div class="ach-c"><span class="ach-y">2026</span><p><span class="ar">إحداث لجنة مشتركة مع المديرية لتتبع الحركة المحلية</span><span class="fr">Commission conjointe de suivi du mouvement local</span></p></div><div class="ach-c"><span class="ach-y">2025</span><p><span class="ar">إصلاح السكن الوظيفي بثلاث فرعيات بدائرة غفساي</span><span class="fr">Réfection de logements de fonction dans 3 écoles satellites</span></p></div><div class="ach-c"><span class="ach-y">2025</span><p><span class="ar">تأطير أكثر من 200 منخرط في يومين تكوينيين</span><span class="fr">Plus de 200 adhérents formés en deux journées</span></p></div></div>
       </div>
       <div class="office">
-        <div class="ach-h"><h3><span class="ar">أعضاء المكتب الإقليمي</span><span class="fr">Les membres du bureau provincial</span></h3><span class="ph-tag"><span class="ar">محتوى مؤقت</span><span class="fr">Contenu provisoire</span></span></div>
-        <div class="off-grid" id="offGrid"></div>
         <div class="women">
           <div class="w-ic" aria-hidden="true">♀</div>
           <div><h3><span class="ar">لجنة المرأة</span><span class="fr">Commission de la femme</span></h3><p><span class="ar">فضاء للأستاذات والإداريات: الإنصات لقضايا المرأة في المؤسسة التعليمية، الأمومة والرخص، الحماية من التحرش والعنف، وأنشطة 8 مارس.</span><span class="fr">Un espace pour les enseignantes et cadres : écoute, maternité et congés, protection contre le harcèlement et la violence, activités du 8 mars.</span></p></div>
@@ -1937,15 +1927,6 @@ html.big{font-size:18px}html.big body{font-size:18px}
         else set('⚠️ انخراط غير مؤكد · ','⚠️ صرّح بأنه منخرط لكن الرقم/الهاتف غير مطابق للائحة: '+id+' / Non confirmé','سيتحقق المكتب من رقمك (تأكد من استعمال نفس رقم الهاتف المسجل عند الانخراط).','Le bureau vérifiera votre numéro (utilisez le téléphone donné à l\'adhésion).')})}
     box.addEventListener('change',upd);idIn.addEventListener('input',upd);if(ph)ph.addEventListener('input',upd);
     fm.addEventListener('reset',function(){setTimeout(upd,0)});onLang(upd);upd()});
-  /* ----- 7. Office members (names to be filled) ----- */
-  var OFFICE=[
-    {ar:'د. محمد كنوني',fr:'Dr Mohamed Guennouni',rar:'الكاتب الإقليمي',rfr:'Secrétaire provincial',lead:1},
-    {rar:'نائب الكاتب الإقليمي',rfr:'Secrétaire adjoint'},{rar:'أمين المال',rfr:'Trésorier'},{rar:'نائب أمين المال',rfr:'Trésorier adjoint'},
-    {rar:'المقرر',rfr:'Rapporteur'},{rar:'مستشار مكلف بالملفات',rfr:'Conseiller chargé des dossiers'},{rar:'مستشارة مكلفة بلجنة المرأة',rfr:'Conseillère, commission de la femme'}];
-  function office(){var l=root.lang;document.getElementById('offGrid').innerHTML=OFFICE.map(function(p){var nm=p[l]||p.ar,has=!!p.ar;
-    var ini=has?(p.ar.replace(/^د\.\s*/,'').trim().charAt(0)):'؟';
-    return '<div class="off'+(p.lead?' lead':'')+(has?'':' ph')+'"><span class="av" aria-hidden="true">'+ini+'</span><div><b>'+(has?esc(nm):L('الاسم يُضاف قريبًا','Nom à venir'))+'</b><span>'+esc(l==='ar'?p.rar:p.rfr)+'</span></div></div>'}).join('')}
-  office();onLang(office);
 
   /* ----- 8. Congratulations & condolences ----- */
   var NOTES=[
