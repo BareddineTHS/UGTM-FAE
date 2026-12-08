@@ -1545,7 +1545,7 @@ form.f.art-f .or::before,form.f.art-f .or::after{content:"";flex:1;height:1px;ba
   strip.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();strip.scrollBy({left:300,behavior:'smooth'})}if(e.key==='ArrowLeft'){e.preventDefault();strip.scrollBy({left:-300,behavior:'smooth'})}});
 
   /* Contact form → Formspree. Put the form ID (the part after formspree.io/f/) here. */
-  var FORMSPREE_ID='';window.FORMSPREE_ID=FORMSPREE_ID;
+  var FORMSPREE_ID='xjyrknan';  // تواصلwindow.FORMSPREE_ID=FORMSPREE_ID;
   var form=document.getElementById('form'), ok=document.getElementById('ok'), sendBtn=form.querySelector('button[type=submit]');
   function msg(ar,fr,bad){ok.textContent=root.lang==='ar'?ar:fr;ok.style.background=bad?'color-mix(in srgb,var(--red) 14%,transparent)':'';ok.style.color=bad?'var(--red)':'';ok.hidden=false}
   form.addEventListener('submit',function(e){
@@ -1871,9 +1871,9 @@ form.f.art-f .or::before,form.f.art-f .or::after{content:"";flex:1;height:1px;ba
   LINKS.channel='https://whatsapp.com/channel/0029Vb9TmzhLNSa5LWgemf2R';   // رابط قناة الواتساب
   document.querySelectorAll('[data-link="channel"]').forEach(function(a){a.href=LINKS.channel});
   /* Membership + grievance forms → Formspree (same ID as the contact form, or set one per form) */
-  var FORMS={join:'',griev:'',legal:'',poll:''};
+  var FORMS={join:'xbgylnze',griev:'',legal:'',poll:''};  // join = انخراط; griev (شكاية سرية) has its own private form: never falls back to the contact form
   function mkRef(){var d=new Date(),p=function(n){return ('0'+n).slice(-2)};var c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r='';for(var i=0;i<4;i++)r+=c[Math.floor(Math.random()*c.length)];return 'FAE-'+String(d.getFullYear()).slice(2)+p(d.getMonth()+1)+p(d.getDate())+'-'+r}
-  function fsId(k){return FORMS[k]||(typeof FORMSPREE_ID!=='undefined'?FORMSPREE_ID:'')}
+  function fsId(k){if(k==='griev')return FORMS.griev;return FORMS[k]||(typeof FORMSPREE_ID!=='undefined'?FORMSPREE_ID:'')}
   function wire(id,key,subject){var fm=document.getElementById(id),okEl=fm.querySelector('.ok'),btn=fm.querySelector('button[type=submit]');
     function m(ar,fr,bad){okEl.textContent=root.lang==='ar'?ar:fr;okEl.classList.toggle('bad',!!bad);okEl.hidden=false}
     function addRef(r,demo){var sp=document.createElement('span');sp.className='ref';sp.textContent=(demo?L('رقم تتبع نموذجي: ','N° de suivi (exemple) : '):L('رقم التتبع: ','N° de suivi : '))+r;okEl.appendChild(sp);var w=document.createElement('a');w.className='trk';w.target='_blank';w.rel='noopener';w.href=waLink(L('السلام عليكم، أود تتبع طلبي رقم ','Bonjour, je souhaite suivre ma demande n° ')+r);w.textContent=L('تتبع طلبك عبر واتساب','Suivre via WhatsApp');okEl.appendChild(w)}
@@ -2096,7 +2096,7 @@ try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch(e
      Submissions go to Formspree: ARTICLE_FORM, or FORMSPREE_ID if left empty. */
   (function(){
     var ARTICLES=[];
-    var ARTICLE_FORM='';
+    var ARTICLE_FORM='xoewvgkl';  // مقالات
     var CATS={union:['شؤون نقابية','Affaires syndicales'],pedago:['تربية وبيداغوجيا','Pédagogie'],rights:['حقوق ومسار مهني','Droits et carrière'],field:['تجارب من الميدان','Expériences de terrain'],opinion:['رأي','Opinion'],other:['أخرى','Autre']};
     var root=document.documentElement;
     function L(a,f){return root.lang==='ar'?a:f}
