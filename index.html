@@ -1284,11 +1284,6 @@ form.f.art-f .or::before,form.f.art-f .or::after{content:"";flex:1;height:1px;ba
             <li><span class="ar">يتصل بك المكتب خلال 72 ساعة لطلب الوثائق اللازمة.</span><span class="fr">Le bureau vous rappelle sous 72 h pour les pièces utiles.</span></li>
             <li><span class="ar">يُرفع الملف إلى الإدارة ونُطلعك على كل مستجد إلى غاية الحل.</span><span class="fr">Le dossier est porté à l'administration ; vous êtes informé jusqu'à sa résolution.</span></li>
           </ol>
-          <div class="trk-box">
-            <label for="trkIn"><span class="ar">تتبع طلب سابق</span><span class="fr">Suivre une demande</span></label>
-            <div class="trk-row"><input id="trkIn" dir="ltr" autocomplete="off" placeholder="FAE-261207-AB12"><a class="btn btn-gold" id="trkGo" href="#" target="_blank" rel="noopener"><span class="ar">تتبع</span><span class="fr">Suivre</span></a></div>
-            <p><span class="ar">أدخل رقم التتبع الذي ظهر لك عند الإرسال، وسيصلك آخر مستجد في ملفك عبر واتساب.</span><span class="fr">Saisissez le numéro reçu à l'envoi ; le bureau vous répond sur WhatsApp.</span></p>
-          </div>
         </div>
         <form class="f" id="grievForm" novalidate>
           <h3><span class="ar">تقديم شكاية</span><span class="fr">Déposer une réclamation</span></h3>
@@ -1876,7 +1871,7 @@ form.f.art-f .or::before,form.f.art-f .or::after{content:"";flex:1;height:1px;ba
   function fsId(k){if(k==='griev')return FORMS.griev;return FORMS[k]||(typeof FORMSPREE_ID!=='undefined'?FORMSPREE_ID:'')}
   function wire(id,key,subject){var fm=document.getElementById(id),okEl=fm.querySelector('.ok'),btn=fm.querySelector('button[type=submit]');
     function m(ar,fr,bad){okEl.textContent=root.lang==='ar'?ar:fr;okEl.classList.toggle('bad',!!bad);okEl.hidden=false}
-    function addRef(r,demo){var sp=document.createElement('span');sp.className='ref';sp.textContent=(demo?L('رقم تتبع نموذجي: ','N° de suivi (exemple) : '):L('رقم التتبع: ','N° de suivi : '))+r;okEl.appendChild(sp);var w=document.createElement('a');w.className='trk';w.target='_blank';w.rel='noopener';w.href=waLink(L('السلام عليكم، أود تتبع طلبي رقم ','Bonjour, je souhaite suivre ma demande n° ')+r);w.textContent=L('تتبع طلبك عبر واتساب','Suivre via WhatsApp');okEl.appendChild(w)}
+    function addRef(r,demo){var sp=document.createElement('span');sp.className='ref';sp.textContent=(demo?L('رقم طلب نموذجي: ','N° de demande (exemple) : '):L('رقم الطلب: ','N° de demande : '))+r;okEl.appendChild(sp);var h=document.createElement('small');h.style.cssText='display:block;margin-top:.3rem;font-weight:500';h.textContent=L('احتفظ بهذا الرقم واذكره إذا تواصلت مع المكتب بخصوص طلبك.','Gardez ce numéro et citez-le si vous contactez le bureau.');okEl.appendChild(h)}
     fm.addEventListener('submit',function(e){e.preventDefault();
       var miss=[].slice.call(fm.querySelectorAll('[required]')).filter(function(x){return x.type==='checkbox'?!x.checked:!x.value.trim()});
       if(miss.length){miss[0].focus();m('المرجو ملء الخانات الإجبارية (*) والموافقة على الشروط.','Merci de remplir les champs obligatoires (*) et d\'accepter les conditions.',true);return}
@@ -1990,12 +1985,6 @@ form.f.art-f .or::before,form.f.art-f .or::after{content:"";flex:1;height:1px;ba
     else if(h==='#cartes'){admin()}}
   route();window.addEventListener('hashchange',route);
   document.getElementById('demoCard').addEventListener('click',function(){showCard(DEMO,true)});
-
-  /* ----- 3. Request tracking ----- */
-  (function(){var i=document.getElementById('trkIn'),a=document.getElementById('trkGo');
-    function upd(){var v=i.value.trim().toUpperCase();a.href=waLink(L('السلام عليكم، أود تتبع طلبي رقم ','Bonjour, je souhaite suivre ma demande n° ')+(v||'…'))}
-    i.addEventListener('input',upd);upd();onLang(upd);
-    a.addEventListener('click',function(e){if(!i.value.trim()){e.preventDefault();i.focus()}})})();
 
   /* ----- 4. Legal help: next 3 Wednesdays ----- */
   function slots(){var box=document.getElementById('lgSlots'),d=new Date(),out=[],k=0;d.setHours(12);
