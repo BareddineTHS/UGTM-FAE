@@ -482,6 +482,13 @@ html[lang="fr"] .vt-head h3{font-family:var(--ff-fr-display)}
 .g-tools input{padding-inline-start:2.6rem}
 .orgs{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.2rem}
 .docs{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.pager{display:flex;align-items:center;justify-content:center;gap:1rem;margin-top:1.2rem}
+.pager .pg-b{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:var(--card);color:var(--green);cursor:pointer;transition:background .2s,color .2s}
+.pager .pg-b:hover:not(:disabled){background:var(--green);color:var(--on-green)}
+.pager .pg-b:disabled{opacity:.35;cursor:default}
+html[dir="ltr"] .pager .pg-b svg{transform:scaleX(-1)}
+.pager .pg-n{font-weight:700;font-variant-numeric:tabular-nums;text-align:center;line-height:1.3;min-width:7rem}
+.pager .pg-n small{display:block;font-weight:500;font-size:.75rem;color:var(--ink-soft)}
 .dc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.1rem 1.2rem;display:flex;flex-direction:column;gap:.5rem;min-width:0}
 .dc .top{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
 .dc .org{font-size:.75rem;font-weight:700;color:var(--green-zel);letter-spacing:.02em}
@@ -1088,6 +1095,7 @@ form.f.art-f .or::before,form.f.art-f .or::after{content:"";flex:1;height:1px;ba
         </div>
         <div class="orgs" id="orgs" role="group"></div>
         <div class="docs" id="docs"></div>
+        <div class="pager" id="docsPg" hidden></div>
         <p class="g-note"><span class="ar">الوثائق التي تحمل علامة «محتوى مؤقت» نماذج للتوضيح، وستُعوَّض بالنسخ الرسمية المحيَّنة.</span><span class="fr">Les documents marqués « Contenu provisoire » sont des exemples, à remplacer par les versions officielles à jour.</span></p>
       </div>
 
@@ -1688,16 +1696,23 @@ form.f.art-f .or::before,form.f.art-f .or::after{content:"";flex:1;height:1px;ba
     {o:'adm',f:'PDF',ar:'طلب نسخة من الملف الإداري',fr:'Demande de copie du dossier administratif',dar:'حق الاطلاع على الملف الإداري الشخصي.',dfr:'Droit d\'accès à votre dossier personnel.'},
     {o:'adm',f:'PDF',ar:'طلب المشاركة في الحركة الانتقالية',fr:'Participation au mouvement',dar:'دليل مبسط لملء الطلب ومعايير التنقيط.',dfr:'Guide simplifié et critères de barème.'}
   ];
-  var org='all';
+  var org='all',dpage=0;
   var orgsEl=document.getElementById('orgs'),docsEl=document.getElementById('docs'),dq=document.getElementById('dq');
   function renderDocs(){var l=root.lang,q=norm(dq.value.trim());
     orgsEl.innerHTML=ORGS.map(function(o){return '<button type="button" class="chip" data-o="'+o[0]+'" aria-pressed="'+(o[0]===org)+'">'+(l==='ar'?o[1]:o[2])+'</button>'}).join('');
     var on={};ORGS.forEach(function(o){on[o[0]]=o});
     var res=DOCSG.filter(function(d){return (org==='all'||d.o===org)&&(!q||norm([d.ar,d.fr,d.dar,d.dfr,on[d.o][1],on[d.o][2]].join(' ')).indexOf(q)>=0)});
+    var per=window.matchMedia('(max-width:640px)').matches?6:9,pages=Math.max(1,Math.ceil(res.length/per));if(dpage>=pages)dpage=pages-1;if(dpage<0)dpage=0;var all=res;res=res.slice(dpage*per,dpage*per+per);
     docsEl.innerHTML=res.length?res.map(function(d){return '<article class="dc"><div class="top"><span class="org">'+(l==='ar'?on[d.o][1]:on[d.o][2])+'</span>'+(d.file?'':'<span class="ph-tag">'+(l==='ar'?'محتوى مؤقت':'Contenu provisoire')+'</span>')+'<span class="fmt">'+d.f+'</span></div><h3>'+esc(d[l])+'</h3><p>'+esc(l==='ar'?d.dar:d.dfr)+'</p><div class="ft"><span class="size">PDF · '+((d.kb||76)>=1024?((d.kb/1024).toFixed(1)+' MB'):((d.kb||76)+' KB'))+'</span><span class="btns"><button class="pv" type="button" data-preview="'+(d.file||'docs/modele.pdf')+'" data-title="'+esc(d[l])+'" data-fname="'+((d.file||'docs/modele.pdf').split('/').pop())+'"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>'+(l==='ar'?'معاينة':'Aperçu')+'</button><a class="dl" href="'+(d.file||'docs/modele.pdf')+'" download><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>'+(l==='ar'?'تحميل':'Télécharger')+'</a></span></div></article>'}).join(''):'<div class="arc-empty">'+(l==='ar'?'لا توجد وثيقة بهذا الاسم.':'Aucun document trouvé.')+'</div>';
+    var pg=document.getElementById('docsPg');if(all.length<=per){pg.hidden=true}else{pg.hidden=false;
+      pg.innerHTML='<button type="button" class="pg-b" data-pg="-1"'+(dpage===0?' disabled':'')+' aria-label="'+(l==='ar'?'السابق':'Précédent')+'"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>'+
+        '<span class="pg-n">'+(l==='ar'?'صفحة ':'Page ')+(dpage+1)+' / '+pages+'<small>'+all.length+(l==='ar'?' وثيقة':' documents')+'</small></span>'+
+        '<button type="button" class="pg-b" data-pg="1"'+(dpage>=pages-1?' disabled':'')+' aria-label="'+(l==='ar'?'التالي':'Suivant')+'"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>'}
   }
-  orgsEl.addEventListener('click',function(e){var b=e.target.closest('[data-o]');if(b){org=b.dataset.o;renderDocs()}});
-  dq.addEventListener('input',renderDocs);
+  orgsEl.addEventListener('click',function(e){var b=e.target.closest('[data-o]');if(b){org=b.dataset.o;dpage=0;renderDocs()}});
+  dq.addEventListener('input',function(){dpage=0;renderDocs()});
+  document.getElementById('docsPg').addEventListener('click',function(e){var b=e.target.closest('[data-pg]');if(!b||b.disabled)return;dpage+=+b.dataset.pg;renderDocs();var t=document.getElementById('orgs').getBoundingClientRect().top;if(t<0||t>innerHeight)document.getElementById('orgs').scrollIntoView({behavior:'smooth',block:'start'})});
+  window.matchMedia('(max-width:640px)').addEventListener('change',renderDocs);
 
   /* ===== Teacher guide: schools (real data; source: etenma.com directory of MEN codes, Facebook pages found online) ===== */
   var COMMUNES=[["تاونات", "Taounate"], ["قرية بامحمد", "Karia Ba Mohamed"], ["غفساي", "Ghafsai"], ["طهر السوق", "Tahar Souk"], ["تيسة", "Tissa"], ["بوشابل", "Bouchabel"], ["اجبابرة", "Jbabra"], ["سيدي العابد", "Sidi El Abed"], ["الولجة", "El Oulja"], ["مولاي عبد الكريم", "Moulay Abdelkrim"], ["بني سنوس", "Bni Snous"], ["مولاي بوشتى", "Moulay Bouchta"], ["المكانسة", "Mkansa"], ["الغوازي", "Ghouazi"], ["كلاز", "Galaz"], ["اورتزاغ", "Ourtzagh"], ["سيدي الحاج امحمد", "Sidi El Haj M'hamed"], ["الرتبة", "Rtiba"], ["البيبان", "Bibane"], ["ودكة", "Oudka"], ["سيدي يحيى بني زروال", "Sidi Yahya Bni Zeroual"], ["سيدي يحيى المخفي", "Sidi Mokhfi"], ["تمزكانة", "Timezgana"], ["كيسان", "Kissane"], ["تبودة", "Tabouda"], ["تافرانت", "Tafrant"], ["عين مديونة", "Ain Mediouna"], ["بني وليد", "Bni Oulid"], ["بوعادل", "Bouadel"], ["بوهودة", "Bouhouda"], ["الزريزر", "Zrizer"], ["الخلالفة", "Khlalfa"], ["ارغيوة", "Rghioua"], ["مزراوة", "Mezraoua"], ["تمضيت", "Tamedit"], ["بني ونجل تافراوت", "Bni Ounjel Tafraout"], ["فناسة باب الحيط", "Fennassa Bab El Hit"], ["البسابسا", "Bsabsa"], ["واد جمعة", "Oued Jemaa"], ["راس الواد", "Ras El Oued"], ["سيدي امحمد بن لحسن", "Sidi M'hamed Ben Lahcen"], ["عين معطوف", "Ain Maatouf"], ["عين عائشة", "Ain Aicha"], ["اولاد داود", "Ouled Daoud"], ["بوعروس", "Bouarous"], ["عين لكدح", "Ain Legdah"], ["اولاد عياد", "Ouled Ayad"], ["مساسة", "Messassa"], ["اوطا بوعبان", "Outa Bouabane"]];
@@ -1886,7 +1901,7 @@ form.f.art-f .or::before,form.f.art-f .or::after{content:"";flex:1;height:1px;ba
     document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-tab]');if(!a)return;e.preventDefault();go(a.dataset.tab,true);try{history.replaceState(null,'','#'+a.dataset.slug)}catch(_){}});
     var h=location.hash.slice(1);if(SL[h])setTimeout(function(){go(SL[h],false)},60);
     window.addEventListener('hashchange',function(){var k=location.hash.slice(1);if(SL[k])go(SL[k],true)})})();
-  document.querySelectorAll('a[href="#guide"]').forEach(function(a){if(/طعن|recours/i.test(a.textContent))a.addEventListener('click',function(){document.getElementById('tabDocs').click();dq.value='طعن';renderDocs()})});
+  document.querySelectorAll('a[href="#guide"]').forEach(function(a){if(/طعن|recours/i.test(a.textContent))a.addEventListener('click',function(){document.getElementById('tabDocs').click();dq.value='طعن';dq.dispatchEvent(new Event('input'))})});
   /* larger text */
   (function(){var b=document.getElementById('themeBtn'),mq=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)');
     function isDark(){var t=root.getAttribute('data-theme');return t?t==='dark':!!(mq&&mq.matches)}
