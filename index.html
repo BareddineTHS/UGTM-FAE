@@ -856,6 +856,8 @@ html.big{font-size:18px}html.big body{font-size:18px}
 }
 
 .v-pg{display:block;margin:0 auto 14px;box-shadow:0 2px 10px rgba(0,0,0,.12);background:#fff}
+.cur-grid .dc .thumb{display:block;width:100%;aspect-ratio:1200/849;object-fit:cover;border-radius:8px;margin:-.2rem 0 .6rem;border:1px solid rgb(0 0 0 / .08);cursor:pointer;background:#f6eef2}
+.cur-soon{grid-column:1/-1;text-align:center;padding:2.2rem 1rem;border:1.5px dashed rgb(122 17 69 / .3);border-radius:14px;color:var(--ink-soft)}.cur-soon b{display:block;color:#7A1145;font-size:1.15rem;margin-bottom:.3rem}
 </style>
 </head>
 <body>
@@ -1125,6 +1127,7 @@ html.big{font-size:18px}html.big body{font-size:18px}
         <div><div class="eyebrow"><span class="ar">دليل الأستاذ</span><span class="fr">Guide de l'enseignant</span></div><h2><span class="ar">وثائقك ومؤسسات الإقليم في مكان واحد</span><span class="fr">Vos documents et les écoles de la province, au même endroit</span></h2></div>
         <div class="tabs" role="tablist">
           <button type="button" role="tab" id="tabDocs" aria-selected="true" aria-controls="pDocs"><span class="ar">الوثائق الإدارية</span><span class="fr">Documents administratifs</span></button>
+          <button type="button" role="tab" id="tabCur" aria-selected="false" aria-controls="pCur"><span class="ar">المقررات الدراسية</span><span class="fr">Programmes scolaires</span></button>
           <button type="button" role="tab" id="tabSch" aria-selected="false" aria-controls="pSch"><span class="ar">المؤسسات التعليمية</span><span class="fr">Établissements</span></button>
           <button type="button" role="tab" id="tabExam" aria-selected="false" aria-controls="pExam"><span class="ar">الامتحان المهني</span><span class="fr">Examen professionnel</span></button>
         </div>
@@ -1137,6 +1140,12 @@ html.big{font-size:18px}html.big body{font-size:18px}
         <div class="orgs" id="orgs" role="group"></div>
         <div class="docs" id="docs"></div>
         <p class="g-note"><span class="ar">الوثائق التي تحمل علامة «محتوى مؤقت» نماذج للتوضيح، وستُعوَّض بالنسخ الرسمية المحيَّنة.</span><span class="fr">Les documents marqués « Contenu provisoire » sont des exemples, à remplacer par les versions officielles à jour.</span></p>
+      </div>
+
+      <div id="pCur" role="tabpanel" aria-labelledby="tabCur" hidden>
+        <p class="g-intro"><span class="ar">دروس ووثائق المقررات الدراسية حسب السلك، للمعاينة والتحميل المباشر.</span><span class="fr">Cours et supports des programmes par cycle, à consulter et télécharger.</span></p>
+        <div class="orgs" id="curCy" role="group" aria-label="cycle"></div>
+        <div class="docs cur-grid" id="curList"></div>
       </div>
 
       <div id="pSch" role="tabpanel" aria-labelledby="tabSch" hidden>
@@ -1751,6 +1760,27 @@ html.big{font-size:18px}html.big body{font-size:18px}
   document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',renderGuide)});
   renderGuide();
 
+  /* ===== Teacher guide: المقررات الدراسية (curricula). Add items to CUR: cy = l (lycée) | c (collège) | p (primaire, مدارس الريادة). Each PDF also needs page images + a PDF_PAGES entry. ===== */
+  var CURCY=[['p','الابتدائي (مدارس الريادة)','Primaire (écoles pionnières)'],['c','الثانوي الإعدادي','Collège'],['l','الثانوي التأهيلي','Lycée']];
+  var CUR=[
+    {cy:'p',file:'docs/دروس الرياضيات مع الخرائط الذهنية - المستوى الأول.pdf',kb:4175,sub:['الرياضيات','Mathématiques'],ar:'المستوى الأول: دروس الرياضيات مع الخرائط الذهنية',fr:'1re année : cours de mathématiques avec cartes mentales',dar:'منهاج الرياضيات المنقح، كل الوحدات والدروس مع خريطة ذهنية لكل درس.',dfr:'Programme révisé : toutes les unités et leçons, une carte mentale par leçon.'},
+    {cy:'p',file:'docs/دروس الرياضيات مع الخرائط الذهنية - المستوى الثاني.pdf',kb:4692,sub:['الرياضيات','Mathématiques'],ar:'المستوى الثاني: دروس الرياضيات مع الخرائط الذهنية',fr:'2e année : cours de mathématiques avec cartes mentales',dar:'منهاج الرياضيات المنقح، كل الوحدات والدروس مع خريطة ذهنية لكل درس.',dfr:'Programme révisé : toutes les unités et leçons, une carte mentale par leçon.'},
+    {cy:'p',file:'docs/دروس الرياضيات مع الخرائط الذهنية - المستوى الثالث.pdf',kb:4484,sub:['الرياضيات','Mathématiques'],ar:'المستوى الثالث: دروس الرياضيات مع الخرائط الذهنية',fr:'3e année : cours de mathématiques avec cartes mentales',dar:'منهاج الرياضيات المنقح، كل الوحدات والدروس مع خريطة ذهنية لكل درس.',dfr:'Programme révisé : toutes les unités et leçons, une carte mentale par leçon.'},
+    {cy:'p',file:'docs/دروس الرياضيات مع الخرائط الذهنية - المستوى الرابع.pdf',kb:4706,sub:['الرياضيات','Mathématiques'],ar:'المستوى الرابع: دروس الرياضيات مع الخرائط الذهنية',fr:'4e année : cours de mathématiques avec cartes mentales',dar:'منهاج الرياضيات المنقح، كل الوحدات والدروس مع خريطة ذهنية لكل درس.',dfr:'Programme révisé : toutes les unités et leçons, une carte mentale par leçon.'},
+    {cy:'p',file:'docs/دروس الرياضيات مع الخرائط الذهنية - المستوى الخامس.pdf',kb:4520,sub:['الرياضيات','Mathématiques'],ar:'المستوى الخامس: دروس الرياضيات مع الخرائط الذهنية',fr:'5e année : cours de mathématiques avec cartes mentales',dar:'منهاج الرياضيات المنقح، كل الوحدات والدروس مع خريطة ذهنية لكل درس.',dfr:'Programme révisé : toutes les unités et leçons, une carte mentale par leçon.'},
+    {cy:'p',file:'docs/دروس الرياضيات مع الخرائط الذهنية - المستوى السادس.pdf',kb:4832,sub:['الرياضيات','Mathématiques'],ar:'المستوى السادس: دروس الرياضيات مع الخرائط الذهنية',fr:'6e année : cours de mathématiques avec cartes mentales',dar:'منهاج الرياضيات المنقح، كل الوحدات والدروس مع خريطة ذهنية لكل درس.',dfr:'Programme révisé : toutes les unités et leçons, une carte mentale par leçon.'}
+  ];
+  var curCy='p',curCyEl=document.getElementById('curCy'),curList=document.getElementById('curList');
+  function renderCur(){if(!curList)return;var l=root.lang,ar=l==='ar';
+    curCyEl.innerHTML=CURCY.map(function(c){var n=CUR.filter(function(x){return x.cy===c[0]}).length;return '<button type="button" class="chip" data-cy="'+c[0]+'" aria-pressed="'+(c[0]===curCy)+'">'+(ar?c[1]:c[2])+(n?' ('+n+')':'')+'</button>'}).join('');
+    var res=CUR.filter(function(x){return x.cy===curCy});
+    curList.innerHTML=res.length?res.map(function(d){var fn=d.file.split('/').pop(),th='docs/pages/'+fn.replace(/\.pdf$/,'')+' - صفحة 1.jpg',sz=d.kb>=1024?(d.kb/1024).toFixed(1)+' MB':d.kb+' KB';
+      return '<article class="dc"><img class="thumb" loading="lazy" src="'+encodeURI(th)+'" alt="" data-preview="'+d.file+'" data-title="'+esc(d[l])+'" data-fname="'+fn+'"><div class="top"><span class="org">'+(ar?d.sub[0]:d.sub[1])+'</span><span class="fmt">PDF</span></div><h3>'+esc(d[l])+'</h3><p>'+esc(ar?d.dar:d.dfr)+'</p><div class="ft"><span class="size">PDF · '+sz+'</span><span class="btns"><button class="pv" type="button" data-preview="'+d.file+'" data-title="'+esc(d[l])+'" data-fname="'+fn+'"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>'+(ar?'معاينة':'Aperçu')+'</button><a class="dl" href="'+d.file+'" download><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>'+(ar?'تحميل':'Télécharger')+'</a></span></div></article>'}).join('')
+      :'<div class="cur-soon"><b>'+(ar?'قريبًا':'Bientôt')+'</b>'+(ar?'ستُضاف مقررات هذا السلك قريبًا.':'Les programmes de ce cycle seront ajoutés prochainement.')+'</div>';
+  }
+  if(curCyEl){curCyEl.addEventListener('click',function(e){var b=e.target.closest('[data-cy]');if(b){curCy=b.dataset.cy;renderCur()}});
+    document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',renderCur)});renderCur()}
+
   /* ===== Document viewer (in-page) + direct download ===== */
   var PDFJS='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
   var pdfReady=null;
@@ -1759,7 +1789,7 @@ html.big{font-size:18px}html.big body{font-size:18px}
     add(PDFJS+'pdf.min.js',function(){add(PDFJS+'pdf.worker.min.js',function(){try{window.pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS+'pdf.worker.min.js'}catch(e){}res(window.pdfjsLib)})})});return pdfReady}
   var viewer=document.getElementById('viewer'),vBody=document.getElementById('vBody'),vTitle=document.getElementById('vTitle'),vDl=document.getElementById('vDl'),vToken=0;
   /* Pre-rendered page images (docs/pages/<name> - صفحة N.jpg): pdf.js breaks Arabic text, so every PDF gets page images. Map = PDF path -> number of pages. */
-  var PDF_PAGES={"docs/attestation-travail.pdf": 1, "docs/conge-administratif.pdf": 1, "docs/modele.pdf": 1, "docs/استمارة الحصول على بطائق الانخراط - مؤسسة محمد السادس.pdf": 1, "docs/استمارة طلب تغيير العنوان - CNOPS.pdf": 1, "docs/استمارة معلومات حول المؤمن وذوي حقوقه - CNOPS.pdf": 1, "docs/انخراط المتقاعدين - مؤسسة محمد السادس.pdf": 3, "docs/انخراط الملحقين - مؤسسة محمد السادس.pdf": 3, "docs/انخراط ذوي الحقوق - مؤسسة محمد السادس.pdf": 3, "docs/دليل الخدمات الاجتماعية لمؤسسة محمد السادس - نونبر 2026.pdf": 9, "docs/طلب الانخراط في التعاضدية العامة للتربية الوطنية - القطاع التكميلي.pdf": 3, "docs/طلب التحمل - الأدوية - CNOPS.pdf": 1, "docs/ملف طلب التحمل - الاستشفاء والعمليات بالقطاع الخاص - CNOPS.pdf": 1, "docs/ورقة العلاجات المتعلقة بالأسنان - CNOPS.pdf": 2, "docs/ورقة العلاجات المتعلقة بالمرض - CNOPS.pdf": 2};
+  var PDF_PAGES={"docs/attestation-travail.pdf": 1, "docs/conge-administratif.pdf": 1, "docs/modele.pdf": 1, "docs/استمارة الحصول على بطائق الانخراط - مؤسسة محمد السادس.pdf": 1, "docs/استمارة طلب تغيير العنوان - CNOPS.pdf": 1, "docs/استمارة معلومات حول المؤمن وذوي حقوقه - CNOPS.pdf": 1, "docs/انخراط المتقاعدين - مؤسسة محمد السادس.pdf": 3, "docs/انخراط الملحقين - مؤسسة محمد السادس.pdf": 3, "docs/انخراط ذوي الحقوق - مؤسسة محمد السادس.pdf": 3, "docs/دروس الرياضيات مع الخرائط الذهنية - المستوى الأول.pdf": 30, "docs/دروس الرياضيات مع الخرائط الذهنية - المستوى الثالث.pdf": 32, "docs/دروس الرياضيات مع الخرائط الذهنية - المستوى الثاني.pdf": 34, "docs/دروس الرياضيات مع الخرائط الذهنية - المستوى الخامس.pdf": 32, "docs/دروس الرياضيات مع الخرائط الذهنية - المستوى الرابع.pdf": 34, "docs/دروس الرياضيات مع الخرائط الذهنية - المستوى السادس.pdf": 34, "docs/دليل الخدمات الاجتماعية لمؤسسة محمد السادس - نونبر 2026.pdf": 9, "docs/طلب الانخراط في التعاضدية العامة للتربية الوطنية - القطاع التكميلي.pdf": 3, "docs/طلب التحمل - الأدوية - CNOPS.pdf": 1, "docs/ملف طلب التحمل - الاستشفاء والعمليات بالقطاع الخاص - CNOPS.pdf": 1, "docs/ورقة العلاجات المتعلقة بالأسنان - CNOPS.pdf": 2, "docs/ورقة العلاجات المتعلقة بالمرض - CNOPS.pdf": 2};
   function openDoc(url,title,fname){
     var tok=++vToken;vDl.hidden=false;vTitle.textContent=title;vDl.href=url;vDl.setAttribute('download',fname);
     var np=PDF_PAGES[url];
@@ -1875,7 +1905,7 @@ html.big{font-size:18px}html.big body{font-size:18px}
   /* generic tabs */
   function tabset(pairs){pairs.forEach(function(p){var b=document.getElementById(p[0]);if(!b)return;b.addEventListener('click',function(){pairs.forEach(function(x){var on=x===p;var bx=document.getElementById(x[0]);if(!bx)return;bx.setAttribute('aria-selected',String(on));document.getElementById(x[1]).hidden=!on})})})}
   tabset([['tabJoin','pJoin'],['tabGriev','pGriev'],['tabLegal','pLegal'],['tabContact','pContact']]);
-  tabset([['tabDocs','pDocs'],['tabSch','pSch'],['tabExam','pExam']]);
+  tabset([['tabDocs','pDocs'],['tabCur','pCur'],['tabSch','pSch'],['tabExam','pExam']]);
   tabset([['tabStm','pStm'],['tabRep','pRep']]);
   /* links that open a specific services tab and jump to its form */
   (function(){var SL={adhesion:'tabJoin',chikaya:'tabGriev',istichara:'tabLegal',contact:'tabContact'};
