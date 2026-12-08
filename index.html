@@ -238,6 +238,28 @@ html[lang="fr"] .quote{font-family:var(--ff-fr-display)}
 .pill.m{background:color-mix(in srgb,var(--green-zel) 16%,transparent);color:var(--green-zel)}
 .stmt .act{display:flex;gap:.8rem;align-items:center}
 .lnk{background:none;border:0;color:var(--green-zel);font:600 .88rem var(--ff-body);cursor:pointer;padding:.3rem 0;white-space:nowrap}
+/* reportages (sub-tab of statements) */
+.st-tabs{margin-bottom:1.4rem}
+.reps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.rpg{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;scroll-margin-top:110px}
+.rpg .rcv{aspect-ratio:16/10;background:repeating-linear-gradient(45deg,var(--green) 0 12px,var(--green-zel) 12px 24px);position:relative;overflow:hidden}
+.rpg .rcv img{width:100%;height:100%;object-fit:cover;display:block}
+.rpg .rcv .rn{position:absolute;inset-inline-start:.6rem;bottom:.6rem;background:rgba(0,0,0,.6);color:#fff;font-size:.78rem;padding:.2rem .6rem;border-radius:999px}
+.rpg .rbd{padding:1.1rem 1.2rem 1.2rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.rpg .rmeta{font-size:.8rem;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.rpg h3{font-size:1.02rem}
+.rpg p{font-size:.88rem;color:var(--ink-soft);line-height:1.65;flex:1}
+.rpg .rft{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:.7rem}
+.rep-empty{border:2px dashed color-mix(in srgb,var(--green-zel) 35%,var(--line));border-radius:var(--r);padding:2.4rem 1.5rem;text-align:center;display:grid;justify-items:center;gap:.7rem;background:var(--paper)}
+.rep-empty .ri{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--gold) 22%,transparent);color:var(--green-zel)}
+.rep-empty h3{font-size:1.1rem}
+.rep-empty p{max-width:560px;color:var(--ink-soft);font-size:.92rem;line-height:1.75}
+.rd-ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:.6rem;margin-top:1rem}
+.rd-ph a{display:block;border-radius:10px;overflow:hidden;aspect-ratio:4/3}
+.rd-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.rd-cover{width:100%;border-radius:12px;margin:.6rem 0 1rem;display:block}
+@media (max-width:900px){.reps-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.reps-grid{grid-template-columns:1fr}}
 
 /* reports */
 .reps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
@@ -1012,10 +1034,25 @@ html.big{font-size:18px}html.big body{font-size:18px}
         <div><div class="eyebrow"><span class="ar">المواقف الرسمية</span><span class="fr">Positions officielles</span></div><h2><span class="ar">البلاغات والبيانات</span><span class="fr">Communiqués et déclarations</span></h2></div>
         <p><span class="ar">كل وثيقة مؤرّخة كما صدرت عن الجامعة الحرة للتعليم ومكتبها الإقليمي، ويمكن تحميلها بصيغة PDF.</span><span class="fr">Chaque document est daté tel qu'émis par la FAE et son bureau provincial, et disponible en PDF.</span></p>
       </div>
+      <div class="tabs st-tabs" role="tablist">
+        <button type="button" role="tab" id="tabStm" aria-selected="true" aria-controls="pStm"><span class="ar">البلاغات</span><span class="fr">Communiqués</span></button>
+        <button type="button" role="tab" id="tabRep" aria-selected="false" aria-controls="pRep"><span class="ar">ربورتاجات</span><span class="fr">Reportages</span></button>
+      </div>
+      <div id="pStm" role="tabpanel" aria-labelledby="tabStm">
       <div class="stmts">
         <div class="stmt" id="home-u1207"><div class="no"><b>UGTM</b><span>07.12.2026</span></div><div><h3><span class="ar">حول مستجدات اجتماع اللجنة التقنية مع وزارة التربية الوطنية</span><span class="fr">Point sur la réunion de la commission technique avec le ministère de l'Éducation nationale</span></h3><p><span class="ar">اجتماع 07 دجنبر 2026 بالرباط بحضور الكاتب العام للوزارة: 17 ملفا، منها النظام الأساسي لهيئة المبرزين، ساعات العمل، مدارس الريادة، المباريات الداخلية، ملف الدكاترة والترقيات.</span><span class="fr">Réunion du 07/12/2026 à Rabat avec le secrétaire général du ministère : 17 dossiers, dont le statut des agrégés, les horaires de travail, les écoles pionnières, les concours internes, le dossier des docteurs et les promotions.</span></p></div><div class="act"><span class="pill b"><span class="ar">بلاغ</span><span class="fr">Communiqué</span></span><button class="lnk" type="button" data-arcfile="docs/حول مستجدات اجتماع اللجنة التقنية مع وزارة التربية الوطنية.pdf" data-title="حول مستجدات اجتماع اللجنة التقنية مع وزارة التربية الوطنية">PDF ↓</button><span class="share"><a class="sh fb" href="#" target="_blank" rel="noopener" data-net="fb" data-doc="u1207" aria-label="مشاركة على فيسبوك"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.2-.6.6-.6z"/></svg></a><a class="sh wa" href="#" target="_blank" rel="noopener" data-net="wa" data-doc="u1207" aria-label="مشاركة على واتساب"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg></a></span></div></div>
       </div>
       <a class="see-all" href="#archive"><span class="ar">كل البلاغات في الأرشيف ←</span><span class="fr">Tous les communiqués dans les archives →</span></a>
+      </div>
+      <div id="pRep" role="tabpanel" aria-labelledby="tabRep" hidden>
+        <div class="reps-grid" id="repGrid"></div>
+        <div class="rep-empty" id="repEmpty" hidden>
+          <span class="ri" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>
+          <h3><span class="ar">الربورتاجات قريبًا</span><span class="fr">Reportages bientôt</span></h3>
+          <p><span class="ar">هنا ستُنشر تغطيات مصوّرة لأنشطة المكتب الإقليمي بتاونات: اللقاءات، الوقفات، الزيارات الميدانية للمؤسسات، والجموع العامة. لا توجد ربورتاجات منشورة بعد.</span><span class="fr">Ici seront publiés les reportages photo des activités du bureau provincial de Taounate : réunions, sit-in, visites d'établissements et assemblées générales. Aucun reportage publié pour le moment.</span></p>
+          <a class="btn btn-ink btn-sm" data-link="channel" href="https://whatsapp.com/channel/" target="_blank" rel="noopener"><span class="ar">تابع قناتنا ليصلك أول ربورتاج</span><span class="fr">Suivez notre chaîne pour le premier reportage</span></a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1628,7 +1665,7 @@ html.big{font-size:18px}html.big body{font-size:18px}
     add(PDFJS+'pdf.min.js',function(){add(PDFJS+'pdf.worker.min.js',function(){try{window.pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS+'pdf.worker.min.js'}catch(e){}res(window.pdfjsLib)})})});return pdfReady}
   var viewer=document.getElementById('viewer'),vBody=document.getElementById('vBody'),vTitle=document.getElementById('vTitle'),vDl=document.getElementById('vDl'),vToken=0;
   function openDoc(url,title,fname){
-    var tok=++vToken;vTitle.textContent=title;vDl.href=url;vDl.setAttribute('download',fname);
+    var tok=++vToken;vDl.hidden=false;vTitle.textContent=title;vDl.href=url;vDl.setAttribute('download',fname);
     vBody.innerHTML='<div class="v-load">'+(root.lang==='ar'?'جارٍ فتح الوثيقة…':'Ouverture du document…')+'</div>';
     if(viewer.showModal)viewer.showModal();else viewer.setAttribute('open','');
     loadPdfJs().then(function(lib){return lib.getDocument(url).promise}).then(function(pdf){
@@ -1642,13 +1679,50 @@ html.big{font-size:18px}html.big body{font-size:18px}
   }
 
   function openText(x){
-    var tok=++vToken,l=root.lang;vTitle.textContent=x.ar;vDl.href=x.file;vDl.setAttribute('download',x.file.split('/').pop());
+    var tok=++vToken,l=root.lang;vDl.hidden=false;vTitle.textContent=x.ar;vDl.href=x.file;vDl.setAttribute('download',x.file.split('/').pop());
     var em=(document.querySelector('.brand img')||{}).src||'';
     if(x.img){vBody.innerHTML='<img class="v-img" src="'+x.img+'" alt="'+esc(x.ar)+'">';vBody.scrollTop=0;if(viewer.showModal&&!viewer.open)viewer.showModal();else viewer.setAttribute('open','');return}
     vBody.innerHTML='<article class="rd" dir="rtl" lang="ar">'+(l==='fr'?'<div class="rd-note" dir="ltr" lang="fr">'+esc(x.fr)+'. '+esc(x.sfr)+' (Texte intégral en arabe ; PDF via « Télécharger ».)</div>':'')+'<div class="rd-org">'+(em?'<img src="'+em+'" alt="">':'')+'الجامعة الحرة للتعليم · UGTM</div><span class="rd-pl">بلاغ · '+esc(x.place||'')+'</span><h4>'+esc(x.ar)+'</h4>'+(x.intro||[]).map(function(t){return '<p>'+esc(t)+'</p>'}).join('')+'<ol>'+x.items.map(function(it,i){return '<li><b>'+(i+1)+'</b><div><h5>'+esc(it[0])+'</h5><p>'+esc(it[1])+'</p></div></li>'}).join('')+'</ol></article>';
     vBody.scrollTop=0;if(viewer.showModal&&!viewer.open)viewer.showModal();else viewer.setAttribute('open','');
   }
   document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-arcfile]');if(!b)return;var x=DOCS.filter(function(d){return d.file===b.dataset.arcfile&&d.items})[0];if(x){e.preventDefault();e.stopImmediatePropagation();openText(x)}},true);
+  /* ===== ربورتاجات (Reportages) =====
+     لإضافة ربورتاج: أضف عنصرا في أعلى المصفوفة، والصور في المجلد assets/reportages/
+     {id:'rp2612a', d:'2026-12-15', place:'تاونات', placeFr:'Taounate',
+      ar:'العنوان بالعربية', fr:'Titre en français',
+      sar:'ملخص قصير يظهر في البطاقة', sfr:'Résumé court',
+      cover:'assets/reportages/rp2612a-0.jpg',
+      photos:['assets/reportages/rp2612a-1.jpg','assets/reportages/rp2612a-2.jpg'],
+      txt:['الفقرة الأولى من نص الربورتاج','الفقرة الثانية'], txtFr:['Paragraphe 1 (facultatif)']}
+     ما دامت المصفوفة فارغة يظهر إشعار «الربورتاجات قريبًا». */
+  var REPORTAGES=[
+  ];
+  (function(){
+    var grid=document.getElementById('repGrid'),empty=document.getElementById('repEmpty');if(!grid)return;
+    function e2(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+    var list=REPORTAGES.slice().sort(function(a,b){return (b.d||'').localeCompare(a.d||'')});
+    function fd(d){var p=(d||'').split('-');return p.length===3?p[2]+'.'+p[1]+'.'+p[0]:''}
+    function render(){
+      var l=root.lang;empty.hidden=list.length>0;grid.hidden=!list.length;
+      grid.innerHTML=list.map(function(x){var n=(x.photos||[]).length+(x.cover?1:0);
+        return '<article class="rpg" id="rep-'+e2(x.id)+'"><div class="rcv">'+(x.cover?'<img loading="lazy" src="'+e2(x.cover)+'" alt="">':'')+(n?'<span class="rn">📷 '+n+(l==='ar'?' صورة':' photos')+'</span>':'')+'</div><div class="rbd"><span class="rmeta">'+fd(x.d)+' · '+e2(l==='fr'&&x.placeFr?x.placeFr:(x.place||''))+'</span><h3>'+e2(l==='fr'&&x.fr?x.fr:x.ar)+'</h3><p>'+e2(l==='fr'&&x.sfr?x.sfr:(x.sar||''))+'</p><div class="rft"><button class="lnk" type="button" data-rep="'+e2(x.id)+'">'+(l==='ar'?'قراءة الربورتاج ←':'Lire le reportage →')+'</button><span class="share"><a class="sh fb rsh" href="#" target="_blank" rel="noopener" data-net="fb" data-rep="'+e2(x.id)+'" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.2-.6.6-.6z"/></svg></a><a class="sh wa rsh" href="#" target="_blank" rel="noopener" data-net="wa" data-rep="'+e2(x.id)+'" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></a></span></div></div></article>'}).join('');
+    }
+    function byRep(id){return list.filter(function(x){return x.id===id})[0]}
+    function openRep(x){
+      ++vToken;var l=root.lang,fr=l==='fr'&&x.fr;vTitle.textContent=fr?x.fr:x.ar;vDl.hidden=true;
+      var tx=(fr&&x.txtFr&&x.txtFr.length)?x.txtFr:(x.txt||[]);
+      vBody.innerHTML='<article class="rd" dir="'+(fr?'ltr':'rtl')+'" lang="'+(fr?'fr':'ar')+'"><span class="rd-pl">'+(fr?'Reportage':'ربورتاج')+' · '+e2(fr&&x.placeFr?x.placeFr:(x.place||''))+' · '+fd(x.d)+'</span><h4>'+e2(fr?x.fr:x.ar)+'</h4>'+(x.cover?'<img class="rd-cover" src="'+e2(x.cover)+'" alt="">':'')+tx.map(function(t){return '<p>'+e2(t)+'</p>'}).join('')+((x.photos||[]).length?'<div class="rd-ph">'+x.photos.map(function(p){return '<a href="'+e2(p)+'" target="_blank" rel="noopener"><img loading="lazy" src="'+e2(p)+'" alt=""></a>'}).join('')+'</div>':'')+'</article>';
+      vBody.scrollTop=0;if(viewer.showModal&&!viewer.open)viewer.showModal();else viewer.setAttribute('open','');
+    }
+    document.addEventListener('click',function(e){
+      var s=e.target.closest&&e.target.closest('a.rsh');
+      if(s){var y=byRep(s.dataset.rep),u=location.href.split('#')[0]+'#rep-'+(y?y.id:''),t=y?((root.lang==='fr'&&y.fr?y.fr:y.ar)+' — '+(root.lang==='ar'?'الجامعة الحرة للتعليم بتاونات':'FAE Taounate')):document.title;s.href=s.dataset.net==='fb'?'https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(u):'https://wa.me/?text='+encodeURIComponent(t+'\n'+u);e.stopImmediatePropagation();return}
+      var b=e.target.closest&&e.target.closest('button[data-rep]');if(b){var x=byRep(b.dataset.rep);if(x)openRep(x)}
+    },true);
+    function fromHash(){var h=location.hash.slice(1);if(h!=='reportages'&&h.indexOf('rep-')!==0)return;var t=document.getElementById('tabRep');if(t)t.click();setTimeout(function(){var el=document.getElementById(h)||document.getElementById('statements');if(el)el.scrollIntoView({block:'start'});var x=byRep(h.slice(4));if(x)openRep(x)},80)}
+    document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',render)});
+    render();setTimeout(fromHash,30);window.addEventListener('hashchange',fromHash);
+  })();
   function closeDoc(){vToken++;if(viewer.close)viewer.close();else viewer.removeAttribute('open')}
   document.getElementById('vClose').addEventListener('click',closeDoc);
   viewer.addEventListener('click',function(e){if(e.target===viewer)closeDoc()});
@@ -1693,6 +1767,7 @@ html.big{font-size:18px}html.big body{font-size:18px}
   function tabset(pairs){pairs.forEach(function(p){var b=document.getElementById(p[0]);if(!b)return;b.addEventListener('click',function(){pairs.forEach(function(x){var on=x===p;var bx=document.getElementById(x[0]);if(!bx)return;bx.setAttribute('aria-selected',String(on));document.getElementById(x[1]).hidden=!on})})})}
   tabset([['tabJoin','pJoin'],['tabGriev','pGriev'],['tabLegal','pLegal'],['tabContact','pContact']]);
   tabset([['tabDocs','pDocs'],['tabSch','pSch'],['tabRights','pRights'],['tabExam','pExam']]);
+  tabset([['tabStm','pStm'],['tabRep','pRep']]);
   /* links that open a specific services tab and jump to its form */
   (function(){var SL={adhesion:'tabJoin',chikaya:'tabGriev',istichara:'tabLegal',contact:'tabContact'};
     function go(id,smooth){var b=document.getElementById(id);if(!b)return;b.click();var p=document.getElementById(b.getAttribute('aria-controls'));var f=p&&p.querySelector('form');(f||document.getElementById('services')).scrollIntoView({behavior:smooth?'smooth':'auto',block:'start'})}
