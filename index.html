@@ -593,7 +593,7 @@ a.dl{text-decoration:none}
 /* ===== round 6 ===== */
 .svc-band,.hero,.crest,.counter,.thumb,.sch .im{overflow:clip}
 main>section{scroll-margin-top:52px}
-#faq{min-height:calc(100vh - 200px)}
+#articles{min-height:calc(100vh - 200px)}
 @media (max-width:760px){main>section{scroll-margin-top:0}}
 /* compact first screen */
 @media (max-width:760px){
@@ -818,11 +818,36 @@ html.big{font-size:18px}html.big body{font-size:18px}
 .ach-c{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1rem 1.1rem;border-top:4px solid var(--gold)}
 .ach-y{font-family:var(--ff-ar-display);font-weight:800;color:var(--green-zel);font-variant-numeric:tabular-nums}
 .ach-c p{font-size:.9rem;color:var(--ink);line-height:1.6;margin-top:.3rem}
-.faq-w{display:grid;grid-template-columns:.8fr 1.6fr;gap:2.5rem;align-items:start}
-.faq h2{font-size:clamp(1.6rem,3.2vw,2.3rem);margin-block:.4rem .6rem}
-.faq p a{color:var(--green-zel);font-weight:600}
-@media (max-width:960px){.ach-row{grid-template-columns:1fr 1fr}.faq-w{grid-template-columns:1fr;gap:1.2rem}}
-@media (max-width:640px){.ach-row{grid-template-columns:1fr}.ev{grid-template-columns:70px 1fr}.wa-ch{flex-wrap:wrap}.wa-ch i{width:100%;text-align:center}.svc-tabs button{padding-inline:.6rem;font-size:.82rem}}
+.art-w{display:grid;grid-template-columns:1.55fr 1fr;gap:2rem;align-items:start}
+.art-tools{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+.art-tools input{flex:1 1 220px;font:inherit;font-size:.95rem;padding:.65rem .9rem;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.art-chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1.2rem}
+.art-list{display:grid;gap:1rem}
+.art-c{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.2rem 1.3rem;border-inline-start:4px solid var(--gold)}
+.art-c .ac-k{display:inline-block;font-size:.75rem;font-weight:700;color:var(--green-zel);background:color-mix(in srgb,var(--green-zel) 10%,transparent);padding:.2rem .7rem;border-radius:999px}
+.art-c h3{font-size:1.15rem;margin:.55rem 0 .35rem;line-height:1.5}
+.art-c p{font-size:.92rem;color:var(--ink-soft);line-height:1.7;margin:0}
+.art-c .ac-f{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem;margin-top:.9rem;font-size:.82rem;color:var(--ink-soft)}
+.art-c .ac-f b{color:var(--ink)}
+.art-c .ac-b{display:flex;gap:.5rem;align-items:center}
+.art-empty{background:var(--card);border:2px dashed color-mix(in srgb,var(--gold) 55%,var(--line));border-radius:var(--r);padding:2rem 1.4rem;text-align:center}
+.art-empty .ae-i{width:58px;height:58px;margin:0 auto .8rem;border-radius:50%;display:grid;place-items:center;background:var(--gold-soft);color:var(--green)}
+.art-empty h3{font-size:1.2rem;margin-bottom:.4rem}
+.art-empty p{color:var(--ink-soft);font-size:.92rem;max-width:44ch;margin:0 auto 1rem;line-height:1.7}
+.art-rules{margin-top:1.2rem;font-size:.85rem;color:var(--ink-soft);line-height:1.7;background:var(--paper-2);border-radius:12px;padding:1rem 1.2rem}
+.art-rules b{color:var(--ink)}
+.art-rules ul{margin:.4rem 0 0;padding-inline-start:1.2rem}
+form.f.art-f{grid-template-columns:1fr 1fr;border:1px solid var(--line);position:sticky;top:76px}
+form.f.art-f .f-sub{grid-column:1/-1;font-size:.86rem;color:var(--ink-soft);margin:-.5rem 0 0;line-height:1.6}
+form.f.art-f .hp{left:0;width:1px;height:1px;overflow:hidden;opacity:0;clip-path:inset(50%);pointer-events:none}
+form.f.art-f .hint{font-size:.76rem;color:var(--ink-soft)}
+form.f.art-f textarea#arTxt{min-height:180px}
+form.f.art-f .or{grid-column:1/-1;display:flex;align-items:center;gap:.7rem;font-size:.78rem;color:var(--ink-soft)}
+form.f.art-f .or::before,form.f.art-f .or::after{content:"";flex:1;height:1px;background:var(--line)}
+.rd .rd-meta{font-size:.85rem;color:#7a5566;margin:.2rem 0 1.2rem}
+.rd .rd-body p{margin:0 0 1rem}
+@media (max-width:960px){.ach-row{grid-template-columns:1fr 1fr}.art-w{grid-template-columns:1fr;gap:1.6rem}form.f.art-f{position:static}}
+@media (max-width:640px){form.f.art-f{grid-template-columns:1fr}.ach-row{grid-template-columns:1fr}.ev{grid-template-columns:70px 1fr}.wa-ch{flex-wrap:wrap}.wa-ch i{width:100%;text-align:center}.svc-tabs button{padding-inline:.6rem;font-size:.82rem}}
 /* ===== hover animations (mouse only, respects reduced motion) ===== */
 @media (hover:hover) and (prefers-reduced-motion:no-preference){
   .card,.rep,.dc,.sch,.ach-c,.pillar,.tc,.ev,.qa{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
@@ -906,7 +931,7 @@ html.big{font-size:18px}html.big body{font-size:18px}
       <li><a href="#guide"><span class="ar">دليل الأستاذ</span><span class="fr">Guide</span></a></li>
       <li><a href="#voices"><span class="ar">صوت المنخرطين</span><span class="fr">Voix des adhérents</span></a></li>
       <li><a href="#services" data-tab="tabJoin" data-slug="adhesion"><span class="ar">الانخراط والشكايات</span><span class="fr">Adhésion & réclamations</span></a></li>
-      <li><a href="#faq"><span class="ar">أسئلة شائعة</span><span class="fr">FAQ</span></a></li>
+      <li><a href="#articles"><span class="ar">مقالات</span><span class="fr">Articles</span></a></li>
     </ul>
   </div>
 </nav>
@@ -1458,10 +1483,46 @@ html.big{font-size:18px}html.big body{font-size:18px}
       </div>
     </div>
   </section>
-  <section id="faq" class="faq">
-    <div class="wrap faq-w">
-      <div><div class="eyebrow"><span class="ar">أسئلة شائعة</span><span class="fr">FAQ</span></div><h2><span class="ar">أجوبة سريعة</span><span class="fr">Réponses rapides</span></h2><p><span class="ar">لم تجد جوابك؟</span><span class="fr">Pas de réponse ?</span> <a href="#services" data-tab="tabContact" data-slug="contact"><span class="ar">راسلنا</span><span class="fr">Écrivez-nous</span></a></p></div>
-      <div class="accs"><details class="acc"><summary><span class="ar">كيف أنخرط في الجامعة الحرة للتعليم؟</span><span class="fr">Comment adhérer ?</span></summary><div class="acc-b"><p><span class="ar">املأ نموذج الانخراط في قسم خدمات المنخرطين، ثم أدِّ واجب الانخراط السنوي (100 درهم) نقدًا بمقر المكتب مقابل وصل. بعد ذلك يرسل لك المكتب رابط بطاقتك الرقمية.</span><span class="fr">Remplissez le formulaire d'adhésion, puis payez la cotisation annuelle (100 DH) en espèces au bureau, contre un reçu. Le bureau vous envoie ensuite le lien de votre carte numérique.</span></p></div></details><details class="acc"><summary><span class="ar">هل الشكاية التي أرسلها سرية؟</span><span class="fr">Ma réclamation est-elle confidentielle ?</span></summary><div class="acc-b"><p><span class="ar">نعم. لا يطلع عليها إلا الكاتب الإقليمي والعضو المكلف بالملفات، ولا يُتخذ أي إجراء دون موافقتك.</span><span class="fr">Oui. Seuls le secrétaire provincial et le membre chargé des dossiers y accèdent, et rien n'est fait sans votre accord.</span></p></div></details><details class="acc"><summary><span class="ar">أين أجد نماذج الطلبات الإدارية؟</span><span class="fr">Où trouver les modèles de demandes ?</span></summary><div class="acc-b"><p><span class="ar">في دليل الأستاذ، تبويب الوثائق الإدارية. يمكنك معاينة كل وثيقة على الموقع وتحميلها بنقرة.</span><span class="fr">Dans le Guide, onglet Documents : aperçu sur le site et téléchargement en un clic.</span></p></div></details><details class="acc"><summary><span class="ar">هل يمكن للمكتب مساعدتي إن لم أكن منخرطًا؟</span><span class="fr">Le bureau aide-t-il les non-adhérents ?</span></summary><div class="acc-b"><p><span class="ar">نستقبل الجميع للاستشارة، لكن المؤازرة الكاملة وتتبع الملفات يكونان أساسًا لفائدة المنخرطين.</span><span class="fr">Tout le monde peut demander conseil ; l'accompagnement complet est réservé surtout aux adhérents.</span></p></div></details><details class="acc"><summary><span class="ar">كيف أتوصل بالبلاغات فور صدورها؟</span><span class="fr">Comment recevoir les communiqués ?</span></summary><div class="acc-b"><p><span class="ar">تابع قناة المكتب على واتساب أو صفحة فيسبوك، وكل البلاغات تبقى متاحة في الأرشيف.</span><span class="fr">Suivez notre chaîne WhatsApp ou la page Facebook ; tout reste disponible dans les archives.</span></p></div></details><details class="acc"><summary><span class="ar">كيف أحصل على بطاقة المنخرط الرقمية؟</span><span class="fr">Comment obtenir la carte numérique ?</span></summary><div class="acc-b"><p><span class="ar">بعد أداء واجب الانخراط (100 درهم) نقدًا بالمكتب مقابل وصل، يرسل لك المكتب رابطًا خاصًا عبر واتساب. افتحه واحفظه في هاتفك أو خذ لقطة شاشة للبطاقة. رمز QR يسمح للمكتب بالتحقق منها.</span><span class="fr">Après le paiement de la cotisation (100 DH) en espèces au bureau, contre reçu, le bureau vous envoie un lien personnel par WhatsApp. Ouvrez-le et gardez-le (ou faites une capture). Le QR code permet au bureau de la vérifier.</span></p></div></details><details class="acc"><summary><span class="ar">هل يمكن تثبيت الموقع على الهاتف كتطبيق؟</span><span class="fr">Peut-on installer le site comme une application ?</span></summary><div class="acc-b"><p><span class="ar">نعم. على أندرويد: اضغط «تثبيت التطبيق» في القائمة أو من متصفح كروم. على آيفون: زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».</span><span class="fr">Oui. Android : « Installer l'application » dans le menu ou via Chrome. iPhone : bouton Partager puis « Sur l'écran d'accueil ».</span></p></div></details></div>
+  <section id="articles" class="articles">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><div class="eyebrow"><span class="ar">منبر الأسرة التعليمية</span><span class="fr">Tribune des enseignants</span></div><h2><span class="ar">مقالات</span><span class="fr">Articles</span></h2></div>
+        <p><span class="ar">فضاء مفتوح لنساء ورجال التعليم لنشر مقالاتهم وآرائهم وتجاربهم. يراجع المكتب كل مقال قبل نشره.</span><span class="fr">Un espace ouvert où les enseignant·e·s publient leurs articles, opinions et expériences. Chaque texte est relu par le bureau avant publication.</span></p>
+      </div>
+      <div class="art-w">
+        <div>
+          <div class="art-tools"><input type="search" id="artQ" aria-label="بحث في المقالات" placeholder="ابحث بعنوان أو كاتب…" data-ph-fr="Rechercher un titre, un auteur…"></div>
+          <div class="art-chips" id="artChips"></div>
+          <div class="art-list" id="artList"></div>
+          <div class="art-rules">
+            <b><span class="ar">قواعد النشر</span><span class="fr">Règles de publication</span></b>
+            <ul>
+              <li><span class="ar">مقال من تأليفك، أو مع ذكر المصادر بوضوح.</span><span class="fr">Un texte dont vous êtes l'auteur, ou avec des sources clairement citées.</span></li>
+              <li><span class="ar">نقاش يحترم الأشخاص والمؤسسات، بلا تشهير ولا سب.</span><span class="fr">Un débat respectueux des personnes et des institutions, sans diffamation ni insulte.</span></li>
+              <li><span class="ar">قد يصحح المكتب الأخطاء الإملائية فقط، دون تغيير المضمون.</span><span class="fr">Le bureau peut corriger l'orthographe, sans changer le fond.</span></li>
+              <li><span class="ar">المقالات المنشورة تعبّر عن رأي كاتبيها، ولا تلزم المكتب.</span><span class="fr">Les articles publiés n'engagent que leurs auteurs.</span></li>
+            </ul>
+          </div>
+        </div>
+        <form class="f art-f" id="artForm" novalidate>
+          <h3><span class="ar">شارك مقالك</span><span class="fr">Proposer un article</span></h3>
+          <p class="f-sub"><span class="ar">اكتب مقالك أو ضع رابطه، ويظهر في هذا الفضاء بعد مراجعته من طرف المكتب.</span><span class="fr">Écrivez votre article ou partagez son lien ; il apparaît ici après relecture par le bureau.</span></p>
+          <div class="fld full"><label for="arT"><span class="ar">عنوان المقال</span><span class="fr">Titre</span> *</label><input id="arT" name="titre" required maxlength="160"></div>
+          <div class="fld"><label for="arC"><span class="ar">التصنيف</span><span class="fr">Rubrique</span> *</label><select id="arC" name="categorie" required><option value="شؤون نقابية / Affaires syndicales" data-ar="شؤون نقابية" data-fr="Affaires syndicales">شؤون نقابية</option><option value="تربية وبيداغوجيا / Pédagogie" data-ar="تربية وبيداغوجيا" data-fr="Pédagogie">تربية وبيداغوجيا</option><option value="حقوق ومسار مهني / Droits et carrière" data-ar="حقوق ومسار مهني" data-fr="Droits et carrière">حقوق ومسار مهني</option><option value="تجارب من الميدان / Expériences de terrain" data-ar="تجارب من الميدان" data-fr="Expériences de terrain">تجارب من الميدان</option><option value="رأي / Opinion" data-ar="رأي" data-fr="Opinion">رأي</option><option value="أخرى / Autre" data-ar="أخرى" data-fr="Autre">أخرى</option></select></div>
+          <div class="fld"><label for="arL"><span class="ar">لغة المقال</span><span class="fr">Langue</span></label><select id="arL" name="langue"><option value="العربية">العربية</option><option value="Français">Français</option><option value="English">English</option></select></div>
+          <div class="fld full"><label for="arTxt"><span class="ar">نص المقال</span><span class="fr">Texte de l'article</span></label><textarea id="arTxt" name="texte" placeholder="الصق نص مقالك هنا…" data-ph-fr="Collez le texte de votre article ici…"></textarea></div>
+          <div class="or"><span class="ar">أو</span><span class="fr">ou</span></div>
+          <div class="fld full"><label for="arD"><span class="ar">رابط الملف على Google Drive</span><span class="fr">Lien Google Drive du fichier</span></label><input id="arD" name="lien_drive" type="url" dir="ltr" placeholder="https://drive.google.com/..."><span class="hint"><span class="ar">لملف Word أو PDF: ارفعه على Drive واجعل الرابط مفتوحًا للقراءة.</span><span class="fr">Pour un fichier Word ou PDF : déposez-le sur Drive et ouvrez le lien en lecture.</span></span></div>
+          <div class="fld full"><label for="arN"><span class="ar">ملاحظة للمكتب (اختياري)</span><span class="fr">Note pour le bureau (facultatif)</span></label><textarea id="arN" name="note" rows="2" style="min-height:70px" placeholder="مثلًا: مناسبة المقال، صورة مرفقة…" data-ph-fr="Ex. : contexte de l'article, photo jointe…"></textarea></div>
+          <div class="fld"><label for="arA"><span class="ar">الاسم الذي يظهر مع المقال</span><span class="fr">Nom affiché</span> *</label><input id="arA" name="auteur" required maxlength="80" placeholder="مثلًا: ذ. أحمد العلمي" data-ph-fr="Ex. : Pr. Ahmed Alami"></div>
+          <div class="fld"><label for="arR"><span class="ar">الصفة أو المؤسسة (اختياري)</span><span class="fr">Fonction ou établissement</span></label><input id="arR" name="fonction" maxlength="100" placeholder="مثلًا: أستاذة الابتدائي، غفساي" data-ph-fr="Ex. : Enseignante du primaire, Ghafsai"></div>
+          <div class="fld full"><label for="arE"><span class="ar">بريدك أو هاتفك (اختياري، لا يُنشر أبدًا)</span><span class="fr">E-mail ou téléphone (facultatif, jamais publié)</span></label><input id="arE" name="contact" dir="ltr" maxlength="120" placeholder="name@mail.com / 06…"></div>
+          <label class="chk full"><input type="checkbox" name="accord" required> <span><span class="ar">أؤكد أن المقال من تأليفي، وأوافق على نشره باسمي المعروض أعلاه بعد مراجعة المكتب.</span><span class="fr">Je certifie être l'auteur·e de ce texte et j'accepte sa publication sous le nom affiché, après relecture.</span></span></label>
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+          <div class="full f-end"><span class="note"><span class="ar">لا يُنشر أي مقال قبل مراجعته.</span><span class="fr">Rien n'est publié avant relecture.</span></span><button class="btn btn-gold" type="submit"><span class="ar">إرسال للمراجعة</span><span class="fr">Envoyer pour relecture</span></button></div>
+          <div class="ok full" hidden role="status"></div>
+        </form>
+      </div>
     </div>
   </section>
 </main>
@@ -1558,7 +1619,7 @@ html.big{font-size:18px}html.big body{font-size:18px}
   strip.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();strip.scrollBy({left:300,behavior:'smooth'})}if(e.key==='ArrowLeft'){e.preventDefault();strip.scrollBy({left:-300,behavior:'smooth'})}});
 
   /* Contact form → Formspree. Put the form ID (the part after formspree.io/f/) here. */
-  var FORMSPREE_ID='';
+  var FORMSPREE_ID='';window.FORMSPREE_ID=FORMSPREE_ID;
   var form=document.getElementById('form'), ok=document.getElementById('ok'), sendBtn=form.querySelector('button[type=submit]');
   function msg(ar,fr,bad){ok.textContent=root.lang==='ar'?ar:fr;ok.style.background=bad?'color-mix(in srgb,var(--red) 14%,transparent)':'';ok.style.color=bad?'var(--red)':'';ok.hidden=false}
   form.addEventListener('submit',function(e){
@@ -2118,6 +2179,67 @@ try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch(e
   btn.addEventListener('click',function(){if(!dp)return;dp.prompt();dp.userChoice.finally(function(){dp=null;btn.style.display='none'})});
   if(/iphone|ipad|ipod/i.test(navigator.userAgent))ios.style.display='block';
 })();
+
+  /* ===== مقالات / Articles =====
+     Approved articles go in ARTICLES (newest first). Fields:
+     {id:'slug', title:'…', cat:'union|pedago|rights|field|opinion|other', author:'…', role:'…', date:'YYYY-MM-DD',
+      lang:'ar|fr|en', excerpt:'…', body:['paragraph 1','paragraph 2'], link:'optional Drive/PDF link'}
+     Submissions go to Formspree: ARTICLE_FORM, or FORMSPREE_ID if left empty. */
+  (function(){
+    var ARTICLES=[];
+    var ARTICLE_FORM='';
+    var CATS={union:['شؤون نقابية','Affaires syndicales'],pedago:['تربية وبيداغوجيا','Pédagogie'],rights:['حقوق ومسار مهني','Droits et carrière'],field:['تجارب من الميدان','Expériences de terrain'],opinion:['رأي','Opinion'],other:['أخرى','Autre']};
+    var root=document.documentElement;
+    function L(a,f){return root.lang==='ar'?a:f}
+    function esc(t){return String(t||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+    function fmtDate(d){try{return new Date(d+'T12:00:00').toLocaleDateString(root.lang==='ar'?'ar-MA':'fr-FR',{day:'numeric',month:'long',year:'numeric'})}catch(e){return d}}
+    var list=document.getElementById('artList'),chips=document.getElementById('artChips'),q=document.getElementById('artQ'),cur='all';
+    function phs(){[].forEach.call(document.querySelectorAll('#arC option'),function(o){o.textContent=root.lang==='ar'?o.dataset.ar:o.dataset.fr});[].forEach.call(document.querySelectorAll('#articles [data-ph-fr]'),function(el){if(!el.dataset.phAr)el.dataset.phAr=el.placeholder;el.placeholder=root.lang==='ar'?el.dataset.phAr:el.dataset.phFr})}
+    function drawChips(){
+      var used={};ARTICLES.forEach(function(a){used[a.cat]=1});
+      var keys=Object.keys(CATS).filter(function(k){return used[k]});
+      chips.hidden=!ARTICLES.length;q.parentNode.hidden=!ARTICLES.length;
+      chips.innerHTML='<button type="button" class="chip" data-c="all" aria-pressed="'+(cur==='all')+'">'+L('الكل','Tous')+'</button>'+keys.map(function(k){return '<button type="button" class="chip" data-c="'+k+'" aria-pressed="'+(cur===k)+'">'+esc(L(CATS[k][0],CATS[k][1]))+'</button>'}).join('')}
+    function draw(){
+      phs();drawChips();
+      if(!ARTICLES.length){list.innerHTML='<div class="art-empty"><div class="ae-i"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></div><h3>'+L('كن أول من ينشر مقالًا','Soyez le premier à publier')+'</h3><p>'+L('لم يُنشر أي مقال بعد. شارك رأيك أو تجربتك في القسم أو قراءتك لمستجدات القطاع، وسيظهر مقالك هنا بعد مراجعته.','Aucun article pour l\'instant. Partagez votre avis, votre expérience en classe ou votre lecture de l\'actualité du secteur : votre texte apparaîtra ici après relecture.')+'</p><button type="button" class="btn btn-ink btn-sm" id="artGo">'+L('اكتب مقالك','Écrire un article')+'</button></div>';
+        document.getElementById('artGo').onclick=function(){var t=document.getElementById('arT');t.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){t.focus({preventScroll:true})},400)};return}
+      var s=(q.value||'').trim().toLowerCase();
+      var rows=ARTICLES.filter(function(a){return (cur==='all'||a.cat===cur)&&(!s||(a.title+' '+a.author+' '+(a.role||'')+' '+(a.excerpt||'')).toLowerCase().indexOf(s)>-1)});
+      if(!rows.length){list.innerHTML='<p style="color:var(--ink-soft)">'+L('لا توجد نتائج.','Aucun résultat.')+'</p>';return}
+      list.innerHTML=rows.map(function(a){var c=CATS[a.cat]||CATS.other,dir=a.lang==='ar'?'rtl':'ltr';
+        return '<article class="art-c" id="article-'+esc(a.id)+'"><span class="ac-k">'+esc(L(c[0],c[1]))+'</span><h3 dir="'+dir+'">'+esc(a.title)+'</h3>'+(a.excerpt?'<p dir="'+dir+'">'+esc(a.excerpt)+'</p>':'')+
+          '<div class="ac-f"><span><b>'+esc(a.author)+'</b>'+(a.role?' · '+esc(a.role):'')+' · '+esc(fmtDate(a.date))+'</span><span class="ac-b"><a class="sh wa" target="_blank" rel="noopener" aria-label="WhatsApp" href="https://wa.me/?text='+encodeURIComponent(a.title+' — '+location.origin+location.pathname+'#article-'+a.id)+'"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg></a><button type="button" class="btn btn-gold btn-sm" data-read="'+esc(a.id)+'">'+L('اقرأ المقال','Lire')+'</button></span></div></article>'}).join('')}
+    function openArt(id){
+      var a=ARTICLES.filter(function(x){return x.id===id})[0];if(!a)return;
+      if(a.link&&!(a.body&&a.body.length)){window.open(a.link,'_blank','noopener');return}
+      var v=document.getElementById('viewer'),vb=document.getElementById('vBody'),c=CATS[a.cat]||CATS.other,dir=a.lang==='ar'?'rtl':'ltr';
+      document.getElementById('vTitle').textContent=a.title;document.getElementById('vDl').hidden=true;
+      vb.innerHTML='<div class="rd" dir="'+dir+'"><h2 style="margin:0 0 .3rem">'+esc(a.title)+'</h2><div class="rd-meta">'+esc(a.author)+(a.role?' · '+esc(a.role):'')+' · '+esc(fmtDate(a.date))+' · '+esc(L(c[0],c[1]))+'</div><div class="rd-body">'+(a.body||[]).map(function(p){return '<p>'+esc(p)+'</p>'}).join('')+'</div>'+(a.link?'<p><a href="'+esc(a.link)+'" target="_blank" rel="noopener">'+L('فتح الملف الأصلي','Ouvrir le fichier original')+'</a></p>':'')+'<p style="font-size:.8rem;color:#7a5566;margin-top:1.5rem">'+L('المقال يعبّر عن رأي كاتبه ولا يلزم المكتب.','Cet article n\'engage que son auteur.')+'</p></div>';
+      vb.scrollTop=0;if(v.showModal&&!v.open)v.showModal();else v.setAttribute('open','')}
+    chips.addEventListener('click',function(e){var b=e.target.closest('[data-c]');if(!b)return;cur=b.dataset.c;draw()});
+    q.addEventListener('input',draw);
+    list.addEventListener('click',function(e){var b=e.target.closest('[data-read]');if(b)openArt(b.dataset.read)});
+    new MutationObserver(draw).observe(root,{attributes:true,attributeFilter:['lang']});
+    draw();
+    if(/^#article-/.test(location.hash)){var id=location.hash.slice(9),el=document.getElementById('article-'+id);if(el){setTimeout(function(){el.scrollIntoView({block:'center'});openArt(id)},300)}}
+    /* submission */
+    var fm=document.getElementById('artForm'),ok=fm.querySelector('.ok'),btn=fm.querySelector('button[type=submit]');
+    function m(a,f,bad){ok.textContent=L(a,f);ok.classList.toggle('bad',!!bad);ok.hidden=false}
+    fm.addEventListener('submit',function(e){e.preventDefault();
+      var miss=[].slice.call(fm.querySelectorAll('[required]')).filter(function(x){return x.type==='checkbox'?!x.checked:!x.value.trim()});
+      if(miss.length){miss[0].focus();m('المرجو ملء الخانات الإجبارية (*) والموافقة على الشرط.','Merci de remplir les champs obligatoires (*) et de cocher la case.',true);return}
+      var txt=fm.texte.value.trim(),lnk=fm.lien_drive.value.trim();
+      if(!txt&&!lnk){fm.texte.focus();m('أضف نص المقال أو رابط الملف.','Ajoutez le texte de l\'article ou le lien du fichier.',true);return}
+      if(txt&&txt.split(/\s+/).length<80&&!lnk){fm.texte.focus();m('المقال قصير جدًا (أقل من 80 كلمة).','Article trop court (moins de 80 mots).',true);return}
+      var fid=ARTICLE_FORM||window.FORMSPREE_ID||'';
+      if(!fid){m('خدمة الإرسال لم تُفعَّل بعد. سيتم تفعيلها قريبًا.','L\'envoi n\'est pas encore activé. Il le sera très bientôt.',true);return}
+      btn.disabled=true;var fd=new FormData(fm);fd.append('_subject','[مقال للمراجعة] '+fm.titre.value.trim()+' · '+fm.auteur.value.trim());
+      fetch('https://formspree.io/f/'+fid,{method:'POST',body:fd,headers:{'Accept':'application/json'}})
+        .then(function(r){if(!r.ok)throw 0;fm.reset();m('شكرًا! وصل مقالك إلى المكتب، وسيُنشر هنا بعد مراجعته.','Merci ! Votre article est bien arrivé ; il sera publié ici après relecture.')})
+        .catch(function(){m('تعذّر الإرسال. المرجو المحاولة لاحقًا.','Échec de l\'envoi. Réessayez plus tard.',true)})
+        .then(function(){btn.disabled=false})});
+  })();
 </script>
 </body>
 </html>
