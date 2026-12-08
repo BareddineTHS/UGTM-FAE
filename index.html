@@ -855,6 +855,7 @@ html.big{font-size:18px}html.big body{font-size:18px}
   .qa:hover .ic{background:var(--green);color:var(--on-green);transition:background .2s,color .2s}
 }
 
+.v-pg{display:block;margin:0 auto 14px;box-shadow:0 2px 10px rgba(0,0,0,.12);background:#fff}
 </style>
 </head>
 <body>
@@ -1763,8 +1764,14 @@ html.big{font-size:18px}html.big body{font-size:18px}
     function add(src,cb){var s=document.createElement('script');s.src=src;s.onload=cb;s.onerror=function(){rej()};document.head.appendChild(s)}
     add(PDFJS+'pdf.min.js',function(){add(PDFJS+'pdf.worker.min.js',function(){try{window.pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS+'pdf.worker.min.js'}catch(e){}res(window.pdfjsLib)})})});return pdfReady}
   var viewer=document.getElementById('viewer'),vBody=document.getElementById('vBody'),vTitle=document.getElementById('vTitle'),vDl=document.getElementById('vDl'),vToken=0;
+  /* Pre-rendered page images (docs/pages/<name> - صفحة N.jpg): pdf.js breaks Arabic text, so every PDF gets page images. Map = PDF path -> number of pages. */
+  var PDF_PAGES={"docs/attestation-travail.pdf": 1, "docs/conge-administratif.pdf": 1, "docs/modele.pdf": 1, "docs/استمارة الحصول على بطائق الانخراط - مؤسسة محمد السادس.pdf": 1, "docs/استمارة طلب تغيير العنوان - CNOPS.pdf": 1, "docs/استمارة معلومات حول المؤمن وذوي حقوقه - CNOPS.pdf": 1, "docs/انخراط المتقاعدين - مؤسسة محمد السادس.pdf": 3, "docs/انخراط الملحقين - مؤسسة محمد السادس.pdf": 3, "docs/انخراط ذوي الحقوق - مؤسسة محمد السادس.pdf": 3, "docs/دليل الخدمات الاجتماعية لمؤسسة محمد السادس - نونبر 2026.pdf": 9, "docs/طلب الانخراط في التعاضدية العامة للتربية الوطنية - القطاع التكميلي.pdf": 3, "docs/طلب التحمل - الأدوية - CNOPS.pdf": 1, "docs/ملف طلب التحمل - الاستشفاء والعمليات بالقطاع الخاص - CNOPS.pdf": 1, "docs/ورقة العلاجات المتعلقة بالأسنان - CNOPS.pdf": 2, "docs/ورقة العلاجات المتعلقة بالمرض - CNOPS.pdf": 2};
   function openDoc(url,title,fname){
     var tok=++vToken;vDl.hidden=false;vTitle.textContent=title;vDl.href=url;vDl.setAttribute('download',fname);
+    var np=PDF_PAGES[url];
+    if(np){var base='docs/pages/'+url.replace(/^docs\//,'').replace(/\.pdf$/,''),im='';
+      for(var n=1;n<=np;n++)im+='<img class="v-img v-pg" loading="'+(n<3?'eager':'lazy')+'" src="'+encodeURI(base+' - صفحة '+n+'.jpg')+'" alt="'+esc(title)+' ('+n+'/'+np+')">';
+      vBody.innerHTML=im;vBody.scrollTop=0;if(viewer.showModal&&!viewer.open)viewer.showModal();else viewer.setAttribute('open','');return}
     vBody.innerHTML='<div class="v-load">'+(root.lang==='ar'?'جارٍ فتح الوثيقة…':'Ouverture du document…')+'</div>';
     if(viewer.showModal)viewer.showModal();else viewer.setAttribute('open','');
     loadPdfJs().then(function(lib){return lib.getDocument(url).promise}).then(function(pdf){
