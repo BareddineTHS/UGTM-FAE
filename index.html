@@ -438,6 +438,14 @@ html[lang="fr"] .tc blockquote{font-family:var(--ff-body)}
 .sch h3{font-size:.98rem}
 .sch .meta{font-size:.82rem;color:var(--ink-soft);display:flex;gap:.4rem;align-items:center}
 .sch .map{margin-top:auto;padding-top:.6rem;display:inline-flex;align-items:center;gap:.35rem;font-weight:600;font-size:.85rem;color:var(--green-zel);text-decoration:none}
+.sch .im .cyc{position:absolute;inset:0;display:grid;place-items:center;color:var(--on-green);font-size:1.25rem;font-weight:700;letter-spacing:.02em}
+.sch-l .im{background:var(--green)}.sch-c .im{background:color-mix(in srgb,var(--green) 78%,var(--gold,#E2A72B))}.sch-p .im{background:color-mix(in srgb,var(--green) 62%,#fff)}
+.sch .im{aspect-ratio:5/2}
+.sch .code{font-size:.78rem}
+.slinks{margin-top:auto;padding-top:.7rem;display:flex;flex-wrap:wrap;gap:.4rem}
+.slinks .sl{display:inline-flex;align-items:center;gap:.3rem;font-size:.8rem;font-weight:600;padding:.32rem .7rem;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink)}
+.slinks .sl:hover{border-color:var(--green-zel);color:var(--green-zel)}
+.slinks .sl.fb{background:#1877F2;border-color:#1877F2;color:#fff}
 .g-note{margin-top:1rem;font-size:.8rem;color:var(--ink-soft)}
 .counter{margin-top:2rem;padding:1.3rem 1.5rem;border-radius:var(--r);background:var(--green);color:var(--on-green);display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;position:relative;overflow:hidden}
 .counter .zel{opacity:.15}
@@ -1052,7 +1060,7 @@ html.big{font-size:18px}html.big body{font-size:18px}
         <p class="arc-count" id="scount" aria-live="polite"></p>
         <div class="schools" id="schools"></div>
         <div class="arc-more"><button type="button" class="btn btn-ink" id="smore"><span class="ar">عرض المزيد</span><span class="fr">Afficher plus</span></button></div>
-        <p class="g-note"><span class="ar">لائحة نموذجية للتوضيح فقط. ستُعوَّض بالمعطيات الرسمية للمؤسسات وصورها ومواقعها.</span><span class="fr">Liste d'exemple, à remplacer par les données officielles (photos et localisations).</span></p>
+        <p class="g-note"><span class="ar">عينة أولى من مؤسسات الإقليم (5 من أصل 265 مؤسسة عمومية وخصوصية). اللائحة الكاملة قيد الإعداد. رمز المؤسسة هو الرمز الرسمي لوزارة التربية الوطنية.</span><span class="fr">Premier échantillon (5 sur 265 établissements publics et privés de la province). La liste complète est en préparation. Le code est le code officiel du ministère.</span></p>
       </div>
       <div id="pExam" role="tabpanel" aria-labelledby="tabExam" hidden>
         <p class="g-intro"><span class="ar">فضاء للتحضير لامتحانات الكفاءة المهنية والترقية، بتأطير من أساتذة مكوّنين.</span><span class="fr">Un espace pour préparer les examens d'aptitude professionnelle et de promotion, encadré par des formateurs.</span> <span class="ph-tag"><span class="ar">محتوى مؤقت</span><span class="fr">Contenu provisoire</span></span></p>
@@ -1559,18 +1567,29 @@ html.big{font-size:18px}html.big body{font-size:18px}
   orgsEl.addEventListener('click',function(e){var b=e.target.closest('[data-o]');if(b){org=b.dataset.o;renderDocs()}});
   dq.addEventListener('input',renderDocs);
 
-  /* ===== Teacher guide: schools (example data) ===== */
-  var COMMUNES=[['تاونات','Taounate'],['غفساي','Ghafsai'],['تيسة','Tissa'],['قرية با محمد','Karia Ba Mohamed'],['طهر السوق','Tahar Souk'],['عين عائشة','Ain Aicha'],['تافرانت','Tafrant']];
+  /* ===== Teacher guide: schools (real data; source: etenma.com directory of MEN codes, Facebook pages found online) ===== */
+  var COMMUNES=[['تاونات','Taounate'],['غفساي','Ghafsai']];
   var CYC={p:['ابتدائي','Primaire'],c:['إعدادي','Collège'],l:['تأهيلي','Lycée']};
-  var SCH=[];(function(){var k=1;COMMUNES.forEach(function(c,ci){['p','p','c','l'].forEach(function(cy,j){if(cy==='l'&&ci%2)return;
-    var n={p:['مدرسة','École'],c:['ثانوية إعدادية','Collège'],l:['ثانوية تأهيلية','Lycée']}[cy];
-    SCH.push({cy:cy,c:ci,ar:n[0]+' نموذج '+k,fr:n[1]+' exemple '+k,lat:34.54+(ci*.05),lng:-4.64+(j*.03)});k++})})})();
+  /* code = MEN establishment code; fb = official page if found (else ''); map = Google Maps search */
+  var SCH=[
+    {cy:'l',c:0,code:'65523S01',ar:'ثانوية الوحدة التأهيلية',fr:'Lycée Al Wahda',fb:'https://www.facebook.com/p/%D8%AB%D8%A7%D9%86%D9%88%D9%8A%D8%A9-%D8%A7%D9%84%D9%88%D8%AD%D8%AF%D8%A9-%D8%AA%D8%A7%D9%88%D9%86%D8%A7%D8%AA-lyc%C3%A9e-al-wahda-taounate-100064745764220/'},
+    {cy:'l',c:1,code:'65313S01',ar:'ثانوية الإمام الشطيبي التأهيلية',fr:'Lycée Imam Chotaibi',fb:'https://www.facebook.com/imamchotaibi/'},
+    {cy:'c',c:0,code:'65523S03',ar:'ثانوية علال الفاسي الإعدادية',fr:'Collège Allal El Fassi',fb:'https://www.facebook.com/p/%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%88%D9%8A%D8%A9-%D8%A7%D9%84%D8%A5%D8%B9%D8%AF%D8%A7%D8%AF%D9%8A%D8%A9-%D8%B9%D9%84%D8%A7%D9%84-%D8%A7%D9%84%D9%81%D8%A7%D8%B3%D9%8A-%D8%AA%D8%A7%D9%88%D9%86%D8%A7%D8%AA-100063553278026/'},
+    {cy:'p',c:0,code:'65523P05',ar:'مدرسة المغرب العربي',fr:'École Al Maghrib Al Arabi',fb:''},
+    {cy:'p',c:1,code:'65313P05',ar:'مدرسة المسيرة',fr:'École Al Massira',fb:''}
+  ];
+  var FBI='<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.2-.6.6-.6z"/></svg>';
+  function schCard(s,l){var cm=COMMUNES[s.c],ar=l==='ar';
+    var links='<a class="sl" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.ar+' '+cm[0]+' تاونات')+'">📍 '+(ar?'الخريطة':'Carte')+'</a>'
+      +(s.fb?'<a class="sl fb" target="_blank" rel="noopener" href="'+s.fb+'">'+FBI+(ar?'فيسبوك':'Facebook')+'</a>':'')
+      +'<a class="sl" target="_blank" rel="noopener" href="https://www.etenma.com/ecole.php?code_ecole='+s.code+'">🏫 '+(ar?'بطاقة المؤسسة':'Fiche')+'</a>';
+    return '<article class="sch sch-'+s.cy+'"><div class="im"><svg class="zel" aria-hidden="true"><rect width="100%" height="100%" fill="url(#zp)"/></svg><span class="cyc">'+CYC[s.cy][ar?0:1]+'</span><b>'+(ar?cm[0]:cm[1])+'</b></div><div class="bd"><h3>'+esc(s[l])+'</h3><div class="meta">'+(ar?'جماعة '+cm[0]+'، إقليم تاونات':'Commune de '+cm[1]+', province de Taounate')+'</div><div class="meta code">'+(ar?'رمز المؤسسة: ':'Code : ')+'<bdi>'+s.code+'</bdi></div><div class="slinks">'+links+'</div></div></article>'}
   var sc2=document.getElementById('sc2'),sl=document.getElementById('sl'),sq=document.getElementById('sq'),sEl=document.getElementById('schools'),scount=document.getElementById('scount'),smore=document.getElementById('smore'),sShown=6;
   function fillCommunes(){var l=root.lang,v=sc2.value;sc2.innerHTML='<option value="">'+(l==='ar'?'كل الجماعات':'Toutes les communes')+'</option>'+COMMUNES.map(function(c,i){return '<option value="'+i+'">'+(l==='ar'?c[0]:c[1])+'</option>'}).join('');sc2.value=v}
   function renderSch(){var l=root.lang,q=norm(sq.value.trim()),c=sc2.value,cy=sl.value;
     var res=SCH.filter(function(s){return (c===''||String(s.c)===c)&&(!cy||s.cy===cy)&&(!q||norm(s.ar+' '+s.fr).indexOf(q)>=0)});
     scount.textContent=l==='ar'?(res.length+' مؤسسة'):(res.length+' établissement'+(res.length>1?'s':''));
-    sEl.innerHTML=res.slice(0,sShown).map(function(s){var cm=COMMUNES[s.c];return '<article class="sch"><div class="im"><svg class="zel" aria-hidden="true"><rect width="100%" height="100%" fill="url(#zp)"/></svg><span>'+(l==='ar'?'صورة المؤسسة':"Photo de l'établissement")+'</span><b>'+CYC[s.cy][l==='ar'?0:1]+'</b></div><div class="bd"><h3>'+esc(s[l])+'</h3><div class="meta">📍 '+(l==='ar'?cm[0]:cm[1])+(l==='ar'?'، إقليم تاونات':', province de Taounate')+'</div><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+s.lat.toFixed(4)+','+s.lng.toFixed(4)+'">'+(l==='ar'?'عرض على الخريطة ↗':'Voir sur la carte ↗')+'</a></div></article>'}).join('')||'<div class="arc-empty">'+(l==='ar'?'لا توجد نتائج.':'Aucun résultat.')+'</div>';
+    sEl.innerHTML=res.slice(0,sShown).map(function(s){return schCard(s,l)}).join('')||'<div class="arc-empty">'+(l==='ar'?'لا توجد نتائج.':'Aucun résultat.')+'</div>';
     smore.parentNode.hidden=res.length<=sShown}
   [sq,sc2,sl].forEach(function(e){e.addEventListener('input',function(){sShown=6;renderSch()})});
   smore.addEventListener('click',function(){sShown+=6;renderSch()});
