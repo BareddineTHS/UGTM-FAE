@@ -397,6 +397,40 @@ html[lang="fr"] .tc blockquote{font-family:var(--ff-body)}
 .dots i.on{background:var(--gold);width:22px;border-radius:4px}
 @media (max-width:960px){.tc{flex-basis:calc((100% - 1.2rem)/2)}}
 @media (max-width:640px){.tc{flex-basis:100%}}
+/* video testimonials */
+.vt{margin-top:2.6rem;padding-top:2rem;border-top:1px dashed var(--line)}
+.vt-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.vt-head h3{margin:.2rem 0 0;font-family:var(--ff-ar-display);font-size:1.35rem;color:var(--ink)}
+html[lang="fr"] .vt-head h3{font-family:var(--ff-fr-display)}
+.vt-head p{margin:0;color:var(--ink-soft);max-width:34rem;font-size:.95rem}
+.vt-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:1.2rem;align-items:start}
+.vt-cta{background:var(--green);color:var(--on-green);border-radius:var(--r);padding:1.4rem 1.3rem;position:relative;overflow:hidden}
+.vt-cta h4{margin:0 0 .8rem;font-size:1.08rem;font-family:var(--ff-ar-display);color:var(--on-green)}
+.vt-cta ol{margin:0 0 1.1rem;padding:0;list-style:none;display:grid;gap:.65rem;counter-reset:vt}
+.vt-cta li{display:flex;gap:.65rem;align-items:flex-start;font-size:.9rem;line-height:1.6;color:var(--on-green-soft);counter-increment:vt}
+.vt-cta li::before{content:counter(vt);flex:none;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#2B0F1E;font-weight:800;display:grid;place-items:center;font-size:.82rem}
+.vt-cta li b{color:var(--on-green)}
+.vt-send{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;box-sizing:border-box;padding:.8rem 1rem;border-radius:999px;background:#25D366;color:#073B1C;font-weight:800;text-decoration:none;font-size:.95rem}
+.vt-send:hover{filter:brightness(1.06)}
+.vt-cta small{display:block;margin-top:.8rem;font-size:.74rem;line-height:1.55;color:var(--on-green-soft)}
+.vt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr));gap:1rem}
+.vt-card{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.vt-frame{position:relative;aspect-ratio:9/16;background:#140810}
+.vt-frame.land{aspect-ratio:16/9}
+.vt-frame video,.vt-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;object-fit:cover;background:#000}
+.vt-play{position:absolute;inset:0;border:0;padding:0;cursor:pointer;background:#140810 center/cover no-repeat;display:grid;place-items:center}
+.vt-play::after{content:"";width:60px;height:60px;border-radius:50%;background:rgb(0 0 0 / .55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M8 5v14l11-7z'/%3E%3C/svg%3E") center/28px no-repeat;border:2px solid rgb(255 255 255 / .85)}
+.vt-play:hover::after{background-color:var(--green)}
+.vt-card figcaption{padding:.75rem .9rem;display:grid;gap:.15rem}
+.vt-card b{font-size:.92rem}
+.vt-card small{color:var(--ink-soft);font-size:.78rem}
+.vt-card q{font-size:.85rem;color:var(--ink);quotes:"«" "»"}
+.vt-empty{border:2px dashed var(--line);border-radius:var(--r);padding:2rem 1.2rem;text-align:center;color:var(--ink-soft);display:grid;place-items:center;gap:.5rem;min-height:220px;align-content:center}
+.vt-empty .ic{width:64px;height:64px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;color:var(--green);font-size:1.7rem}
+.vt-empty b{color:var(--ink);font-size:1.05rem}
+.vt-empty p{margin:0;max-width:26rem;font-size:.9rem}
+@media (max-width:860px){.vt-body{grid-template-columns:1fr}}
+@media (max-width:640px){.vt-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}.vt-card figcaption{padding:.6rem .65rem}}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .share{display:inline-flex;gap:.35rem}
 .sh{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--ink-soft);border:1px solid var(--line);background:var(--card);text-decoration:none;transition:color .15s,border-color .15s,background .15s}
@@ -1178,6 +1212,25 @@ html.big{font-size:18px}html.big body{font-size:18px}
       </div>
       <div class="vstrip" id="vstrip" tabindex="0" aria-label="تعليقات فيسبوك"><figure class="tc"><blockquote><span class="ar" lang="ar">لا خوف على الجامعة الحرة للتعليم بإقليم تاونات تحت قيادة المناضل الشرس الدكتور محمد كنوني</span><span class="fr">Aucune crainte pour la FAE de Taounate sous la direction du militant infatigable, le Dr Mohamed Guennouni.</span></blockquote><figcaption><span class="av" aria-hidden="true">سه</span><span><b><span class="ar">سماكي هشام</span><span class="fr">Samaki Hicham</span></b><small><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.2-.6.6-.6z"/></svg><span class="ar">تعليق على صفحة فيسبوك</span><span class="fr">Commentaire Facebook</span></small></span></figcaption></figure><figure class="tc"><blockquote><span class="ar" lang="ar">إنه لشرف عظيم الانتماء لهذا الكيان العظيم ✌️✌️</span><span class="fr">C'est un grand honneur d'appartenir à cette grande organisation ✌️✌️</span></blockquote><figcaption><span class="av" aria-hidden="true">أب</span><span><b><span class="ar">أحمد بناية</span><span class="fr">Ahmed Bnaya</span></b><small><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.2-.6.6-.6z"/></svg><span class="ar">تعليق على صفحة فيسبوك</span><span class="fr">Commentaire Facebook</span></small></span></figcaption></figure><figure class="tc"><blockquote><span class="ar" lang="ar">تحية نضالية لمناضلي الجامعة الحرة للتعليم</span><span class="fr">Salut militant aux membres de la Fédération Autonome de l'Enseignement.</span></blockquote><figcaption><span class="av" aria-hidden="true">مب</span><span><b><span class="ar">محمد البوزايدي</span><span class="fr">Mohamed El Bouzaidi</span></b><small><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.2-.6.6-.6z"/></svg><span class="ar">تعليق على صفحة فيسبوك</span><span class="fr">Commentaire Facebook</span></small></span></figcaption></figure><figure class="tc"><blockquote><span class="ar" lang="ar">تحية نضالية الجامعة الحرة للتعليم شرف الانتماء</span><span class="fr">Salut militant à la FAE, fier d'en faire partie.</span></blockquote><figcaption><span class="av" aria-hidden="true">سم</span><span><b><span class="ar">السالمي محمد</span><span class="fr">Essalmi Mohamed</span></b><small><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.2-.6.6-.6z"/></svg><span class="ar">تعليق على صفحة فيسبوك</span><span class="fr">Commentaire Facebook</span></small></span></figcaption></figure></div>
       <div class="dots" id="vdots" aria-hidden="true"></div>
+      <div class="vt" id="videos">
+        <div class="vt-head">
+          <div><div class="eyebrow"><span class="ar">شهادات بالفيديو</span><span class="fr">Témoignages vidéo</span></div><h3><span class="ar">منخرطون يتحدثون عن تجربتهم</span><span class="fr">Des adhérents racontent leur expérience</span></h3></div>
+          <p><span class="ar">شاركنا في دقيقة واحدة لماذا اخترت الجامعة الحرة للتعليم، وكيف ساندك المكتب.</span><span class="fr">Dites-nous en une minute pourquoi vous avez choisi la FAE et comment le bureau vous a soutenu.</span></p>
+        </div>
+        <div class="vt-body">
+          <div class="vt-cta">
+            <h4><span class="ar">🎥 أرسل شهادتك بالفيديو</span><span class="fr">🎥 Envoyez votre témoignage vidéo</span></h4>
+            <ol>
+              <li><span><b><span class="ar">صوّر بهاتفك</span><span class="fr">Filmez avec votre téléphone</span></b> <span class="ar">فيديو قصيرا (أقل من دقيقة ونصف)، بشكل عمودي وفي مكان هادئ.</span><span class="fr">une courte vidéo (moins d'1 min 30), à la verticale, dans un endroit calme.</span></span></li>
+              <li><span><b><span class="ar">عرّف بنفسك</span><span class="fr">Présentez-vous</span></b> <span class="ar">الاسم، الإطار، والمؤسسة أو الجماعة، ثم احكِ تجربتك مع النقابة.</span><span class="fr">nom, cadre, établissement ou commune, puis votre expérience avec le syndicat.</span></span></li>
+              <li><span><b><span class="ar">أرسله عبر واتساب</span><span class="fr">Envoyez-la par WhatsApp</span></b> <span class="ar">يراجعه المكتب ثم ينشره هنا وعلى صفحتنا.</span><span class="fr">le bureau la vérifie puis la publie ici et sur notre page.</span></span></li>
+            </ol>
+            <a class="vt-send" id="vtSend" href="https://wa.me/212600000000" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg><span><span class="ar">إرسال الفيديو عبر واتساب</span><span class="fr">Envoyer la vidéo sur WhatsApp</span></span></a>
+            <small><span class="ar">بإرسالك الفيديو توافق على نشره في موقع الجامعة وصفحاتها. لا يُنشر أي فيديو قبل مراجعته، ويمكنك طلب حذفه في أي وقت.</span><span class="fr">En envoyant votre vidéo, vous acceptez sa publication sur le site et les pages de la FAE. Aucune vidéo n'est publiée sans vérification ; vous pouvez demander son retrait à tout moment.</span></small>
+          </div>
+          <div class="vt-grid" id="vtGrid"></div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1547,6 +1600,40 @@ html.big{font-size:18px}html.big body{font-size:18px}
     email:'mailto:contact@fae-taounate.ma'
   };
   document.querySelectorAll('[data-link]').forEach(function(a){var v=LINKS[a.dataset.link];if(v)a.href=v});
+
+  /* ===== Video testimonials (صوت المنخرطين) =====
+     Members send videos on WhatsApp; the office checks them, then adds a line here (newest first).
+     One of: file:'assets/videos/name.mp4' (+ poster:'assets/videos/name.jpg'; keep files small, ~10 MB max),
+             yt:'YouTube video id' (e.g. the part after watch?v= or shorts/),
+             fb:'full Facebook video/reel URL'.
+     land:1 for a horizontal video. Example:
+     {name:'الاسم',nameFr:'Nom',role:'أستاذة التعليم الابتدائي، غفساي',roleFr:'Enseignante du primaire, Ghafsai',q:'جملة قصيرة من الشهادة',qFr:'Courte citation',yt:'abc123XYZ'}, */
+  var VIDEOS=[
+  ];
+  (function(){
+    var send=document.getElementById('vtSend');
+    if(send){var msg='السلام عليكم، أرسل لكم شهادتي بالفيديو لموقع الجامعة الحرة للتعليم بتاونات.\nالاسم: \nالإطار والمؤسسة: \n(أرفق الفيديو بعد هذه الرسالة)';
+      send.href=LINKS.whatsapp+(LINKS.whatsapp.indexOf('?')<0?'?':'&')+'text='+encodeURIComponent(msg)}
+    var g=document.getElementById('vtGrid'); if(!g)return;
+    function esc(t){return String(t||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+    function bi(a,f){return '<span class="ar">'+esc(a)+'</span><span class="fr">'+esc(f||a)+'</span>'}
+    if(!VIDEOS.length){
+      g.innerHTML='<div class="vt-empty" style="grid-column:1/-1"><span class="ic" aria-hidden="true">🎬</span><b>'+bi('كن أول من يشارك شهادته','Soyez le premier à témoigner')+'</b><p>'+bi('لا توجد شهادات منشورة بعد. سجّل فيديو قصيرا وأرسله لنا عبر واتساب، وسيظهر هنا بعد مراجعته.','Aucun témoignage publié pour le moment. Enregistrez une courte vidéo et envoyez-la sur WhatsApp : elle apparaîtra ici après vérification.')+'</p></div>';
+      return}
+    g.innerHTML=VIDEOS.map(function(v,i){
+      var poster=v.poster||(v.yt?'https://i.ytimg.com/vi/'+encodeURIComponent(v.yt)+'/hqdefault.jpg':'');
+      var inner=v.file?'<video controls playsinline preload="none"'+(poster?' poster="'+esc(poster)+'"':'')+' src="'+esc(v.file)+'"></video>'
+        :'<button type="button" class="vt-play" data-vi="'+i+'" aria-label="'+esc(v.name)+'"'+(poster?' style="background-image:url(\''+esc(poster)+'\')"':'')+'></button>';
+      return '<figure class="vt-card"><div class="vt-frame'+(v.land?' land':'')+'">'+inner+'</div><figcaption><b>'+bi(v.name,v.nameFr)+'</b>'+(v.role?'<small>'+bi(v.role,v.roleFr)+'</small>':'')+(v.q?'<q>'+bi(v.q,v.qFr)+'</q>':'')+'</figcaption></figure>'}).join('');
+    g.addEventListener('click',function(e){
+      var b=e.target.closest('.vt-play'); if(!b)return; var v=VIDEOS[+b.dataset.vi]; var src='';
+      if(v.yt)src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(v.yt)+'?autoplay=1&playsinline=1&rel=0';
+      else if(v.fb)src='https://www.facebook.com/plugins/video.php?href='+encodeURIComponent(v.fb)+'&show_text=false&autoplay=true';
+      if(!src)return; var f=document.createElement('iframe'); f.src=src; f.title=v.name||'video';
+      f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen=true; b.replaceWith(f)});
+    /* only one native video plays at a time */
+    g.addEventListener('play',function(e){g.querySelectorAll('video').forEach(function(x){if(x!==e.target)x.pause()})},true);
+  })();
 
   /* ===== Documents (archive + share) ===== */
   /* To add a real bulletin: put the PDF in docs/ and add a line here with file:'docs/name.pdf' (newest first not required, it sorts by date) */
