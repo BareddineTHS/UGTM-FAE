@@ -740,7 +740,7 @@ dialog.cdlg::backdrop{background:rgba(20,4,12,.72);backdrop-filter:blur(3px)}
 .nt.taazi .nt-k{color:var(--ink-soft)}
 .inst{display:none}
 @media (max-width:960px){.off-grid,.nt-row{grid-template-columns:1fr 1fr}.poll{grid-template-columns:1fr}}
-@media (max-width:640px){.off-grid{grid-template-columns:1fr 1fr}.off.lead{grid-column:1/-1}.nt-row{grid-template-columns:1fr}.off{flex-direction:column;text-align:center;padding:.8rem .5rem}.off.lead{flex-direction:row;text-align:start}.mcard-box{flex-direction:column;align-items:flex-start}.mc-qr{width:92px;height:92px}.nextdl .nd-n{font-size:2.1rem}.svc-tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}.svc-tabs button{flex:none}}
+@media (max-width:640px){.off-grid{grid-template-columns:1fr 1fr}.off.lead{grid-column:1/-1}.nt-row{grid-template-columns:1fr 1fr;gap:.6rem}.nt{aspect-ratio:1;display:flex;flex-direction:column;padding:.7rem .75rem;font-size:.8rem;line-height:1.55}.nt .nt-k{font-size:.7rem}.nt time{margin-top:auto;padding-top:.3rem;font-size:.68rem}.off{flex-direction:column;text-align:center;padding:.8rem .5rem}.off.lead{flex-direction:row;text-align:start}.mcard-box{flex-direction:column;align-items:flex-start}.mc-qr{width:92px;height:92px}.nextdl .nd-n{font-size:2.1rem}.svc-tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}.svc-tabs button{flex:none}}
 @media (hover:hover){.off,.ex-c,.nt{transition:transform .25s ease,box-shadow .25s ease}.off:hover,.ex-c:hover,.nt:hover{transform:translateY(-3px);box-shadow:0 14px 28px -18px color-mix(in srgb,var(--green) 55%,transparent)}}
 .mem-id{margin-top:.6rem;display:grid;gap:.3rem}
 .mem-id label{font-size:.82rem;font-weight:600}
@@ -811,13 +811,6 @@ html.big{font-size:18px}html.big body{font-size:18px}
 .wa-ch svg{color:#1FA855;flex:none}
 .wa-ch span{flex:1;font-size:.86rem;color:#2E5B43}.wa-ch b{display:block;font-size:1rem;color:#0B3B22}
 .wa-ch i{font-style:normal;background:#1FA855;color:#fff;padding:.5rem 1.1rem;border-radius:999px;font-weight:700;font-size:.88rem}
-.ach{margin-top:2.5rem;padding-top:1.8rem;border-top:1px solid var(--line)}
-.ach-h{display:flex;align-items:center;gap:.8rem;margin-bottom:1rem}
-.ach-h h3{font-size:1.2rem}
-.ach-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
-.ach-c{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1rem 1.1rem;border-top:4px solid var(--gold)}
-.ach-y{font-family:var(--ff-ar-display);font-weight:800;color:var(--green-zel);font-variant-numeric:tabular-nums}
-.ach-c p{font-size:.9rem;color:var(--ink);line-height:1.6;margin-top:.3rem}
 .art-w{display:grid;grid-template-columns:1.55fr 1fr;gap:2rem;align-items:start}
 .art-tools{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
 .art-tools input{flex:1 1 220px;font:inherit;font-size:.95rem;padding:.65rem .9rem;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
@@ -846,12 +839,12 @@ form.f.art-f .or{grid-column:1/-1;display:flex;align-items:center;gap:.7rem;font
 form.f.art-f .or::before,form.f.art-f .or::after{content:"";flex:1;height:1px;background:var(--line)}
 .rd .rd-meta{font-size:.85rem;color:#7a5566;margin:.2rem 0 1.2rem}
 .rd .rd-body p{margin:0 0 1rem}
-@media (max-width:960px){.ach-row{grid-template-columns:1fr 1fr}.art-w{grid-template-columns:1fr;gap:1.6rem}form.f.art-f{position:static}}
-@media (max-width:640px){form.f.art-f{grid-template-columns:1fr}.ach-row{grid-template-columns:1fr}.ev{grid-template-columns:70px 1fr}.wa-ch{flex-wrap:wrap}.wa-ch i{width:100%;text-align:center}.svc-tabs button{padding-inline:.6rem;font-size:.82rem}}
+@media (max-width:960px){.art-w{grid-template-columns:1fr;gap:1.6rem}form.f.art-f{position:static}}
+@media (max-width:640px){form.f.art-f{grid-template-columns:1fr}.ev{grid-template-columns:70px 1fr}.wa-ch{flex-wrap:wrap}.wa-ch i{width:100%;text-align:center}.svc-tabs button{padding-inline:.6rem;font-size:.82rem}}
 /* ===== hover animations (mouse only, respects reduced motion) ===== */
 @media (hover:hover) and (prefers-reduced-motion:no-preference){
-  .card,.rep,.dc,.sch,.ach-c,.pillar,.tc,.ev,.qa{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
-  .card:hover,.rep:hover,.dc:hover,.sch:hover,.ach-c:hover,.pillar:hover,.tc:hover{transform:translateY(-4px);box-shadow:0 16px 32px -18px color-mix(in srgb,var(--green) 55%,transparent);border-color:color-mix(in srgb,var(--gold) 60%,var(--line))}
+  .card,.rep,.dc,.sch,.pillar,.tc,.ev,.qa{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+  .card:hover,.rep:hover,.dc:hover,.sch:hover,.pillar:hover,.tc:hover{transform:translateY(-4px);box-shadow:0 16px 32px -18px color-mix(in srgb,var(--green) 55%,transparent);border-color:color-mix(in srgb,var(--gold) 60%,var(--line))}
   .ev:hover{transform:translateX(-4px);box-shadow:0 10px 24px -16px color-mix(in srgb,var(--green) 50%,transparent)}
   html[dir="ltr"] .ev:hover{transform:translateX(4px)}
   .thumb .photo,.strip .ph .photo,.arch .photo{transition:transform .6s ease}
@@ -987,10 +980,6 @@ form.f.art-f .or::before,form.f.art-f .or::after{content:"";flex:1;height:1px;ba
           <div class="pillar"><div class="n">٣</div><h3><span class="ar">الحوار والترافع</span><span class="fr">Dialoguer et plaider</span></h3><p><span class="ar">تمثيل الشغيلة التعليمية لدى الإدارة.</span><span class="fr">Représenter le personnel auprès de l'administration.</span></p></div>
           <div class="pillar"><div class="n">٤</div><h3><span class="ar">الإعلام والشفافية</span><span class="fr">Informer en transparence</span></h3><p><span class="ar">نشر البلاغات والتقارير ومستجدات القطاع.</span><span class="fr">Publier communiqués, rapports et actualités.</span></p></div>
         </div>
-      </div>
-      <div class="ach">
-        <div class="ach-h"><h3><span class="ar">من إنجازات المكتب</span><span class="fr">Nos réalisations</span></h3><span class="ph-tag"><span class="ar">محتوى مؤقت</span><span class="fr">Contenu provisoire</span></span></div>
-        <div class="ach-row"><div class="ach-c"><span class="ach-y">2026</span><p><span class="ar">تسوية وضعية 37 أستاذًا جديدًا في التعويضات المتأخرة</span><span class="fr">Régularisation des indemnités de 37 nouveaux enseignants</span></p></div><div class="ach-c"><span class="ach-y">2026</span><p><span class="ar">إحداث لجنة مشتركة مع المديرية لتتبع الحركة المحلية</span><span class="fr">Commission conjointe de suivi du mouvement local</span></p></div><div class="ach-c"><span class="ach-y">2025</span><p><span class="ar">إصلاح السكن الوظيفي بثلاث فرعيات بدائرة غفساي</span><span class="fr">Réfection de logements de fonction dans 3 écoles satellites</span></p></div><div class="ach-c"><span class="ach-y">2025</span><p><span class="ar">تأطير أكثر من 200 منخرط في يومين تكوينيين</span><span class="fr">Plus de 200 adhérents formés en deux journées</span></p></div></div>
       </div>
       <div class="office">
         <div class="women">
