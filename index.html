@@ -655,6 +655,7 @@ html.big{font-size:18px}html.big body{font-size:18px}
 .svc-band .ph-tag{color:var(--gold)}
 .svc-tabs{margin-bottom:1.6rem;background:color-mix(in srgb,var(--on-green) 8%,transparent);border-color:color-mix(in srgb,var(--on-green) 15%,transparent)}
 .svc-tabs button{color:var(--on-green-soft)}
+.svc-band form.f{scroll-margin-top:64px}@media (max-width:760px){.svc-band form.f{scroll-margin-top:12px}}
 .svc-tabs button[aria-selected="true"]{background:var(--gold);color:#1B1406}
 .p-h{font-size:1.2rem;margin-bottom:.8rem}
 .p-t{color:var(--on-green-soft);margin-bottom:1rem}
@@ -798,7 +799,7 @@ html.big{font-size:18px}html.big body{font-size:18px}
       <li><a href="#statements"><span class="ar">البلاغات</span><span class="fr">Communiqués</span></a></li>
       <li><a href="#guide"><span class="ar">دليل الأستاذ</span><span class="fr">Guide</span></a></li>
       <li><a href="#voices"><span class="ar">صوت المنخرطين</span><span class="fr">Voix des adhérents</span></a></li>
-      <li><a href="#services"><span class="ar">الانخراط والشكايات</span><span class="fr">Adhésion & réclamations</span></a></li>
+      <li><a href="#services" data-tab="tabJoin" data-slug="adhesion"><span class="ar">الانخراط والشكايات</span><span class="fr">Adhésion & réclamations</span></a></li>
       <li><a href="#faq"><span class="ar">أسئلة شائعة</span><span class="fr">FAQ</span></a></li>
     </ul>
   </div>
@@ -813,7 +814,7 @@ html.big{font-size:18px}html.big body{font-size:18px}
         <h1><span class="ar">صوتُ نساءِ ورجالِ التعليم <em>بإقليم تاونات</em></span><span class="fr">La voix des femmes et des hommes de l'enseignement <em>à Taounate</em></span></h1>
         <p class="lead"><span class="ar">نرافق الأسرة التعليمية في الدفاع عن حقوقها المادية والمعنوية، ونتابع قضاياها مع الإدارة الإقليمية بمسؤولية وشفافية، وننقل إليكم مستجدات القطاع أولا بأول.</span><span class="fr">Nous accompagnons le personnel de l'éducation dans la défense de ses droits, suivons ses dossiers auprès de la direction provinciale avec rigueur et transparence, et partageons l'actualité du secteur au fil de l'eau.</span></p>
         <div class="cta">
-          <a class="btn btn-gold" href="#services"><span class="ar">تواصل مع المكتب</span><span class="fr">Contacter le bureau</span></a>
+          <a class="btn btn-gold" href="#services" data-tab="tabContact" data-slug="contact"><span class="ar">تواصل مع المكتب</span><span class="fr">Contacter le bureau</span></a>
           <a class="btn btn-ghost" data-link="channel" href="https://whatsapp.com/channel/" target="_blank" rel="noopener"><span class="ar">قناة الواتساب</span><span class="fr">Chaîne WhatsApp</span></a>
           <a class="btn btn-ghost" href="#statements"><span class="ar">آخر البلاغات</span><span class="fr">Derniers communiqués</span></a>
         </div>
@@ -832,8 +833,8 @@ html.big{font-size:18px}html.big body{font-size:18px}
   <section class="quick" aria-label="وصول سريع">
     <div class="wrap">
       <div class="grid">
-        <a class="qa" href="#services"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></span><div><b><span class="ar">الانخراط</span><span class="fr">Adhésion</span></b><span><span class="ar">طلب بطاقة الانخراط لسنة 2026–2027</span><span class="fr">Demander sa carte 2026–2027</span></span></div></a>
-        <a class="qa" href="#services"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><div><b><span class="ar">استشارة أو شكاية</span><span class="fr">Conseil ou réclamation</span></b><span><span class="ar">عرض ملفك الإداري على المكتب</span><span class="fr">Soumettre un dossier au bureau</span></span></div></a>
+        <a class="qa" href="#services" data-tab="tabJoin" data-slug="adhesion"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></span><div><b><span class="ar">الانخراط</span><span class="fr">Adhésion</span></b><span><span class="ar">طلب بطاقة الانخراط لسنة 2026–2027</span><span class="fr">Demander sa carte 2026–2027</span></span></div></a>
+        <a class="qa" href="#services" data-tab="tabGriev" data-slug="chikaya"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><div><b><span class="ar">استشارة أو شكاية</span><span class="fr">Conseil ou réclamation</span></b><span><span class="ar">عرض ملفك الإداري على المكتب</span><span class="fr">Soumettre un dossier au bureau</span></span></div></a>
         <a class="qa" href="#statements"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span><div><b><span class="ar">البلاغات</span><span class="fr">Communiqués</span></b><span><span class="ar">المواقف الرسمية للمكتب الإقليمي</span><span class="fr">Positions officielles du bureau</span></span></div></a>
         <a class="qa" href="#news"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></span><div><b><span class="ar">ألبوم الأنشطة</span><span class="fr">Galerie</span></b><span><span class="ar">صور اللقاءات والوقفات والتكوينات</span><span class="fr">Réunions, sit-in et formations</span></span></div></a>
       </div>
@@ -851,7 +852,7 @@ html.big{font-size:18px}html.big body{font-size:18px}
           <div class="counter">
             <svg class="zel" aria-hidden="true"><rect width="100%" height="100%" fill="url(#zp)"/></svg>
             <div><div class="num" id="mcount">0</div><div class="lbl"><b><span class="ar">منخرطة ومنخرطًا في المكتب الإقليمي</span><span class="fr">adhérentes et adhérents au bureau provincial</span></b><span class="live"><i></i><span class="ar">العدد في تزايد · آخر تحيين: <span id="mdate"></span></span><span class="fr">En hausse · mis à jour le <span id="mdateFr"></span></span></span></div></div>
-            <a class="btn cta" href="#services"><span class="ar">انضم إلينا</span><span class="fr">Nous rejoindre</span></a>
+            <a class="btn cta" href="#services" data-tab="tabJoin" data-slug="adhesion"><span class="ar">انضم إلينا</span><span class="fr">Nous rejoindre</span></a>
           </div>
         </div>
         <div class="pillars">
@@ -871,7 +872,7 @@ html.big{font-size:18px}html.big body{font-size:18px}
         <div class="women">
           <div class="w-ic" aria-hidden="true">♀</div>
           <div><h3><span class="ar">لجنة المرأة</span><span class="fr">Commission de la femme</span></h3><p><span class="ar">فضاء للأستاذات والإداريات: الإنصات لقضايا المرأة في المؤسسة التعليمية، الأمومة والرخص، الحماية من التحرش والعنف، وأنشطة 8 مارس.</span><span class="fr">Un espace pour les enseignantes et cadres : écoute, maternité et congés, protection contre le harcèlement et la violence, activités du 8 mars.</span></p></div>
-          <a class="btn btn-ink btn-sm" href="#services"><span class="ar">تواصلي مع اللجنة</span><span class="fr">Contacter la commission</span></a>
+          <a class="btn btn-ink btn-sm" href="#services" data-tab="tabContact" data-slug="contact"><span class="ar">تواصلي مع اللجنة</span><span class="fr">Contacter la commission</span></a>
         </div>
       </div>
     </div>
@@ -1309,7 +1310,7 @@ html.big{font-size:18px}html.big body{font-size:18px}
   </section>
   <section id="faq" class="faq">
     <div class="wrap faq-w">
-      <div><div class="eyebrow"><span class="ar">أسئلة شائعة</span><span class="fr">FAQ</span></div><h2><span class="ar">أجوبة سريعة</span><span class="fr">Réponses rapides</span></h2><p><span class="ar">لم تجد جوابك؟</span><span class="fr">Pas de réponse ?</span> <a href="#services"><span class="ar">راسلنا</span><span class="fr">Écrivez-nous</span></a></p></div>
+      <div><div class="eyebrow"><span class="ar">أسئلة شائعة</span><span class="fr">FAQ</span></div><h2><span class="ar">أجوبة سريعة</span><span class="fr">Réponses rapides</span></h2><p><span class="ar">لم تجد جوابك؟</span><span class="fr">Pas de réponse ?</span> <a href="#services" data-tab="tabContact" data-slug="contact"><span class="ar">راسلنا</span><span class="fr">Écrivez-nous</span></a></p></div>
       <div class="accs"><details class="acc"><summary><span class="ar">كيف أنخرط في الجامعة الحرة للتعليم؟</span><span class="fr">Comment adhérer ?</span></summary><div class="acc-b"><p><span class="ar">املأ نموذج الانخراط في قسم خدمات المنخرطين، ثم أدِّ واجب الانخراط السنوي (100 درهم) نقدًا بمقر المكتب مقابل وصل. بعد ذلك يرسل لك المكتب رابط بطاقتك الرقمية.</span><span class="fr">Remplissez le formulaire d'adhésion, puis payez la cotisation annuelle (100 DH) en espèces au bureau, contre un reçu. Le bureau vous envoie ensuite le lien de votre carte numérique.</span></p></div></details><details class="acc"><summary><span class="ar">هل الشكاية التي أرسلها سرية؟</span><span class="fr">Ma réclamation est-elle confidentielle ?</span></summary><div class="acc-b"><p><span class="ar">نعم. لا يطلع عليها إلا الكاتب الإقليمي والعضو المكلف بالملفات، ولا يُتخذ أي إجراء دون موافقتك.</span><span class="fr">Oui. Seuls le secrétaire provincial et le membre chargé des dossiers y accèdent, et rien n'est fait sans votre accord.</span></p></div></details><details class="acc"><summary><span class="ar">أين أجد نماذج الطلبات الإدارية؟</span><span class="fr">Où trouver les modèles de demandes ?</span></summary><div class="acc-b"><p><span class="ar">في دليل الأستاذ، تبويب الوثائق الإدارية. يمكنك معاينة كل وثيقة على الموقع وتحميلها بنقرة.</span><span class="fr">Dans le Guide, onglet Documents : aperçu sur le site et téléchargement en un clic.</span></p></div></details><details class="acc"><summary><span class="ar">هل يمكن للمكتب مساعدتي إن لم أكن منخرطًا؟</span><span class="fr">Le bureau aide-t-il les non-adhérents ?</span></summary><div class="acc-b"><p><span class="ar">نستقبل الجميع للاستشارة، لكن المؤازرة الكاملة وتتبع الملفات يكونان أساسًا لفائدة المنخرطين.</span><span class="fr">Tout le monde peut demander conseil ; l'accompagnement complet est réservé surtout aux adhérents.</span></p></div></details><details class="acc"><summary><span class="ar">كيف أتوصل بالبلاغات فور صدورها؟</span><span class="fr">Comment recevoir les communiqués ?</span></summary><div class="acc-b"><p><span class="ar">تابع قناة المكتب على واتساب أو صفحة فيسبوك، وكل البلاغات تبقى متاحة في الأرشيف.</span><span class="fr">Suivez notre chaîne WhatsApp ou la page Facebook ; tout reste disponible dans les archives.</span></p></div></details><details class="acc"><summary><span class="ar">كيف أحصل على بطاقة المنخرط الرقمية؟</span><span class="fr">Comment obtenir la carte numérique ?</span></summary><div class="acc-b"><p><span class="ar">بعد أداء واجب الانخراط (100 درهم) نقدًا بالمكتب مقابل وصل، يرسل لك المكتب رابطًا خاصًا عبر واتساب. افتحه واحفظه في هاتفك أو خذ لقطة شاشة للبطاقة. رمز QR يسمح للمكتب بالتحقق منها.</span><span class="fr">Après le paiement de la cotisation (100 DH) en espèces au bureau, contre reçu, le bureau vous envoie un lien personnel par WhatsApp. Ouvrez-le et gardez-le (ou faites une capture). Le QR code permet au bureau de la vérifier.</span></p></div></details><details class="acc"><summary><span class="ar">هل يمكن تثبيت الموقع على الهاتف كتطبيق؟</span><span class="fr">Peut-on installer le site comme une application ?</span></summary><div class="acc-b"><p><span class="ar">نعم. على أندرويد: اضغط «تثبيت التطبيق» في القائمة أو من متصفح كروم. على آيفون: زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».</span><span class="fr">Oui. Android : « Installer l'application » dans le menu ou via Chrome. iPhone : bouton Partager puis « Sur l'écran d'accueil ».</span></p></div></details></div>
     </div>
   </section>
@@ -1333,7 +1334,7 @@ html.big{font-size:18px}html.big body{font-size:18px}
   <a href="#top"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-6h6v6"/></svg><span><span class="ar">الرئيسية</span><span class="fr">Accueil</span></span></a>
   <a href="#guide"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><span><span class="ar">الوثائق</span><span class="fr">Documents</span></span></a>
   <a href="#archive"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span><span class="ar">البلاغات</span><span class="fr">Communiqués</span></span></a>
-  <a href="#services"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span><span class="ar">تواصل</span><span class="fr">Contact</span></span></a>
+  <a href="#services" data-tab="tabContact" data-slug="contact"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span><span class="ar">تواصل</span><span class="fr">Contact</span></span></a>
   <button type="button" id="mMenuBtn" aria-expanded="false" aria-controls="msheet"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span><span class="ar">المزيد</span><span class="fr">Plus</span></span></button>
 </nav>
 <dialog class="cdlg" id="cardDlg" aria-label="بطاقة المنخرط"><div class="cd-in" id="cardIn"></div></dialog>
@@ -1600,7 +1601,7 @@ html.big{font-size:18px}html.big body{font-size:18px}
   /* ===== Phone bottom bar + "more" sheet ===== */
   (function(){
     var sheet=document.getElementById('msheet'),btn=document.getElementById('mMenuBtn'),lk=document.getElementById('msheetLinks');
-    lk.innerHTML=[].slice.call(document.querySelectorAll('nav.main a')).map(function(a){return '<a href="'+a.getAttribute('href')+'">'+a.innerHTML+'</a>'}).join('');
+    lk.innerHTML=[].slice.call(document.querySelectorAll('nav.main a')).map(function(a){return '<a href="'+a.getAttribute('href')+'"'+(a.dataset.tab?' data-tab="'+a.dataset.tab+'" data-slug="'+a.dataset.slug+'"':'')+'>'+a.innerHTML+'</a>'}).join('');
     function set(o){sheet.hidden=!o;btn.setAttribute('aria-expanded',String(o))}
     btn.addEventListener('click',function(){set(sheet.hidden)});
     sheet.addEventListener('click',function(e){if(e.target.closest('a')||e.target.hasAttribute('data-close'))set(false)});
@@ -1636,6 +1637,12 @@ html.big{font-size:18px}html.big body{font-size:18px}
   function tabset(pairs){pairs.forEach(function(p){var b=document.getElementById(p[0]);if(!b)return;b.addEventListener('click',function(){pairs.forEach(function(x){var on=x===p;var bx=document.getElementById(x[0]);if(!bx)return;bx.setAttribute('aria-selected',String(on));document.getElementById(x[1]).hidden=!on})})})}
   tabset([['tabJoin','pJoin'],['tabGriev','pGriev'],['tabLegal','pLegal'],['tabContact','pContact']]);
   tabset([['tabDocs','pDocs'],['tabSch','pSch'],['tabRights','pRights'],['tabExam','pExam']]);
+  /* links that open a specific services tab and jump to its form */
+  (function(){var SL={adhesion:'tabJoin',chikaya:'tabGriev',istichara:'tabLegal',contact:'tabContact'};
+    function go(id,smooth){var b=document.getElementById(id);if(!b)return;b.click();var p=document.getElementById(b.getAttribute('aria-controls'));var f=p&&p.querySelector('form');(f||document.getElementById('services')).scrollIntoView({behavior:smooth?'smooth':'auto',block:'start'})}
+    document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-tab]');if(!a)return;e.preventDefault();go(a.dataset.tab,true);try{history.replaceState(null,'','#'+a.dataset.slug)}catch(_){}});
+    var h=location.hash.slice(1);if(SL[h])setTimeout(function(){go(SL[h],false)},60);
+    window.addEventListener('hashchange',function(){var k=location.hash.slice(1);if(SL[k])go(SL[k],true)})})();
   document.querySelectorAll('a[href="#guide"]').forEach(function(a){if(/طعن|recours/i.test(a.textContent))a.addEventListener('click',function(){document.getElementById('tabDocs').click();dq.value='طعن';renderDocs()})});
   /* agenda filter + hide past events */
   (function(){var today=new Date().toISOString().slice(0,10);
