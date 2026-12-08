@@ -372,6 +372,13 @@ footer .brand img{width:52px}
 .arch .photo{object-position:45% 20%}
 html[lang="ar"] .arch .photo{transform:scaleX(-1)}
 .card.feat .photo{object-position:40% 30%}
+.thumb button.cnt{border:0;font-family:inherit;cursor:pointer}
+.thumb button.cnt:hover{background:rgb(0 0 0 / .75)}
+.thumb .gopen{position:absolute;inset:0;border:0;padding:0;background:none;cursor:zoom-in}
+.strip .ph button.gopen{position:absolute;inset:0;border:0;padding:0;background:none;cursor:zoom-in}
+.gal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:.7rem;padding:1rem;width:100%;box-sizing:border-box;align-self:stretch}
+.gal-grid a{display:block;border-radius:10px;overflow:hidden;aspect-ratio:4/3;background:#000}
+.gal-grid img{width:100%;height:100%;object-fit:cover;display:block}
 .thumb:has(.photo) .zel,.ph:has(.photo) .zel,.arch:has(.photo) .zel{display:none}
 .voices{background:var(--paper-2)}
 .vstrip{display:flex;gap:1.2rem;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-block:.3rem}
@@ -950,7 +957,13 @@ html.big{font-size:18px}html.big body{font-size:18px}
         </div>
       </div>
       <div class="news-grid" id="newsGrid">
-        <article class="card feat" data-c="meet">
+        <article class="card feat" data-c="meet" id="act-el261206">
+          <div class="thumb"><img class="photo" src="assets/activities/انتخاب-المكتب-المحلي-2026-12-06-6.jpg" alt="صورة جماعية لمنخرطي الجامعة الحرة للتعليم بتاونات يحملون لافتة المكتب الإقليمي" loading="lazy"><button type="button" class="gopen" data-gal="el261206" aria-label="عرض الصور"></button><button type="button" class="cnt" data-gal="el261206"><span class="ar">📷 7 صور</span><span class="fr">📷 7 photos</span></button></div>
+          <div class="bd"><div class="mt"><span class="k"><span class="ar">محطة تنظيمية</span><span class="fr">Vie organisationnelle</span></span><span>2026/12/06</span></div>
+          <h3><span class="ar">انتخاب أعضاء المكتب المحلي للجامعة الحرة للتعليم</span><span class="fr">Élection des membres du bureau local de la FAE</span></h3>
+          <p><span class="ar">في أجواء طبعتها روح الديمقراطية والمسؤولية، وسادها الاحترام المتبادل وروح الأخوة والتوافق، عاش فرع الجامعة الحرة للتعليم بتاونات محطة تنظيمية متميزة، تم خلالها انتخاب أعضاء المكتب المحلي للجامعة الحرة للتعليم.</span><span class="fr">Dans un climat empreint de démocratie et de responsabilité, de respect mutuel, de fraternité et de consensus, la section FAE de Taounate a vécu une étape organisationnelle marquante, au cours de laquelle les membres du bureau local de la FAE ont été élus.</span></p></div>
+        </article>
+        <article class="card" data-c="meet">
           <div class="thumb"><svg class="zel" aria-hidden="true"><rect width="100%" height="100%" fill="url(#zp)"/></svg><span class="lbl"><span class="ar">صورة النشاط</span><span class="fr">Photo de l'activité</span></span><span class="cnt">▣ 12</span></div>
           <div class="bd"><div class="mt"><span class="k"><span class="ar">لقاء</span><span class="fr">Réunion</span></span><span>2026/11/28</span></div>
           <h3><span class="ar">لقاء تواصلي مع المدير الإقليمي حول الحركة المحلية والخصاص بالوسط القروي</span><span class="fr">Réunion avec le directeur provincial sur le mouvement local et le déficit rural</span></h3>
@@ -974,12 +987,6 @@ html.big{font-size:18px}html.big body{font-size:18px}
           <h3><span class="ar">جمع عام لتجديد المكاتب المحلية</span><span class="fr">Assemblée générale de renouvellement des bureaux locaux</span></h3>
           <p><span class="ar">انتخاب مكاتب محلية جديدة بكل من تيسة وقرية با محمد.</span><span class="fr">Élection de nouveaux bureaux à Tissa et Karia Ba Mohamed.</span></p></div>
         </article>
-        <article class="card" data-c="field">
-          <div class="thumb"><svg class="zel" aria-hidden="true"><rect width="100%" height="100%" fill="url(#zp)"/></svg><span class="cnt">▣ 10</span></div>
-          <div class="bd"><div class="mt"><span class="k"><span class="ar">زيارة</span><span class="fr">Terrain</span></span><span>2026/10/10</span></div>
-          <h3><span class="ar">مواكبة الدخول المدرسي بالمناطق الجبلية</span><span class="fr">Suivi de la rentrée en zone de montagne</span></h3>
-          <p><span class="ar">رصد الاكتظاظ والخصاص في الأطر التربوية.</span><span class="fr">Sureffectifs et manque d'encadrement relevés.</span></p></div>
-        </article>
       </div>
 
       <div class="gal">
@@ -988,6 +995,13 @@ html.big{font-size:18px}html.big body{font-size:18px}
           <div class="arrows"><button type="button" id="gPrev" aria-label="السابق">‹</button><button type="button" id="gNext" aria-label="التالي">›</button></div>
         </div>
         <div class="strip" id="strip" tabindex="0" aria-label="ألبوم الصور">
+          <figure><div class="ph"><img class="photo" src="assets/activities/انتخاب-المكتب-المحلي-2026-12-06-6.jpg" alt="" loading="lazy"><button type="button" class="gopen" data-gal="el261206" data-i="5" aria-label="تكبير الصورة"></button></div><figcaption><span class="ar">انتخاب المكتب المحلي · 06/12/2026</span><span class="fr">Élection du bureau local · 06/12/2026</span></figcaption></figure>
+          <figure><div class="ph"><img class="photo" src="assets/activities/انتخاب-المكتب-المحلي-2026-12-06-3.jpg" alt="" loading="lazy"><button type="button" class="gopen" data-gal="el261206" data-i="2" aria-label="تكبير الصورة"></button></div><figcaption><span class="ar">انتخاب المكتب المحلي · 06/12/2026</span><span class="fr">Élection du bureau local · 06/12/2026</span></figcaption></figure>
+          <figure><div class="ph"><img class="photo" src="assets/activities/انتخاب-المكتب-المحلي-2026-12-06-1.jpg" alt="" loading="lazy"><button type="button" class="gopen" data-gal="el261206" data-i="0" aria-label="تكبير الصورة"></button></div><figcaption><span class="ar">انتخاب المكتب المحلي · 06/12/2026</span><span class="fr">Élection du bureau local · 06/12/2026</span></figcaption></figure>
+          <figure><div class="ph"><img class="photo" src="assets/activities/انتخاب-المكتب-المحلي-2026-12-06-2.jpg" alt="" loading="lazy"><button type="button" class="gopen" data-gal="el261206" data-i="1" aria-label="تكبير الصورة"></button></div><figcaption><span class="ar">انتخاب المكتب المحلي · 06/12/2026</span><span class="fr">Élection du bureau local · 06/12/2026</span></figcaption></figure>
+          <figure><div class="ph"><img class="photo" src="assets/activities/انتخاب-المكتب-المحلي-2026-12-06-4.jpg" alt="" loading="lazy"><button type="button" class="gopen" data-gal="el261206" data-i="3" aria-label="تكبير الصورة"></button></div><figcaption><span class="ar">انتخاب المكتب المحلي · 06/12/2026</span><span class="fr">Élection du bureau local · 06/12/2026</span></figcaption></figure>
+          <figure><div class="ph"><img class="photo" src="assets/activities/انتخاب-المكتب-المحلي-2026-12-06-5.jpg" alt="" loading="lazy"><button type="button" class="gopen" data-gal="el261206" data-i="4" aria-label="تكبير الصورة"></button></div><figcaption><span class="ar">انتخاب المكتب المحلي · 06/12/2026</span><span class="fr">Élection du bureau local · 06/12/2026</span></figcaption></figure>
+          <figure><div class="ph"><img class="photo" src="assets/activities/انتخاب-المكتب-المحلي-2026-12-06-7.jpg" alt="" loading="lazy"><button type="button" class="gopen" data-gal="el261206" data-i="6" aria-label="تكبير الصورة"></button></div><figcaption><span class="ar">انتخاب المكتب المحلي · 06/12/2026</span><span class="fr">Élection du bureau local · 06/12/2026</span></figcaption></figure>
           <figure><div class="ph"><svg class="zel" aria-hidden="true"><rect width="100%" height="100%" fill="url(#zp)"/></svg></div><figcaption><span class="ar">اللقاء مع المديرية الإقليمية</span><span class="fr">Réunion à la direction provinciale</span></figcaption></figure>
           <figure><div class="ph" style="background:var(--red)"><svg class="zel" aria-hidden="true"><rect width="100%" height="100%" fill="url(#zp)"/></svg></div><figcaption><span class="ar">وقفة تضامنية أمام المديرية</span><span class="fr">Sit-in de solidarité</span></figcaption></figure>
           <figure><div class="ph" style="background:var(--green-zel)"><svg class="zel" aria-hidden="true"><rect width="100%" height="100%" fill="url(#zp)"/></svg></div><figcaption><span class="ar">اليوم التكويني لفائدة المنخرطين</span><span class="fr">Journée de formation des adhérents</span></figcaption></figure>
@@ -1713,6 +1727,13 @@ html.big{font-size:18px}html.big body{font-size:18px}
     document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',render)});
     render();setTimeout(fromHash,30);window.addEventListener('hashchange',fromHash);
   })();
+  /* ===== ألبومات الأنشطة: لإضافة نشاط جديد أضف عنصرا هنا + بطاقة في #newsGrid (data-gal="المعرّف") ===== */
+  var GALLERIES={
+    el261206:{ar:'انتخاب أعضاء المكتب المحلي للجامعة الحرة للتعليم · 06/12/2026',fr:'Élection des membres du bureau local de la FAE · 06/12/2026',dir:'assets/activities/انتخاب-المكتب-المحلي-2026-12-06-',n:7}
+  };
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-gal]');if(!b)return;var g=GALLERIES[b.dataset.gal];if(!g)return;e.preventDefault();
+    ++vToken;var fr=root.lang==='fr';vTitle.textContent=fr?g.fr:g.ar;vDl.hidden=true;var h='';for(var i=1;i<=g.n;i++)h+='<a href="'+g.dir+i+'.jpg" target="_blank" rel="noopener"><img loading="lazy" src="'+g.dir+i+'.jpg" alt=""></a>';
+    vBody.innerHTML='<div class="gal-grid">'+h+'</div>';vBody.scrollTop=0;if(viewer.showModal&&!viewer.open)viewer.showModal();else viewer.setAttribute('open','')});
   function closeDoc(){vToken++;if(viewer.close)viewer.close();else viewer.removeAttribute('open')}
   document.getElementById('vClose').addEventListener('click',closeDoc);
   viewer.addEventListener('click',function(e){if(e.target===viewer)closeDoc()});
