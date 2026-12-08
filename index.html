@@ -1576,7 +1576,7 @@ html.big{font-size:18px}html.big body{font-size:18px}
     function pages(){return Math.max(1,cards.length-per()+1)}
     var idx=0;
     function draw(){dots.innerHTML='';for(var i=0;i<pages();i++){var d=document.createElement('i');if(i===idx)d.className='on';dots.appendChild(d)}}
-    function go(i){idx=(i+pages())%pages();cards[idx].scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'});draw()}
+    function go(i){idx=(i+pages())%pages();var cr=cards[idx].getBoundingClientRect(),vr=vs.getBoundingClientRect(),rtl=getComputedStyle(vs).direction==='rtl';vs.scrollBy({left:rtl?cr.right-vr.right:cr.left-vr.left,behavior:'smooth'});draw()}
     document.getElementById('vNext').addEventListener('click',function(){go(idx+1)});
     document.getElementById('vPrev').addEventListener('click',function(){go(idx-1)});
     vs.addEventListener('keydown',function(e){var rtl=root.dir==='rtl';if(e.key==='ArrowLeft'){e.preventDefault();go(idx+(rtl?1:-1))}if(e.key==='ArrowRight'){e.preventDefault();go(idx+(rtl?-1:1))}});
