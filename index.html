@@ -1871,7 +1871,7 @@ form.f.art-f .or::before,form.f.art-f .or::after{content:"";flex:1;height:1px;ba
   LINKS.channel='https://whatsapp.com/channel/0029Vb9TmzhLNSa5LWgemf2R';   // رابط قناة الواتساب
   document.querySelectorAll('[data-link="channel"]').forEach(function(a){a.href=LINKS.channel});
   /* Membership + grievance forms → Formspree (same ID as the contact form, or set one per form) */
-  var FORMS={join:'xbgylnze',griev:'',legal:'',poll:''};  // join = انخراط; griev (شكاية سرية) has its own private form: never falls back to the contact form
+  var FORMS={join:'xbgylnze',griev:'xrpkbnod',legal:'',poll:''};  // join = انخراط; griev (شكاية سرية) has its own private form: never falls back to the contact form
   function mkRef(){var d=new Date(),p=function(n){return ('0'+n).slice(-2)};var c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r='';for(var i=0;i<4;i++)r+=c[Math.floor(Math.random()*c.length)];return 'FAE-'+String(d.getFullYear()).slice(2)+p(d.getMonth()+1)+p(d.getDate())+'-'+r}
   function fsId(k){if(k==='griev')return FORMS.griev;return FORMS[k]||(typeof FORMSPREE_ID!=='undefined'?FORMSPREE_ID:'')}
   function wire(id,key,subject){var fm=document.getElementById(id),okEl=fm.querySelector('.ok'),btn=fm.querySelector('button[type=submit]');
