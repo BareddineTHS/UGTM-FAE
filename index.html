@@ -2,6 +2,10 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<!-- Security: only these outside services may run code or receive data (Google Fonts, GoatCounter stats, Formspree forms, YouTube/Facebook video). Add a host here if a new service is wired in. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self' https://formspree.io https://ugtmfae.goatcounter.com; frame-src 'self' https://www.youtube-nocookie.com https://www.facebook.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>الجامعة الحرة للتعليم · المكتب الإقليمي بتاونات</title>
 <meta name="description" content="الموقع الرسمي للمكتب الإقليمي للجامعة الحرة للتعليم بتاونات (الاتحاد العام للشغالين بالمغرب): بلاغات، بيانات، أنشطة وخدمات المنخرطين. Site du bureau provincial de la FAE-UGTM à Taounate.">
@@ -33,7 +37,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"الجامعة الحرة للتعليم - المكتب الإقليمي بتاونات","alternateName":"FAE UGTM Taounate","url":"https://bareddineths.github.io/UGTM-FAE/","logo":"https://bareddineths.github.io/UGTM-FAE/emblem.png","parentOrganization":{"@type":"Organization","name":"الاتحاد العام للشغالين بالمغرب","url":"https://ugtm.ma/"},"address":{"@type":"PostalAddress","addressLocality":"Taounate","addressCountry":"MA"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Aref+Ruqaa:wght@700&family=Marcellus&family=Amiri:wght@400;700&family=Cairo:wght@400;600;800&family=Reem+Kufi:wght@500;700&family=Cormorant+Garamond:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Aref+Ruqaa:wght@700&family=Marcellus&display=swap">
 <style>
 /* Layout: institutional portal. Utility bar, crest header, sticky nav, then a green zellige hero with a "latest statement" document,
    followed by alternating paper / green bands. Moroccan arches frame photos. */
@@ -439,7 +443,7 @@ html[lang="fr"] .vt-head h3{font-family:var(--ff-fr-display)}
 .sh.fb:hover{color:#fff;background:#1877F2;border-color:#1877F2}
 .sh.wa:hover{color:#fff;background:#25D366;border-color:#25D366}
 button.sh{cursor:pointer;padding:0;font:inherit}
-.sh.nt:hover,.sh.nt.ok{color:#fff;background:var(--green);border-color:var(--green)}
+.sh.nshare:hover,.sh.nshare.ok{color:#fff;background:var(--green);border-color:var(--green)}
 .act-share{display:flex;align-items:center;gap:.5rem;margin-top:.8rem;padding-top:.7rem;border-top:1px solid var(--line);font-size:.8rem;font-weight:700;color:var(--ink-soft)}
 .rep .ft .acts{display:flex;align-items:center;gap:.6rem}
 .see-all{display:inline-flex;margin-top:1.4rem;font-weight:600;color:var(--green-zel);text-decoration:none}
@@ -868,6 +872,51 @@ form.f.art-f .or::before,form.f.art-f .or::after{content:"";flex:1;height:1px;ba
 @media (prefers-reduced-motion:reduce){.pg-out,.pg-in{animation:none}}
 .cur-grid .dc .thumb{display:block;width:100%;aspect-ratio:1200/849;object-fit:cover;border-radius:8px;margin:-.2rem 0 .6rem;border:1px solid rgb(0 0 0 / .08);cursor:pointer;background:#f6eef2}
 .cur-soon{grid-column:1/-1;text-align:center;padding:2.2rem 1rem;border:1.5px dashed rgb(122 17 69 / .3);border-radius:14px;color:var(--ink-soft)}.cur-soon b{display:block;color:#7A1145;font-size:1.15rem;margin-bottom:.3rem}
+/* ===== bug sweep 2026-12-09 ===== */
+html,body{overflow-x:clip}
+body{margin:0}
+.nt-row{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:960px){.nt-row,.off-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.nt-row .nt{min-width:0;overflow-wrap:anywhere;height:auto;min-height:0}}
+/* squares, but let a long greeting grow instead of spilling out */
+@supports (aspect-ratio:1){@media (max-width:640px){.nt-row .nt{aspect-ratio:auto;min-height:calc((100vw - 48px - .6rem)/2)}}}
+img{max-width:100%}
+/* site search */
+nav.main .wrap{display:flex;align-items:center;gap:.4rem}
+nav.main ul{flex:1;min-width:0}
+.nav-srch{flex:none;display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--line);background:var(--card);color:var(--ink-soft);border-radius:999px;padding:.4rem .85rem;font:600 .85rem var(--ff-body);cursor:pointer}
+.nav-srch:hover{color:var(--ink);border-color:var(--red)}
+@media (max-width:1100px){.nav-srch span{display:none}.nav-srch{padding:.45rem}}
+.msheet-srch{display:flex;align-items:center;gap:.6rem;width:100%;margin-bottom:.7rem;padding:.8rem 1rem;border-radius:14px;border:1px solid var(--line);background:var(--paper);color:var(--ink-soft);font:500 .95rem var(--ff-body);cursor:pointer;text-align:start}
+dialog.srch{border:0;padding:0;width:min(680px,100vw);max-width:100vw;max-height:min(84vh,100%);margin:6vh auto auto;border-radius:18px;background:var(--card);color:var(--ink);box-shadow:0 30px 60px -20px rgb(0 0 0 / .45);overflow:hidden}
+dialog.srch[open]{display:flex;flex-direction:column}
+dialog.srch::backdrop{background:rgb(20 5 12 / .5);backdrop-filter:blur(3px)}
+.srch-top{display:flex;gap:.5rem;align-items:center;padding:.8rem;border-bottom:1px solid var(--line)}
+.srch-f{flex:1;position:relative;min-width:0}
+.srch-f svg{position:absolute;inset-inline-start:.85rem;top:50%;transform:translateY(-50%);color:var(--ink-soft);pointer-events:none}
+.srch-f input{width:100%;font:500 1rem var(--ff-body);padding:.75rem 1rem;padding-inline-start:2.6rem;border:1.5px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);outline:none}
+.srch-f input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+.srch-f input:focus{border-color:var(--green-zel)}
+.srch-x{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.srch-scope{display:flex;gap:.4rem;padding:.6rem .8rem 0;flex-wrap:wrap}
+.srch-scope button{border:1px solid var(--line);background:var(--card);color:var(--ink-soft);border-radius:999px;padding:.35rem .9rem;font:600 .82rem var(--ff-body);cursor:pointer}
+.srch-scope button[aria-pressed="true"]{background:var(--green);color:var(--on-green);border-color:var(--green)}
+.srch-out{overflow:auto;padding:.4rem .8rem 1rem;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.srch-out ul{list-style:none;margin:0;padding:0}
+.srch-g{font-size:.85rem;margin:.9rem .2rem .4rem;color:var(--green-zel)}
+.srch-g span{display:inline-block;min-width:1.6em;text-align:center;font-size:.75rem;background:var(--paper-2);color:var(--ink-soft);border-radius:999px;padding:0 .4rem;margin-inline-start:.3rem}
+.srch-sub{font-size:.75rem;font-weight:700;color:var(--ink-soft);margin:.6rem .3rem .2rem}
+.srch-r{display:flex;gap:.7rem;align-items:flex-start;width:100%;text-align:start;border:0;background:transparent;color:inherit;padding:.6rem .55rem;border-radius:12px;cursor:pointer;font:inherit}
+.srch-r:hover,.srch-r:focus-visible{background:var(--paper-2);outline:none}
+.srch-ic{flex:none;width:1.4rem;text-align:center;line-height:1.5}
+.srch-t{min-width:0;flex:1}
+.srch-t b{display:block;font-size:.93rem;line-height:1.5;overflow-wrap:anywhere}
+.srch-t small{display:block;font-size:.78rem;color:var(--ink-soft);line-height:1.5;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.srch-out mark{background:color-mix(in srgb,var(--gold) 45%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+.srch-hint,.srch-none,.srch-more{color:var(--ink-soft);font-size:.88rem;padding:.6rem .3rem;margin:0}
+.srch-more{font-size:.78rem;padding:.1rem .9rem}
+.srch-hit{outline:3px solid var(--gold);outline-offset:4px;border-radius:12px;transition:outline-color 1.5s}
+@media (max-width:640px){dialog.srch{width:100vw;height:100%;max-height:100%;margin:0;border-radius:0}.srch-top{padding-top:calc(.8rem + env(safe-area-inset-top,0px))}}
 </style>
 <script data-goatcounter="https://ugtmfae.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -898,7 +947,7 @@ form.f.art-f .or::before,form.f.art-f .or::after{content:"";flex:1;height:1px;ba
         <div class="t2"><span class="ar"><b>المكتب الإقليمي بتاونات</b><span class="t2x"> · الاتحاد العام للشغالين بالمغرب</span></span><span class="fr"><b>Bureau provincial de Taounate</b><span class="t2x"> · UGTM</span></span></div>
       </div>
     </a>
-    <div class="util-r"><button type="button" class="a11y thm" id="themeBtn" aria-label="الوضع الليلي / Mode sombre" title="الوضع الليلي / Mode sombre"><svg class="i-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button type="button" class="a11y" id="a11yBtn" aria-pressed="false" title="تكبير الخط / Agrandir le texte">A+</button><div class="lang" role="group" aria-label="Langue / اللغة">
+    <div class="util-r"><button type="button" class="a11y thm srch-open" data-search aria-label="بحث في الموقع / Rechercher" title="بحث / Rechercher (/)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button><button type="button" class="a11y thm" id="themeBtn" aria-label="الوضع الليلي / Mode sombre" title="الوضع الليلي / Mode sombre"><svg class="i-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button type="button" class="a11y" id="a11yBtn" aria-pressed="false" title="تكبير الخط / Agrandir le texte">A+</button><div class="lang" role="group" aria-label="Langue / اللغة">
       <button type="button" id="btnAr" data-lang="ar" aria-pressed="true"><span class="lg-long">العربية</span><span class="lg-short">ع</span></button>
       <button type="button" id="btnFr" data-lang="fr" aria-pressed="false"><span class="lg-long">Français</span><span class="lg-short">FR</span></button>
     </div></div>
@@ -918,6 +967,7 @@ form.f.art-f .or::before,form.f.art-f .or::after{content:"";flex:1;height:1px;ba
       <li><a href="#services" data-tab="tabJoin" data-slug="adhesion"><span class="ar">الانخراط والشكايات</span><span class="fr">Adhésion & réclamations</span></a></li>
       <li><a href="#articles"><span class="ar">مقالات</span><span class="fr">Articles</span></a></li>
     </ul>
+    <button type="button" class="nav-srch" data-search aria-label="بحث في الموقع / Rechercher"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="ar">بحث</span><span class="fr">Rechercher</span></button>
   </div>
 </nav>
 
@@ -1003,13 +1053,13 @@ form.f.art-f .or::before,form.f.art-f .or::after{content:"";flex:1;height:1px;ba
           <div class="thumb"><img class="photo" src="assets/activities/انتخاب-المكتب-المحلي-2026-12-06-6.jpg" alt="صورة جماعية لمنخرطي الجامعة الحرة للتعليم بتاونات يحملون لافتة المكتب الإقليمي" loading="lazy"><button type="button" class="gopen" data-repimg="docs/انتخاب أعضاء المكتب المحلي للجامعة الحرة للتعليم.jpg" data-reppdf="docs/انتخاب أعضاء المكتب المحلي للجامعة الحرة للتعليم.pdf" data-reptitle="انتخاب أعضاء المكتب المحلي للجامعة الحرة للتعليم" aria-label="عرض النشاط"></button><button type="button" class="cnt" data-gal="el261206"><span class="ar">📷 7 صور</span><span class="fr">📷 7 photos</span></button></div>
           <div class="bd"><div class="mt"><span class="k"><span class="ar">محطة تنظيمية</span><span class="fr">Vie organisationnelle</span></span><span>2026/12/06</span></div>
           <h3><span class="ar">انتخاب أعضاء المكتب المحلي للجامعة الحرة للتعليم</span><span class="fr">Élection des membres du bureau local de la FAE</span></h3>
-          <p><span class="ar">في أجواء طبعتها روح الديمقراطية والمسؤولية، وسادها الاحترام المتبادل وروح الأخوة والتوافق، عاش فرع الجامعة الحرة للتعليم بتاونات محطة تنظيمية متميزة، تم خلالها انتخاب أعضاء المكتب المحلي للجامعة الحرة للتعليم.</span><span class="fr">Dans un climat empreint de démocratie et de responsabilité, de respect mutuel, de fraternité et de consensus, la section FAE de Taounate a vécu une étape organisationnelle marquante, au cours de laquelle les membres du bureau local de la FAE ont été élus.</span></p><a class="more-r" href="#" data-repimg="docs/انتخاب أعضاء المكتب المحلي للجامعة الحرة للتعليم.jpg" data-reppdf="docs/انتخاب أعضاء المكتب المحلي للجامعة الحرة للتعليم.pdf" data-reptitle="انتخاب أعضاء المكتب المحلي للجامعة الحرة للتعليم"><span class="ar">عرض النشاط كاملا ←</span><span class="fr">Voir l'activité →</span></a><div class="act-share"><span class="ar">شارك:</span><span class="fr">Partager :</span><span class="share"><a class="sh wa" href="#" target="_blank" rel="noopener" data-net="wa" data-share="act-el261206" data-title="انتخاب أعضاء المكتب المحلي للجامعة الحرة للتعليم" aria-label="قناة واتساب"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg></a><a class="sh fb" href="#" target="_blank" rel="noopener" data-net="fb" data-share="act-el261206" data-title="انتخاب أعضاء المكتب المحلي للجامعة الحرة للتعليم" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.2-.6.6-.6z"/></svg></a><button type="button" class="sh nt" data-share="act-el261206" data-title="انتخاب أعضاء المكتب المحلي للجامعة الحرة للتعليم" aria-label="مشاركة / Partager" title="مشاركة أو نسخ الرابط"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button></span></div></div>
+          <p><span class="ar">في أجواء طبعتها روح الديمقراطية والمسؤولية، وسادها الاحترام المتبادل وروح الأخوة والتوافق، عاش فرع الجامعة الحرة للتعليم بتاونات محطة تنظيمية متميزة، تم خلالها انتخاب أعضاء المكتب المحلي للجامعة الحرة للتعليم.</span><span class="fr">Dans un climat empreint de démocratie et de responsabilité, de respect mutuel, de fraternité et de consensus, la section FAE de Taounate a vécu une étape organisationnelle marquante, au cours de laquelle les membres du bureau local de la FAE ont été élus.</span></p><a class="more-r" href="#" data-repimg="docs/انتخاب أعضاء المكتب المحلي للجامعة الحرة للتعليم.jpg" data-reppdf="docs/انتخاب أعضاء المكتب المحلي للجامعة الحرة للتعليم.pdf" data-reptitle="انتخاب أعضاء المكتب المحلي للجامعة الحرة للتعليم"><span class="ar">عرض النشاط كاملا ←</span><span class="fr">Voir l'activité →</span></a><div class="act-share"><span class="ar">شارك:</span><span class="fr">Partager :</span><span class="share"><a class="sh wa" href="#" target="_blank" rel="noopener" data-net="wa" data-share="act-el261206" data-title="انتخاب أعضاء المكتب المحلي للجامعة الحرة للتعليم" aria-label="قناة واتساب"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg></a><a class="sh fb" href="#" target="_blank" rel="noopener" data-net="fb" data-share="act-el261206" data-title="انتخاب أعضاء المكتب المحلي للجامعة الحرة للتعليم" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.2-.6.6-.6z"/></svg></a><button type="button" class="sh nshare" data-share="act-el261206" data-title="انتخاب أعضاء المكتب المحلي للجامعة الحرة للتعليم" aria-label="مشاركة / Partager" title="مشاركة أو نسخ الرابط"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button></span></div></div>
         </article>
         <article class="card" data-c="meet" id="act-k1115">
           <div class="thumb"><img class="photo" src="assets/activities/تأسيس-المكتب-المحلي-تمزكانة-2026-11-15.jpg" alt="صورة جماعية لأعضاء المكتب المحلي بتمزكانة" loading="lazy"><button type="button" class="gopen" data-repimg="docs/تأسيس المكتب المحلي للجامعة الحرة للتعليم بتمزكانة.jpg" data-reppdf="docs/تأسيس المكتب المحلي للجامعة الحرة للتعليم بتمزكانة.pdf" data-reptitle="تأسيس المكتب المحلي للجامعة الحرة للتعليم بتمزكانة" aria-label="عرض النشاط"></button></div>
           <div class="bd"><div class="mt"><span class="k"><span class="ar">محطة تنظيمية</span><span class="fr">Vie organisationnelle</span></span><span>2026/11/15</span></div>
           <h3><span class="ar">تأسيس المكتب المحلي للجامعة الحرة للتعليم بتمزكانة</span><span class="fr">Création du bureau local de la FAE à Tamazgana</span></h3>
-          <p><span class="ar">جمع عام تأسيسي يوم 15 نونبر 2026 بإشراف المكتب الإقليمي، أسفر عن انتخاب المكتب المحلي بتمزكانة، والكاتب المحلي: عماد التوزاني.</span><span class="fr">Assemblée constitutive du 15/11/2026, supervisée par le bureau provincial : élection du bureau local de Tamazgana (secrétaire local : Imad Touzani).</span></p><a class="more-r" href="#" data-repimg="docs/تأسيس المكتب المحلي للجامعة الحرة للتعليم بتمزكانة.jpg" data-reppdf="docs/تأسيس المكتب المحلي للجامعة الحرة للتعليم بتمزكانة.pdf" data-reptitle="تأسيس المكتب المحلي للجامعة الحرة للتعليم بتمزكانة"><span class="ar">عرض النشاط كاملا ←</span><span class="fr">Voir l'activité →</span></a><div class="act-share"><span class="ar">شارك:</span><span class="fr">Partager :</span><span class="share"><a class="sh wa" href="#" target="_blank" rel="noopener" data-net="wa" data-share="act-k1115" data-title="تأسيس المكتب المحلي للجامعة الحرة للتعليم بتمزكانة" aria-label="قناة واتساب"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg></a><a class="sh fb" href="#" target="_blank" rel="noopener" data-net="fb" data-share="act-k1115" data-title="تأسيس المكتب المحلي للجامعة الحرة للتعليم بتمزكانة" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.2-.6.6-.6z"/></svg></a><button type="button" class="sh nt" data-share="act-k1115" data-title="تأسيس المكتب المحلي للجامعة الحرة للتعليم بتمزكانة" aria-label="مشاركة / Partager" title="مشاركة أو نسخ الرابط"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button></span></div></div>
+          <p><span class="ar">جمع عام تأسيسي يوم 15 نونبر 2026 بإشراف المكتب الإقليمي، أسفر عن انتخاب المكتب المحلي بتمزكانة، والكاتب المحلي: عماد التوزاني.</span><span class="fr">Assemblée constitutive du 15/11/2026, supervisée par le bureau provincial : élection du bureau local de Tamazgana (secrétaire local : Imad Touzani).</span></p><a class="more-r" href="#" data-repimg="docs/تأسيس المكتب المحلي للجامعة الحرة للتعليم بتمزكانة.jpg" data-reppdf="docs/تأسيس المكتب المحلي للجامعة الحرة للتعليم بتمزكانة.pdf" data-reptitle="تأسيس المكتب المحلي للجامعة الحرة للتعليم بتمزكانة"><span class="ar">عرض النشاط كاملا ←</span><span class="fr">Voir l'activité →</span></a><div class="act-share"><span class="ar">شارك:</span><span class="fr">Partager :</span><span class="share"><a class="sh wa" href="#" target="_blank" rel="noopener" data-net="wa" data-share="act-k1115" data-title="تأسيس المكتب المحلي للجامعة الحرة للتعليم بتمزكانة" aria-label="قناة واتساب"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg></a><a class="sh fb" href="#" target="_blank" rel="noopener" data-net="fb" data-share="act-k1115" data-title="تأسيس المكتب المحلي للجامعة الحرة للتعليم بتمزكانة" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.2-.6.6-.6z"/></svg></a><button type="button" class="sh nshare" data-share="act-k1115" data-title="تأسيس المكتب المحلي للجامعة الحرة للتعليم بتمزكانة" aria-label="مشاركة / Partager" title="مشاركة أو نسخ الرابط"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button></span></div></div>
         </article>
         <article class="card" data-c="meet">
           <div class="thumb"><svg class="zel" aria-hidden="true"><rect width="100%" height="100%" fill="url(#zp)"/></svg><span class="lbl"><span class="ar">صورة النشاط</span><span class="fr">Photo de l'activité</span></span><span class="cnt">▣ 12</span></div>
@@ -1491,6 +1541,7 @@ form.f.art-f .or::before,form.f.art-f .or::after{content:"";flex:1;height:1px;ba
   <div class="msheet-bg" data-close></div>
   <div class="msheet-panel" role="dialog" aria-label="القائمة">
     <div class="msheet-grip"></div>
+    <button type="button" class="msheet-srch" data-search><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="ar">ابحث في الموقع…</span><span class="fr">Rechercher sur le site…</span></button>
     <div class="msheet-links" id="msheetLinks"></div>
     <div class="msheet-soc">
       <a class="cbtn wa" data-link="channel" href="https://whatsapp.com/channel/0029Vb9TmzhLNSa5LWgemf2R" target="_blank" rel="noopener"><span><span class="ar">قناة واتساب</span><span class="fr">Chaîne WhatsApp</span></span></a>
@@ -1498,6 +1549,14 @@ form.f.art-f .or::before,form.f.art-f .or::after{content:"";flex:1;height:1px;ba
     </div>
   </div>
 </div>
+<dialog class="srch" id="srch" aria-label="بحث / Recherche">
+  <div class="srch-top">
+    <div class="srch-f"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="srchQ" type="search" autocomplete="off" enterkeyhint="search" aria-label="بحث / Recherche" data-ph-ar="ابحث: ورقة العلاج، اسم مؤسسة، بلاغ…" data-ph-fr="Chercher : feuille de soins, école, communiqué…" placeholder="ابحث: ورقة العلاج، اسم مؤسسة، بلاغ…"></div>
+    <button type="button" class="srch-x" id="srchX" aria-label="إغلاق / Fermer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="srch-scope" id="srchScope" role="group" aria-label="نطاق البحث / Portée" hidden></div>
+  <div class="srch-out" id="srchOut" aria-live="polite"></div>
+</dialog>
 <dialog class="viewer" id="viewer" aria-labelledby="vTitle">
   <div class="v-head">
     <h3 id="vTitle"></h3>
@@ -1658,7 +1717,7 @@ form.f.art-f .or::before,form.f.art-f .or::after{content:"";flex:1;height:1px;ba
   /* ready-made Arabic WhatsApp texts per post, built by tools/make-share-pages.py */
   var TX={};fetch('s/texts.json').then(function(r){return r.ok?r.json():{}}).then(function(j){TX=j||{}}).catch(function(){});
   document.addEventListener('click',function(e){
-    var b=e.target.closest&&e.target.closest('button.sh.nt'); if(!b)return;e.preventDefault();var i=shareInfo(b);
+    var b=e.target.closest&&e.target.closest('button.sh.nshare'); if(!b)return;e.preventDefault();var i=shareInfo(b);
     if(navigator.share){navigator.share({title:i.title,url:i.url}).catch(function(){});return}
     var done=function(){var o=b.getAttribute('aria-label');b.classList.add('ok');b.setAttribute('aria-label',SL('تم نسخ الرابط','Lien copié'));b.title=SL('تم نسخ الرابط','Lien copié');setTimeout(function(){b.classList.remove('ok');b.setAttribute('aria-label',o);b.title=o},1800)};
     if(navigator.clipboard)navigator.clipboard.writeText(i.url).then(done,function(){prompt('',i.url)});else prompt('',i.url)});
@@ -1667,7 +1726,7 @@ form.f.art-f .or::before,form.f.art-f .or::after{content:"";flex:1;height:1px;ba
   function hl(s,q){if(!q)return esc(s);var n=norm(s),i=n.indexOf(q);if(i<0||n.length!==s.length)return esc(s);return esc(s.slice(0,i))+'<mark>'+esc(s.slice(i,i+q.length))+'</mark>'+esc(s.slice(i+q.length))}
   var aq=document.getElementById('aq'),at=document.getElementById('at'),ay=document.getElementById('ay'),al=document.getElementById('alist'),ac=document.getElementById('acount'),am=document.getElementById('amore');
   var shown=6;
-  var SHARE_HTML=function(id){return '<span class="share"><a class="sh wa" href="#" target="_blank" rel="noopener" data-net="wa" data-doc="'+id+'" aria-label="'+SL('مشاركة على واتساب','Partager sur WhatsApp')+'"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg></a><a class="sh fb" href="#" target="_blank" rel="noopener" data-net="fb" data-doc="'+id+'" aria-label="'+SL('مشاركة على فيسبوك','Partager sur Facebook')+'"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.2-.6.6-.6z"/></svg></a><button type="button" class="sh nt" data-doc="'+id+'" aria-label="'+SL('مشاركة أو نسخ الرابط','Partager / copier le lien')+'" title="'+SL('مشاركة أو نسخ الرابط','Partager / copier le lien')+'"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button></span>'};
+  var SHARE_HTML=function(id){return '<span class="share"><a class="sh wa" href="#" target="_blank" rel="noopener" data-net="wa" data-doc="'+id+'" aria-label="'+SL('مشاركة على واتساب','Partager sur WhatsApp')+'"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg></a><a class="sh fb" href="#" target="_blank" rel="noopener" data-net="fb" data-doc="'+id+'" aria-label="'+SL('مشاركة على فيسبوك','Partager sur Facebook')+'"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.2-.6.6-.6z"/></svg></a><button type="button" class="sh nshare" data-doc="'+id+'" aria-label="'+SL('مشاركة أو نسخ الرابط','Partager / copier le lien')+'" title="'+SL('مشاركة أو نسخ الرابط','Partager / copier le lien')+'"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button></span>'};
   window.SHARE_HTML=SHARE_HTML;
   function renderArc(){
     var q=norm(aq.value.trim()),t=at.value,y=ay.value,l=root.lang;
@@ -1722,7 +1781,7 @@ form.f.art-f .or::before,form.f.art-f .or::after{content:"";flex:1;height:1px;ba
     el.style.setProperty('--pgx',x+'px');el.classList.remove('pg-in');el.classList.add('pg-out');
     setTimeout(function(){render();el.classList.remove('pg-out');el.style.setProperty('--pgx',(-x)+'px');void el.offsetWidth;el.classList.add('pg-in');
       setTimeout(function(){el.classList.remove('pg-in')},320)},160)}
-  var org='all',dpage=0;
+  var org='all',dpage=0,docsH={};
   var orgsEl=document.getElementById('orgs'),docsEl=document.getElementById('docs'),dq=document.getElementById('dq');
   function renderDocs(){var l=root.lang,q=norm(dq.value.trim());
     orgsEl.innerHTML=ORGS.map(function(o){return '<button type="button" class="chip" data-o="'+o[0]+'" aria-pressed="'+(o[0]===org)+'">'+(l==='ar'?o[1]:o[2])+'</button>'}).join('');
@@ -1730,6 +1789,8 @@ form.f.art-f .or::before,form.f.art-f .or::after{content:"";flex:1;height:1px;ba
     var res=DOCSG.filter(function(d){return (org==='all'||d.o===org)&&(!q||norm([d.ar,d.fr,d.dar,d.dfr,on[d.o][1],on[d.o][2]].join(' ')).indexOf(q)>=0)});
     var per=window.matchMedia('(max-width:640px)').matches?6:9,pages=Math.max(1,Math.ceil(res.length/per));if(dpage>=pages)dpage=pages-1;if(dpage<0)dpage=0;var all=res;res=res.slice(dpage*per,dpage*per+per);
     docsEl.innerHTML=res.length?res.map(function(d){return '<article class="dc"><div class="top"><span class="org">'+(l==='ar'?on[d.o][1]:on[d.o][2])+'</span>'+(d.file?'':'<span class="ph-tag">'+(l==='ar'?'محتوى مؤقت':'Contenu provisoire')+'</span>')+'<span class="fmt">'+d.f+'</span></div><h3>'+esc(d[l])+'</h3><p>'+esc(l==='ar'?d.dar:d.dfr)+'</p><div class="ft"><span class="size">PDF · '+((d.kb||76)>=1024?((d.kb/1024).toFixed(1)+' MB'):((d.kb||76)+' KB'))+'</span><span class="btns"><button class="pv" type="button" data-preview="'+(d.file||'docs/modele.pdf')+'" data-title="'+esc(d[l])+'" data-fname="'+((d.file||'docs/modele.pdf').split('/').pop())+'"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>'+(l==='ar'?'معاينة':'Aperçu')+'</button><a class="dl" href="'+(d.file||'docs/modele.pdf')+'" download><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>'+(l==='ar'?'تحميل':'Télécharger')+'</a></span></div></article>'}).join(''):'<div class="arc-empty">'+(l==='ar'?'لا توجد وثيقة بهذا الاسم.':'Aucun document trouvé.')+'</div>';
+    /* keep the grid as tall as a full page, so a short last page doesn't pull the sections below upwards */
+    docsEl.style.minHeight='';if(all.length>per){if(res.length===per)docsH[per]=docsEl.offsetHeight;if(docsH[per])docsEl.style.minHeight=docsH[per]+'px'}
     var pg=document.getElementById('docsPg');if(all.length<=per){pg.hidden=true}else{pg.hidden=false;
       pg.innerHTML='<button type="button" class="pg-b" data-pg="-1"'+(dpage===0?' disabled':'')+' aria-label="'+(l==='ar'?'السابق':'Précédent')+'"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>'+
         '<span class="pg-n">'+(l==='ar'?'صفحة ':'Page ')+(dpage+1)+' / '+pages+'<small>'+all.length+(l==='ar'?' وثيقة':' documents')+'</small></span>'+
@@ -1738,7 +1799,7 @@ form.f.art-f .or::before,form.f.art-f .or::after{content:"";flex:1;height:1px;ba
   orgsEl.addEventListener('click',function(e){var b=e.target.closest('[data-o]');if(b&&b.dataset.o!==org){org=b.dataset.o;dpage=0;swapAnim(docsEl,0,renderDocs)}});
   dq.addEventListener('input',function(){dpage=0;renderDocs()});
   document.getElementById('docsPg').addEventListener('click',function(e){var b=e.target.closest('[data-pg]');if(!b||b.disabled)return;var d=+b.dataset.pg;dpage+=d;swapAnim(docsEl,d,renderDocs);var t=document.getElementById('orgs').getBoundingClientRect().top;if(t<0||t>innerHeight)document.getElementById('orgs').scrollIntoView({behavior:'smooth',block:'start'})});
-  window.matchMedia('(max-width:640px)').addEventListener('change',renderDocs);
+  window.matchMedia('(max-width:640px)').addEventListener('change',function(){docsH={};renderDocs()});
 
   /* ===== Teacher guide: schools (real data; source: etenma.com directory of MEN codes, Facebook pages found online) ===== */
   var COMMUNES=[["تاونات", "Taounate"], ["قرية بامحمد", "Karia Ba Mohamed"], ["غفساي", "Ghafsai"], ["طهر السوق", "Tahar Souk"], ["تيسة", "Tissa"], ["بوشابل", "Bouchabel"], ["اجبابرة", "Jbabra"], ["سيدي العابد", "Sidi El Abed"], ["الولجة", "El Oulja"], ["مولاي عبد الكريم", "Moulay Abdelkrim"], ["بني سنوس", "Bni Snous"], ["مولاي بوشتى", "Moulay Bouchta"], ["المكانسة", "Mkansa"], ["الغوازي", "Ghouazi"], ["كلاز", "Galaz"], ["اورتزاغ", "Ourtzagh"], ["سيدي الحاج امحمد", "Sidi El Haj M'hamed"], ["الرتبة", "Rtiba"], ["البيبان", "Bibane"], ["ودكة", "Oudka"], ["سيدي يحيى بني زروال", "Sidi Yahya Bni Zeroual"], ["سيدي يحيى المخفي", "Sidi Mokhfi"], ["تمزكانة", "Timezgana"], ["كيسان", "Kissane"], ["تبودة", "Tabouda"], ["تافرانت", "Tafrant"], ["عين مديونة", "Ain Mediouna"], ["بني وليد", "Bni Oulid"], ["بوعادل", "Bouadel"], ["بوهودة", "Bouhouda"], ["الزريزر", "Zrizer"], ["الخلالفة", "Khlalfa"], ["ارغيوة", "Rghioua"], ["مزراوة", "Mezraoua"], ["تمضيت", "Tamedit"], ["بني ونجل تافراوت", "Bni Ounjel Tafraout"], ["فناسة باب الحيط", "Fennassa Bab El Hit"], ["البسابسا", "Bsabsa"], ["واد جمعة", "Oued Jemaa"], ["راس الواد", "Ras El Oued"], ["سيدي امحمد بن لحسن", "Sidi M'hamed Ben Lahcen"], ["عين معطوف", "Ain Maatouf"], ["عين عائشة", "Ain Aicha"], ["اولاد داود", "Ouled Daoud"], ["بوعروس", "Bouarous"], ["عين لكدح", "Ain Legdah"], ["اولاد عياد", "Ouled Ayad"], ["مساسة", "Messassa"], ["اوطا بوعبان", "Outa Bouabane"]];
@@ -1806,7 +1867,7 @@ form.f.art-f .or::before,form.f.art-f .or::after{content:"";flex:1;height:1px;ba
     document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',renderCur)});renderCur()}
 
   /* ===== Document viewer (in-page) + direct download ===== */
-  var PDFJS='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+  var PDFJS='assets/vendor/pdfjs-3.11.174/';  /* self-hosted: no outside CDN needed */
   var pdfReady=null;
   function loadPdfJs(){if(pdfReady)return pdfReady;pdfReady=new Promise(function(res,rej){
     function add(src,cb){var s=document.createElement('script');s.src=src;s.onload=cb;s.onerror=function(){rej()};document.head.appendChild(s)}
@@ -1983,7 +2044,7 @@ form.f.art-f .or::before,form.f.art-f .or::after{content:"";flex:1;height:1px;ba
     return crypto.subtle.digest('SHA-256',new TextEncoder().encode(str)).then(function(b){return [].slice.call(new Uint8Array(b)).map(function(x){return ('0'+x.toString(16)).slice(-2)}).join('').slice(0,12)})}
   function siteBase(){return /^https?:/.test(location.protocol)&&!/claude|anthropic|usercontent/.test(location.hostname)?location.origin+location.pathname:SITE_URL}
   var qrLib=null;
-  function loadQR(){if(qrLib)return qrLib;qrLib=new Promise(function(res,rej){if(window.qrcode)return res(window.qrcode);var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js';s.onload=function(){res(window.qrcode)};s.onerror=function(){qrLib=null;rej()};document.head.appendChild(s)});return qrLib}
+  function loadQR(){if(qrLib)return qrLib;qrLib=new Promise(function(res,rej){if(window.qrcode)return res(window.qrcode);var s=document.createElement('script');s.src='assets/vendor/qrcode-1.4.4.js';s.onload=function(){res(window.qrcode)};s.onerror=function(){qrLib=null;rej()};document.head.appendChild(s)});return qrLib}
   var dlg=document.getElementById('cardDlg'),cin=document.getElementById('cardIn');
   function openDlg(){if(dlg.showModal&&!dlg.open)dlg.showModal();else dlg.setAttribute('open','')}
   function closeDlg(){if(dlg.close)dlg.close();else dlg.removeAttribute('open');if(/^#(card|v)=|^#cartes/.test(location.hash))try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
@@ -2108,6 +2169,7 @@ form.f.art-f .or::before,form.f.art-f .or::after{content:"";flex:1;height:1px;ba
   window.addEventListener('scroll',function(){if(Date.now()-navLock<1200)return;var y=window.scrollY+140,cur=null;allSecs.forEach(function(s){if(s.offsetTop<=y)cur=s});var cid=cur?(ALIAS[cur.id]||cur.id):'top';var idx=-1;links.forEach(function(a,i){if(a.getAttribute('href')==='#'+cid)idx=i});
     if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4)idx=links.length-1;
     links.forEach(function(a,i){a.classList.toggle('on',i===idx)})},{passive:true});
+  window.FAE_IDX={DOCSG:DOCSG,ORGS:ORGS,CUR:CUR,CURCY:CURCY,SCH:SCH,COMMUNES:COMMUNES,NOTES:NOTES,norm:norm};
 })();
 </script>
 <script>
@@ -2136,7 +2198,7 @@ try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch(e
       lang:'ar|fr|en', excerpt:'…', body:['paragraph 1','paragraph 2'], link:'optional Drive/PDF link'}
      Submissions go to Formspree: ARTICLE_FORM, or FORMSPREE_ID if left empty. */
   (function(){
-    var ARTICLES=[];
+    var ARTICLES=[];window.FAE_ARTICLES=ARTICLES;
     var ARTICLE_FORM='xoewvgkl';  // مقالات
     var CATS={union:['شؤون نقابية','Affaires syndicales'],pedago:['تربية وبيداغوجيا','Pédagogie'],rights:['حقوق ومسار مهني','Droits et carrière'],field:['تجارب من الميدان','Expériences de terrain'],opinion:['رأي','Opinion'],other:['أخرى','Autre']};
     var root=document.documentElement;
@@ -2193,6 +2255,108 @@ try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch(e
         .catch(function(){m('تعذّر الإرسال. المرجو المحاولة لاحقًا.','Échec de l\'envoi. Réessayez plus tard.',true)})
         .then(function(){btn.disabled=false})});
   })();
+</script>
+<script>
+/* ===== Site search (context-aware): results from the section/tab the visitor is on come first ===== */
+(function(){
+  var root=document.documentElement,X=window.FAE_IDX;if(!X)return;
+  var dlg=document.getElementById('srch'),inp=document.getElementById('srchQ'),out=document.getElementById('srchOut'),scopeEl=document.getElementById('srchScope');
+  if(!dlg)return;
+  function L(a,f){return root.lang==='ar'?a:f}
+  function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  var norm=X.norm;
+  /* contexts: [key, ar label, fr label] */
+  var CTX={docs:['الوثائق الإدارية','Documents administratifs'],cur:['المقررات الدراسية','Programmes scolaires'],sch:['المؤسسات التعليمية','Établissements'],exam:['الامتحان المهني','Examen professionnel'],
+    stm:['البلاغات والبيانات','Communiqués'],act:['الأنشطة','Activités'],svc:['الانخراط والخدمات','Adhésion et services'],art:['المقالات','Articles'],site:['أقسام الموقع','Rubriques du site']};
+  var TABCTX={tabDocs:'docs',tabCur:'cur',tabSch:'sch',tabExam:'exam',tabStm:'stm',tabRep:'stm',tabJoin:'svc',tabGriev:'svc',tabLegal:'svc',tabContact:'svc'};
+  var SECCTX={news:'act',statements:'stm',archive:'stm',services:'svc',articles:'art'};
+  /* where the visitor is now: the section under the upper part of the screen, and its open tab */
+  function here(){var secs=[].slice.call(document.querySelectorAll('main>section[id]')),cur=null,lim=innerHeight*.45;
+    secs.forEach(function(s){if(s.getBoundingClientRect().top<=lim)cur=s});
+    if(!cur||cur.getBoundingClientRect().bottom<60)return null;
+    var t=cur.querySelector('[role=tab][aria-selected="true"]');
+    return (t&&TABCTX[t.id])||SECCTX[cur.id]||null}
+  /* ---- index ---- */
+  var IDX=null;
+  function txt(el){return el?el.textContent.replace(/\s+/g,' ').trim():''}
+  function build(){var I=[],on={};X.ORGS.forEach(function(o){on[o[0]]=o});
+    X.DOCSG.forEach(function(d){var o=on[d.o]||['','',''];I.push({c:'docs',ar:d.ar,fr:d.fr,sar:o[1]+(d.dar?' · '+d.dar:''),sfr:o[2]+(d.dfr?' · '+d.dfr:''),k:[d.ar,d.fr,d.dar,d.dfr,o[1],o[2]].join(' '),
+      file:d.file,go:d.file?null:function(){goTab('tabDocs',function(){var q=document.getElementById('dq');q.value=d.ar;q.dispatchEvent(new Event('input'))},'dq')}})});
+    var cy={};X.CURCY.forEach(function(c){cy[c[0]]=c});
+    X.CUR.forEach(function(d){var c=cy[d.cy]||['','',''],s=d.sub||['',''];I.push({c:'cur',ar:d.ar,fr:d.fr,sar:c[1]+(s[0]?' · '+s[0]:''),sfr:c[2]+(s[1]?' · '+s[1]:''),k:[d.ar,d.fr,d.dar,d.dfr,c[1],c[2],s[0],s[1]].join(' '),file:d.file,go:d.file?null:function(){goTab('tabCur')}})});
+    var CY={p:['ابتدائي','Primaire'],c:['إعدادي','Collège'],l:['تأهيلي','Lycée']};
+    X.SCH.forEach(function(s){var cm=X.COMMUNES[s.c]||['',''],y=CY[s.cy]||['',''];I.push({c:'sch',ar:s.ar,fr:s.fr||s.ar,sar:y[0]+' · '+cm[0]+' · '+s.code,sfr:y[1]+' · '+cm[1]+' · '+s.code,k:[s.code,s.ar,s.fr,cm[0],cm[1],y[0],y[1]].join(' '),
+      go:function(){goTab('tabSch',function(){var c2=document.getElementById('sc2'),lv=document.getElementById('sl'),q=document.getElementById('sq');if(c2&&c2.value){c2.value='';c2.dispatchEvent(new Event('change'))}if(lv&&lv.value){lv.value='';lv.dispatchEvent(new Event('change'))}q.value=s.ar;q.dispatchEvent(new Event('input'))},'sq')}})});
+    (window.FAE_DOCS||[]).forEach(function(d){I.push({c:'stm',ar:d.ar,fr:d.fr,sar:d.no+' · '+d.d.split('-').reverse().join('/'),sfr:d.no+' · '+d.d.split('-').reverse().join('/'),k:[d.ar,d.fr,d.sar,d.sfr,d.no,d.d].join(' '),arc:d.file,title:d.ar,
+      go:d.file?null:function(){jump(document.getElementById('doc-'+d.id)||document.getElementById('archive'))}})});
+    [].slice.call(document.querySelectorAll('#news article.card')).forEach(function(a){var h=a.querySelector('h3'),p=a.querySelector('p');
+      I.push({c:'act',ar:txt(h&&h.querySelector('.ar'))||txt(h),fr:txt(h&&h.querySelector('.fr'))||txt(h),sar:txt(p&&p.querySelector('.ar')).slice(0,110),sfr:txt(p&&p.querySelector('.fr')).slice(0,110),k:txt(a),go:function(){jump(a)}})});
+    (X.NOTES||[]).forEach(function(n){I.push({c:'act',ar:n.ar,fr:n.fr,sar:'تهاني وتعازي',sfr:'Félicitations et condoléances',k:n.ar+' '+n.fr+' تهنئة تعزية',go:function(){jump(document.getElementById('ntRow'))}})});
+    (window.FAE_ARTICLES||[]).forEach(function(a){I.push({c:'art',ar:a.title,fr:a.title,sar:a.author||'',sfr:a.author||'',k:[a.title,a.author,a.role,a.excerpt,(a.body||[]).join(' ')].join(' '),go:function(){var el=document.getElementById('article-'+a.id);jump(el);var r=el&&el.querySelector('[data-read]');if(r)setTimeout(function(){r.click()},450)}})});
+    /* site sections and services */
+    var S=function(c,ar,fr,sar,sfr,kw,fn){I.push({c:c,ar:ar,fr:fr,sar:sar,sfr:sfr,k:ar+' '+fr+' '+kw,go:fn,sec:1})};
+    S('svc','طلب الانخراط','Demande d\'adhésion','واجب الانخراط 100 درهم في السنة','Cotisation 100 DH par an','انخراط منخرط عضوية واجب 100 درهم بطاقة adhesion cotisation',function(){goTab('tabJoin',null,'form')});
+    S('svc','بطاقة المنخرط الرقمية','Carte d\'adhérent numérique','بعد أداء الواجب بالمكتب','Après paiement au bureau','بطاقة رقم المنخرط carte numero',function(){goTab('tabJoin')});
+    S('svc','شكاية سرية','Réclamation confidentielle','لا يطّلع عليها إلا المكتب','Vue uniquement par le bureau','شكاية شكوى تظلم سرية plainte reclamation',function(){goTab('tabGriev',null,'form')});
+    S('svc','استشارة قانونية','Consultation juridique','عرض ملفك الإداري على المكتب','Votre dossier administratif','استشارة قانون قانونية محامي ملف consultation juridique',function(){goTab('tabLegal',null,'form')});
+    S('svc','تواصل مع المكتب','Contacter le bureau','واتساب، فيسبوك أو استمارة','WhatsApp, Facebook ou formulaire','تواصل اتصال واتساب فيسبوك بريد contact whatsapp facebook email',function(){goTab('tabContact',null,'form')});
+    S('exam','الامتحان المهني','Examen professionnel','التحضير والتسجيل','Préparation et inscription','امتحان الكفاءة المهنية ترقية examen professionnel promotion',function(){goTab('tabExam')});
+    S('cur','المقررات الدراسية','Programmes scolaires','حسب السلك والمادة','Par cycle et matière','مقررات دروس منهاج رياضيات فرنسية عربية programmes cours',function(){goTab('tabCur')});
+    S('sch','المؤسسات التعليمية بالإقليم','Établissements de la province','بحث باسم المؤسسة أو الجماعة','Par nom ou commune','مؤسسات مدارس اعداديات ثانويات جماعة ecoles etablissements',function(){goTab('tabSch',null,'sq')});
+    S('stm','أرشيف البلاغات والبيانات','Archive des communiqués','بحث بالرقم أو النوع أو السنة','Par numéro, type, année','ارشيف بلاغ بيان archive communique',function(){jump(document.getElementById('archive'))});
+    S('site','من نحن','Qui sommes-nous','المكتب الإقليمي بتاونات','Bureau provincial','من نحن تعريف المكتب about',function(){jump(document.getElementById('about'))});
+    S('site','كلمة الكاتب الإقليمي','Mot du secrétaire provincial','د. محمد كنوني','Dr Mohamed Guennouni','كلمة الكاتب كنوني guennouni secretaire',function(){jump(document.getElementById('secretary'))});
+    S('site','آراء المتابعين','Avis des abonnés','قالوا عنا','Ils parlent de nous','قالوا عنا تعليقات اراء avis',function(){jump(document.getElementById('voices'))});
+    S('site','شهادات بالفيديو','Témoignages vidéo','أرسل شهادتك','Envoyez votre témoignage','فيديو شهادة شهادات video temoignage',function(){jump(document.getElementById('videos'))});
+    S('site','استطلاع رأي المنخرطين','Sondage des adhérents','صوّت وشاهد النتائج','Votez et voyez les résultats','استطلاع تصويت راي sondage vote',function(){jump(document.getElementById('poll-sec'))});
+    S('art','المقالات','Articles','اكتب مقالك وأرسله للمراجعة','Proposez un article','مقالات مقال كتابة نشر article',function(){jump(document.getElementById('articles'))});
+    S('act','ألبوم الصور','Album photos','صور اللقاءات والوقفات','Photos des rencontres','صور البوم album photos',function(){jump(document.querySelector('#news .strip')||document.getElementById('news'))});
+    I.forEach(function(x){x.n=norm(x.k);x.nt=norm(x.ar+' '+x.fr)});return I}
+  /* ---- actions ---- */
+  function closeS(){if(dlg.open){if(dlg.close)dlg.close();else dlg.removeAttribute('open')}}
+  function flash(el){if(!el)return;el.classList.add('srch-hit');setTimeout(function(){el.classList.remove('srch-hit')},2200)}
+  function jump(el){closeS();if(!el)return;setTimeout(function(){el.scrollIntoView({behavior:'smooth',block:el.offsetHeight>innerHeight*.7?'start':'center'});flash(el)},60)}
+  function goTab(id,after,focus){closeS();var b=document.getElementById(id);if(!b)return;b.click();if(after)after();
+    var p=document.getElementById(b.getAttribute('aria-controls')),t=focus==='form'?(p&&p.querySelector('form')):(focus?document.getElementById(focus):null);
+    setTimeout(function(){(t||b.closest('section')).scrollIntoView({behavior:'smooth',block:t&&t.tagName==='INPUT'?'center':'start'});flash(t&&t.tagName!=='INPUT'?t:p)},60)}
+  /* ---- search ---- */
+  var scope=null,last=[];
+  function hl(s,toks){s=esc(s);toks.forEach(function(t){if(t.length<2)return;try{s=s.replace(new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'),'<mark>$1</mark>')}catch(e){}});return s}
+  function row(x,i,toks){var a=L(x.ar,x.fr),s=L(x.sar,x.sfr),ic=x.file||x.arc?'📄':x.sec?'↪':x.c==='sch'?'🏫':x.c==='act'?'📷':'•';
+    var attrs=x.file?' data-preview="'+esc(x.file)+'" data-title="'+esc(x.ar)+'" data-fname="'+esc(x.file.split('/').pop())+'"':x.arc?' data-arcfile="'+esc(x.arc)+'" data-title="'+esc(x.title)+'"':'';
+    return '<li><button type="button" class="srch-r" data-i="'+i+'"'+attrs+'><span class="srch-ic" aria-hidden="true">'+ic+'</span><span class="srch-t"><b>'+hl(a,toks)+'</b>'+(s?'<small>'+hl(s,toks)+'</small>':'')+'</span></button></li>'}
+  function run(){var q=norm(inp.value.trim()),toks=q.split(/\s+/).filter(Boolean),I=IDX||(IDX=build());
+    var raw=inp.value.trim().split(/\s+/).filter(Boolean);
+    if(!toks.length){out.innerHTML='<p class="srch-hint">'+(scope?L('اكتب كلمة للبحث في «'+CTX[scope][0]+'» أولا، ثم في باقي الموقع.','Tapez un mot : résultats de « '+CTX[scope][1]+' » d\'abord, puis du reste du site.'):L('اكتب كلمة للبحث في الموقع كله: وثيقة، بلاغ، مؤسسة، نشاط…','Tapez un mot : document, communiqué, établissement, activité…'))+'</p>';last=[];return}
+    var hits=I.filter(function(x){return toks.every(function(t){return x.n.indexOf(t)>=0})});
+    hits.sort(function(a,b){var sa=toks.every(function(t){return a.nt.indexOf(t)>=0})?0:1,sb=toks.every(function(t){return b.nt.indexOf(t)>=0})?0:1;return sa-sb||(a.sec?1:0)-(b.sec?1:0)});
+    last=hits;var html='',inS=scope?hits.filter(function(x){return x.c===scope}):[],rest=scope?hits.filter(function(x){return x.c!==scope}):hits;
+    if(scope){html+='<h4 class="srch-g">'+L('في هذا القسم: ','Dans cette rubrique : ')+esc(L(CTX[scope][0],CTX[scope][1]))+' <span>'+inS.length+'</span></h4>';
+      html+=inS.length?'<ul>'+inS.slice(0,40).map(function(x){return row(x,hits.indexOf(x),raw)}).join('')+'</ul>':'<p class="srch-none">'+L('لا نتائج في هذا القسم.','Aucun résultat dans cette rubrique.')+'</p>'}
+    if(rest.length){var groups={};rest.forEach(function(x){(groups[x.c]=groups[x.c]||[]).push(x)});
+      html+='<h4 class="srch-g">'+(scope?L('في باقي الموقع','Ailleurs sur le site'):L('النتائج','Résultats'))+' <span>'+rest.length+'</span></h4>';
+      Object.keys(groups).forEach(function(c){var g=groups[c];html+='<p class="srch-sub">'+esc(L(CTX[c][0],CTX[c][1]))+'</p><ul>'+g.slice(0,scope?6:12).map(function(x){return row(x,hits.indexOf(x),raw)}).join('')+'</ul>'+(g.length>(scope?6:12)?'<p class="srch-more">+'+(g.length-(scope?6:12))+'</p>':'')})}
+    if(!hits.length)html='<p class="srch-none">'+L('لا توجد نتائج. جرّب كلمة أخرى أو اكتب للمكتب عبر واتساب.','Aucun résultat. Essayez un autre mot ou écrivez au bureau sur WhatsApp.')+'</p>';
+    out.innerHTML=html}
+  function paintScope(){scopeEl.innerHTML=here0?'<button type="button" data-sc="'+here0+'" aria-pressed="'+(scope===here0)+'">'+esc(L(CTX[here0][0],CTX[here0][1]))+'</button><button type="button" data-sc="" aria-pressed="'+(!scope)+'">'+L('كل الموقع','Tout le site')+'</button>':'';scopeEl.hidden=!here0}
+  var here0=null;
+  function openS(pre){here0=here();scope=here0;IDX=null;paintScope();inp.value=pre||'';run();
+    if(dlg.showModal&&!dlg.open)dlg.showModal();else dlg.setAttribute('open','');setTimeout(function(){inp.focus()},30);if(window.faeEv)window.faeEv('بحث/فتح/'+(scope||'all'))}
+  window.faeSearch=openS;
+  scopeEl.addEventListener('click',function(e){var b=e.target.closest('[data-sc]');if(!b)return;scope=b.dataset.sc||null;paintScope();run();inp.focus()});
+  var tq;inp.addEventListener('input',function(){clearTimeout(tq);tq=setTimeout(run,90)});
+  inp.addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();closeS();return}if(e.key==='Enter'){e.preventDefault();var b=out.querySelector('.srch-r');if(b)b.click()}});
+  out.addEventListener('click',function(e){var b=e.target.closest('.srch-r');if(!b)return;var x=last[+b.dataset.i];if(window.faeEv)window.faeEv('بحث/نتيجة/'+(x&&x.c||''));
+    if(b.dataset.preview||b.dataset.arcfile)return; /* the document viewer opens it (it shows above this window) */
+    if(x&&x.go)x.go()});
+  document.getElementById('srchX').addEventListener('click',closeS);
+  dlg.addEventListener('click',function(e){if(e.target===dlg)closeS()});
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-search]');if(!b)return;e.preventDefault();
+    var sh=document.getElementById('msheet');if(sh&&!sh.hidden){var mb=document.getElementById('mMenuBtn');if(mb)mb.click()}openS()});
+  document.addEventListener('keydown',function(e){var t=e.target,ed=t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
+    if((e.key==='/'&&!ed)||((e.ctrlKey||e.metaKey)&&(e.key==='k'||e.key==='K'))){if(document.querySelector('dialog[open]:not(#srch)'))return;e.preventDefault();openS()}});
+  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){if(dlg.open){paintScope();run()}})});
+})();
 </script>
 <script>
 /* Visitor stats (GoatCounter, dashboard: https://ugtmfae.goatcounter.com). Page views are automatic; these are per-post events.

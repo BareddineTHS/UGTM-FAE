@@ -1,0 +1,28 @@
+#!/usr/bin/env python3
+"""Switch the whole site to a new address in one go (run from the repo root):
+    python3 tools/set-domain.py fae-taounate.org
+It replaces the current site URL everywhere (index.html, share pages, sitemap, robots,
+security.txt, share texts, the share-page script), writes the CNAME file for GitHub Pages,
+then rebuilds the share pages. Commit and push afterwards."""
+import os, re, sys, subprocess
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if len(sys.argv) != 2: sys.exit(__doc__)
+dom = sys.argv[1].strip().lower()
+dom = re.sub(r'^https?://', '', dom).strip('/')
+new = 'https://' + dom + '/'
+src = open(os.path.join(ROOT, 'tools/make-share-pages.py'), encoding='utf-8').read()
+old = re.search(r"SITE = '([^']+)'", src).group(1)
+if old == new: sys.exit('Already on ' + new)
+FILES = ['index.html', 'share-texts.html', 'share-texts.md', 'sitemap.xml', 'robots.txt', '404.html',
+         '.well-known/security.txt', 'manifest.webmanifest', 'tools/make-share-pages.py', 'README.md']
+FILES += ['s/' + f for f in os.listdir(os.path.join(ROOT, 's')) if f.endswith(('.html', '.json'))]
+n = 0
+for f in FILES:
+    p = os.path.join(ROOT, f)
+    if not os.path.exists(p): continue
+    t = open(p, encoding='utf-8').read()
+    if old in t:
+        open(p, 'w', encoding='utf-8').write(t.replace(old, new)); n += 1
+open(os.path.join(ROOT, 'CNAME'), 'w').write(dom + '\n')
+print(f'{old} -> {new} in {n} files; CNAME = {dom}')
+subprocess.run([sys.executable, os.path.join(ROOT, 'tools/make-share-pages.py')], check=False)

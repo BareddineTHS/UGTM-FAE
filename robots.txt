@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /share-texts.html
+Disallow: /share-texts.md
+Disallow: /tools/
+
+Sitemap: https://bareddineths.github.io/UGTM-FAE/sitemap.xml

@@ -1,0 +1,38 @@
+# Keeps an eye on the live site. If anything fails, GitHub emails the repository owner(s).
+#  - every 6 hours: the site answers, the HTTPS certificate is valid for 14+ more days
+#  - on every push: every document, image and file the site links to really exists in the repo
+name: Site check
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  files:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Every linked local file exists
+        run: python3 tools/check-site.py
+  live:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Live site answers and certificate is valid
+        run: |
+          URL=$(grep -oP "SITE = '\K[^']+" tools/make-share-pages.py)
+          echo "Checking $URL"
+          for i in 1 2 3; do
+            code=$(curl -s -o page.html -w '%{http_code}' --max-time 30 "$URL") && [ "$code" = 200 ] && grep -q 'الجامعة الحرة للتعليم' page.html && ok=1 && break
+            echo "try $i: HTTP $code"; sleep 60
+          done
+          [ "${ok:-}" = 1 ] || { echo "::error::Site is DOWN or broken ($URL)"; exit 1; }
+          host=$(echo "$URL" | sed -E 's#https://([^/]+)/?.*#\1#')
+          end=$(echo | openssl s_client -servername "$host" -connect "$host:443" 2>/dev/null | openssl x509 -noout -enddate | cut -d= -f2)
+          days=$(( ( $(date -d "$end" +%s) - $(date +%s) ) / 86400 ))
+          echo "Certificate valid for $days more days"
+          [ "$days" -ge 14 ] || { echo "::error::HTTPS certificate expires in $days days"; exit 1; }
