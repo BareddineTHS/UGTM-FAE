@@ -2014,27 +2014,35 @@ form.f.art-f .or::before,form.f.art-f .or::after{content:"";flex:1;height:1px;ba
     opts:[{ar:'الحركة الانتقالية المحلية',fr:'Le mouvement local'},{ar:'السكن الوظيفي بالوسط القروي',fr:'Le logement de fonction en milieu rural'},{ar:'التعويضات المتأخرة',fr:'Les indemnités en retard'},{ar:'الاكتظاظ والخصاص في الأطر',fr:'Surcharge des classes et manque d\'effectifs'}]};
   var PREV={q:{ar:'ما هي أنسب صيغة للقاءات التواصلية مع المنخرطين؟',fr:'Quel format pour les rencontres avec les adhérents ?'},
     res:[{ar:'لقاءات حضورية بكل دائرة',fr:'Rencontres dans chaque cercle',p:48},{ar:'لقاءات عن بعد مساءً',fr:'Visio en soirée',p:31},{ar:'يوم السبت بالمقر',fr:'Le samedi au siège',p:21}]};
-  /* Live poll: Google Apps Script web app (tools/poll-backend.gs) on the union's Google account. Paste its /exec URL here. */
-  var POLL_API='';
+  /* Live poll via GoatCounter (no Google): each vote = event "poll/<id>/<n>"; totals read from the public counter
+     (GoatCounter Settings > "Allow adding visitor counts on your website" must be ticked). */
+  var GC_HOST='https://ugtmfae.goatcounter.com';
   (function(){var f=document.getElementById('pollForm'),msg=document.getElementById('plMsg'),btn=f.querySelector('button[type=submit]'),res=null;
-    var dev;try{dev=localStorage.getItem('fae-dev');if(!dev){dev=Date.now().toString(36)+Math.random().toString(36).slice(2,10);localStorage.setItem('fae-dev',dev)}}catch(e){dev='nolocal'+Math.random().toString(36).slice(2)}
-    function api(extra){return fetch(POLL_API+'?poll='+encodeURIComponent(POLL.id)+'&n='+POLL.opts.length+'&dev='+dev+(extra||'')).then(function(r){if(!r.ok)throw 0;return r.json()})}
+    var KEY='fae-poll-'+POLL.id,mine=-1;try{var m=localStorage.getItem(KEY);if(m!==null)mine=+m}catch(e){}
+    function vpath(i){return 'poll/'+POLL.id+'/'+i}
+    function one(i){return fetch(GC_HOST+'/counter/'+encodeURIComponent(vpath(i))+'.json').then(function(r){if(r.status===404)return 0;if(!r.ok)throw 0;return r.json().then(function(j){return parseInt(String(j.count).replace(/\D/g,''),10)||0})})}
+    function load(){return Promise.all(POLL.opts.map(function(o,i){return one(i)})).then(function(c){
+      if(mine>=0&&!c[mine])c[mine]=1;  /* own vote may take a few seconds to be counted */
+      res={counts:c,total:c.reduce(function(x,y){return x+y},0),mine:mine};return res})}
     function bars(){var l=root.lang,t=res.total||0;
       return POLL.opts.map(function(o,i){var c=res.counts[i]||0,pc=t?Math.round(c*100/t):0;return '<div class="pl-bar'+(i===res.mine?' me':'')+'"><div><span>'+(i===res.mine?'✓ ':'')+esc(o[l])+'</span><b>'+pc+'%</b></div><span class="t"><i style="width:'+pc+'%"></i></span></div>'}).join('')+
         '<p class="pl-tot">'+t+' '+L(t===1?'صوت':(t===2?'صوتان':(t>=3&&t<=10?'أصوات':'صوتًا')),t===1?'vote':'votes')+'</p>'}
     function draw(){var l=root.lang,cur=(f.querySelector('input:checked')||{}).value;
       document.getElementById('plQ').textContent=POLL.q[l];
-      if(res&&res.mine>=0){document.getElementById('plOpts').innerHTML=bars();btn.hidden=true;msg.hidden=false;msg.textContent=L('✓ شكرًا، تم احتساب صوتك.','✓ Merci, votre vote est enregistré.')}
+      if(mine>=0&&res){document.getElementById('plOpts').innerHTML=bars();btn.hidden=true;msg.hidden=false;msg.textContent=L('✓ شكرًا، تم احتساب صوتك.','✓ Merci, votre vote est enregistré.')}
       else{btn.hidden=false;document.getElementById('plOpts').innerHTML=POLL.opts.map(function(o,i){return '<label class="pl-o"><input type="radio" name="choix" value="'+i+'"'+(cur===String(i)?' checked':'')+'> '+esc(o[l])+'</label>'}).join('')}
       document.getElementById('plPQ').textContent=PREV.q[l];
       document.getElementById('plRes').innerHTML=PREV.res.map(function(r){return '<div class="pl-bar"><div><span>'+esc(r[l])+'</span><b>'+r.p+'%</b></div><span class="t"><i style="width:'+r.p+'%"></i></span></div>'}).join('')}
     draw();onLang(draw);
-    if(POLL_API)api().then(function(j){res=j;draw()}).catch(function(){});
+    if(mine>=0)load().then(draw).catch(function(){});
     f.addEventListener('submit',function(e){e.preventDefault();var c=f.querySelector('input[name=choix]:checked');msg.hidden=false;
       if(!c){msg.textContent=L('اختر جوابًا أولًا.','Choisissez une réponse.');return}
-      if(!POLL_API){msg.textContent=L('التصويت سيُفعَّل قريبًا.','Le vote sera bientôt activé.');return}
-      btn.disabled=true;msg.textContent=L('جارٍ التصويت…','Envoi…');
-      api('&vote='+c.value).then(function(j){res=j;draw()}).catch(function(){msg.textContent=L('تعذّر التصويت، حاول لاحقًا.','Échec, réessayez plus tard.')}).then(function(){btn.disabled=false})})})();
+      if(!(window.goatcounter&&goatcounter.count)){msg.textContent=L('تعذّر التصويت: عطّل مانع الإعلانات أو جرّب متصفحا آخر.','Vote impossible : désactivez le bloqueur de pubs ou changez de navigateur.');return}
+      var i=+c.value;btn.disabled=true;msg.textContent=L('جارٍ التصويت…','Envoi…');
+      try{goatcounter.count({path:vpath(i),title:'تصويت',event:true})}catch(x){}
+      mine=i;try{localStorage.setItem(KEY,String(i))}catch(x){}
+      load().catch(function(){var z=POLL.opts.map(function(){return 0});z[i]=1;res={counts:z,total:1,mine:i}}).then(function(){draw();btn.disabled=false;
+        setTimeout(function(){load().then(draw).catch(function(){})},15000)})})})();
 
 
   /* ----- Member check on forms: number + phone must match the office list ----- */
