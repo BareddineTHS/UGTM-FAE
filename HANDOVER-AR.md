@@ -6,9 +6,9 @@
 ---
 
 ## 1. الموقع في سطرين
-- موقع ثابت مجاني على **GitHub Pages**، الكود كله في `github.com/ugtm-fae/UGTM-FAE`.
+- موقع ثابت مجاني على **GitHub Pages**، الكود كله في `github.com/ugtm-fae/website`.
 - كل تعديل يُدفع (push) إلى الفرع `main` يظهر على الموقع خلال دقيقة. لا خادم، لا اشتراك، لا قاعدة بيانات.
-- العنوان: https://ugtm-fae-taounate.org/ (domain خاص منذ 2026-12-09). العنوان السابق ugtm-fae.github.io/UGTM-FAE/ يحوّل آليا إليه.
+- العنوان: https://ugtm-fae-taounate.org/ (domain خاص منذ 2026-12-09). العنوان السابق ugtm-fae.github.io/UGTM-FAE/ يحوّل إليه عبر repo صغير عام `ugtm-fae/UGTM-FAE` (تحويل فقط، لا تحذفوه).
 
 ## 2. من يملك ماذا (Accounts)
 المبدأ: **كل شيء مملوك لحساب النقابة، لا لشخص**، حتى يمكن تسليمه دائما.
@@ -41,7 +41,7 @@
 1. اشترك في **Claude Pro** (أو أعلى) على claude.ai.
 2. افتح https://claude.ai/code واربط حسابك على GitHub (**Connect GitHub**).
 3. ثبّت **Claude GitHub App** على organization `ugtm-fae` (أو يطلب ذلك أحد المالكين): https://github.com/apps/claude
-4. أنشئ بيئة (environment) واختر الـ repo `ugtm-fae/UGTM-FAE`. يكفي إعداد الشبكة الافتراضي.
+4. أنشئ بيئة (environment) واختر الـ repo `ugtm-fae/website`. يكفي إعداد الشبكة الافتراضي.
 5. اختياري لكنه مفيد: اربط **Google Drive** من إعدادات الـ connectors إن كانت الملفات (دروس، استمارات) تأتي من Drive.
 6. ابدأ جلسة والصق "الرسالة الأولى" أدناه.
 
@@ -52,7 +52,7 @@ Claude سيقرأ `CLAUDE.md` تلقائيا، فيعرف القواعد وال�
 
 ### الرسالة الأولى (انسخها كما هي)
 ```
-أنا المحرر الجديد لموقع الجامعة الحرة للتعليم بتاونات (repo: ugtm-fae/UGTM-FAE).
+أنا المحرر الجديد لموقع الجامعة الحرة للتعليم بتاونات (repo: ugtm-fae/website).
 اقرأ CLAUDE.md و HANDOVER-AR.md أولا والتزم بكل القواعد فيهما.
 اعمل على الفرع main مباشرة: git pull في البداية، ثم بعد كل تعديل: تحقق، commit، push إلى main.
 كلّمني بالعربية وباختصار. لا تخترع أي محتوى. إن كان طلبي غامضا فاسألني.
