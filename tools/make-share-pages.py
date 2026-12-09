@@ -9,10 +9,19 @@ share button) and share-texts.md (same texts, plain)."""
 import json, os, re, subprocess, html
 from PIL import Image
 
-SITE = 'https://bareddineths.github.io/UGTM-FAE/'   # change when the domain is bought
+# THE ONE SWITCH for the site's address. When the domain is bought: change this line, add a CNAME
+# file, run this script, commit. It rewrites every copy of the address in index.html (canonical,
+# OG/Twitter tags, JSON-LD, SITE / SITE_URL in the scripts), the share pages and the share texts.
+SITE = 'https://ugtm-fae.github.io/UGTM-FAE/'
 NAME = 'الجامعة الحرة للتعليم · تاونات'
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-src = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+_index = os.path.join(ROOT, 'index.html')
+src = open(_index, encoding='utf-8').read()
+_old = re.search(r'<link rel="canonical" href="([^"]+)"', src).group(1)
+if _old != SITE:
+    src = src.replace(_old, SITE)
+    open(_index, 'w', encoding='utf-8').write(src)
+    print('index.html: site address', _old, '->', SITE)
 
 def js_array(var):
     if re.search(r'var ' + var + r'=\[\s*\];', src): return []
