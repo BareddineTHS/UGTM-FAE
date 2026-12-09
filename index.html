@@ -1276,7 +1276,7 @@ dialog.srch::backdrop{background:rgb(20 5 12 / .5);backdrop-filter:blur(3px)}
         </div>
         <div class="orgs" id="ulCats" role="group"></div>
         <div class="ulinks" id="ulList"></div>
-        <p class="g-note"><span class="ar">كل الروابط تؤدي إلى مواقع رسمية، والمكتب غير مسؤول عن محتواها. بعض المنصات لا تفتح إلا بعد تسجيل الدخول أو من داخل المغرب. رابط لا يعمل أو موقع ناقص؟ راسلنا.</span><span class="fr">Tous les liens mènent à des sites officiels ; le bureau n’est pas responsable de leur contenu. Certaines plateformes demandent une connexion ou ne s’ouvrent que depuis le Maroc. Un lien cassé ou un site manquant ? Écrivez-nous.</span></p>
+        <p class="g-note"><span class="ar">كل الروابط تؤدي إلى مواقع رسمية، والمكتب غير مسؤول عن محتواها. بعض المنصات لا تفتح إلا بعد تسجيل الدخول. رابط لا يعمل أو موقع ناقص؟ راسلنا.</span><span class="fr">Tous les liens mènent à des sites officiels ; le bureau n’est pas responsable de leur contenu. Certaines plateformes demandent une connexion. Un lien cassé ou un site manquant ? Écrivez-nous.</span></p>
       </div>
     </div>
   </section>
@@ -1906,12 +1906,8 @@ dialog.srch::backdrop{background:rgb(20 5 12 / .5);backdrop-filter:blur(3px)}
   var ULINKS=[
     {c:'men',u:'https://www.men.gov.ma',ar:'وزارة التربية الوطنية والتعليم الأولي والرياضة',fr:'Ministère de l’Éducation nationale',dar:'الموقع الرسمي: المذكرات والمستجدات والمباريات والنتائج.',dfr:'Site officiel : notes ministérielles, actualités, concours, résultats.'},
     {c:'men',u:'https://massar.men.gov.ma',ar:'مسار: فضاء الأستاذ',fr:'Massar : espace enseignant',dar:'مسك النقط والغياب واستعمال الزمن (الدخول بحساب الوزارة).',dfr:'Saisie des notes, absences, emplois du temps (compte MEN).'},
-    {c:'men',u:'https://masirh.men.gov.ma',ar:'مسير: تدبير الموارد البشرية',fr:'Masir : ressources humaines',dar:'ملفك الإداري وطلبات الموارد البشرية عبر الإنترنت.',dfr:'Dossier administratif et demandes RH en ligne.'},
     {c:'men',u:'https://notifrh.men.gov.ma',ar:'تبليغ: الوضعية الإدارية والمالية',fr:'NotifRH : situation administrative',dar:'الاطلاع على القرارات الإدارية ووضعيتك الإدارية والمالية.',dfr:'Décisions et situation administrative et financière.'},
     {c:'men',u:'https://haraka.men.gov.ma',ar:'الحركة الانتقالية',fr:'Haraka : mouvement',dar:'المشاركة في الحركة الانتقالية وتتبع نتائجها.',dfr:'Participer au mouvement et suivre les résultats.'},
-    {c:'men',u:'https://moubaratati.men.gov.ma',ar:'مبارياتي',fr:'Moubaratati : concours',dar:'الترشح لمباريات الوزارة.',dfr:'Candidature aux concours du ministère.'},
-    {c:'men',u:'https://cnee.men.gov.ma',ar:'المركز الوطني للتقويم والامتحانات',fr:'CNEE : évaluation et examens',dar:'الامتحانات الإشهادية والأطر المرجعية.',dfr:'Examens certificatifs et cadres de référence.'},
-    {c:'men',u:'https://e-takwine-tanmia.men.gov.ma',ar:'إ-تكوين تنمية',fr:'E-Takwine Tanmia',dar:'منصة التكوين المستمر عن بعد.',dfr:'Plateforme de formation continue à distance.'},
     {c:'men',u:'https://telmidtice.men.gov.ma',ar:'تلميذ تيس',fr:'TelmidTICE',dar:'دروس وموارد رقمية للقسم.',dfr:'Cours et ressources numériques pour la classe.'},
     {c:'pay',u:'https://www.tgr.gov.ma',ar:'الخزينة العامة للمملكة',fr:'Trésorerie Générale du Royaume (TGR)',dar:'معلومات حول أجور الموظفين.',dfr:'Informations sur la paie des fonctionnaires.'},
     {c:'pay',u:'https://eservices.tgr.gov.ma/my/auth/login',ar:'الخدمات الإلكترونية للخزينة',fr:'TGR e-services',dar:'تحميل بيان الأجرة وشهادة الأجرة.',dfr:'Bulletin de paie et attestation de salaire.'},
@@ -1921,7 +1917,6 @@ dialog.srch::backdrop{background:rgb(20 5 12 / .5);backdrop-filter:blur(3px)}
     {c:'health',u:'https://www.mgen.ma',ar:'التعاضدية العامة للتربية الوطنية',fr:'MGEN',dar:'تعاضدية نساء ورجال التعليم: الانخراط والخدمات والمستجدات.',dfr:'Mutuelle des enseignants : adhésion, services, actualités.'},
     {c:'health',u:'https://www.mgen.ma/login/adherent',ar:'فضاء المنخرط: التعاضدية',fr:'MGEN : espace adhérent',dar:'تتبع ملفات المرض.',dfr:'Suivi des dossiers maladie.'},
     {c:'health',u:'https://www.mgen.ma/document',ar:'وثائق الانخراط في التعاضدية',fr:'MGEN : pièces d’adhésion',dar:'الوثائق المطلوبة للانخراط وإضافة الزوج(ة) والأبناء.',dfr:'Pièces pour adhérer et ajouter conjoint et enfants.'},
-    {c:'health',u:'https://www.cnops.org.ma',ar:'الصندوق الوطني لمنظمات الاحتياط الاجتماعي',fr:'CNOPS',dar:'التأمين الإجباري عن المرض للموظفين: المطبوعات وتتبع الملفات.',dfr:'Assurance maladie (AMO) des fonctionnaires : formulaires, suivi.'},
     {c:'health',u:'https://www.cnss.ma',ar:'الصندوق الوطني للضمان الاجتماعي',fr:'CNSS',dar:'التأمين الإجباري عن المرض والضمان الاجتماعي.',dfr:'Assurance maladie obligatoire et sécurité sociale.'},
     {c:'social',u:'https://www.fm6education.ma',ar:'مؤسسة محمد السادس للنهوض بالأعمال الاجتماعية للتربية والتكوين',fr:'Fondation Mohammed VI (FM6 Éducation)',dar:'الخدمات الاجتماعية: السكن، القروض، الأسفار، المنح.',dfr:'Prestations : logement, crédits, voyages, bourses.'},
     {c:'social',u:'https://espaceadherent.fm6education.ma',ar:'فضاء المنخرط: مؤسسة محمد السادس',fr:'FM6 : espace adhérent',dar:'طلب البطاقة، التصريح بالزوج(ة) والأبناء، التغطية التكميلية.',dfr:'Carte, déclaration conjoint et enfants, AMC+.'},
@@ -1935,11 +1930,8 @@ dialog.srch::backdrop{background:rgb(20 5 12 / .5);backdrop-filter:blur(3px)}
     {c:'citizen',u:'https://www.idarati.ma',ar:'إدارتي: بوابة المساطر الإدارية',fr:'Idarati : démarches administratives',dar:'الوثائق المطلوبة لكل مسطرة إدارية.',dfr:'Pièces à fournir pour chaque démarche.'},
     {c:'citizen',u:'https://www.chikaya.ma',ar:'البوابة الوطنية للشكايات',fr:'Chikaya : réclamations',dar:'تقديم شكاية إلى الإدارة وتتبعها.',dfr:'Déposer et suivre une réclamation auprès de l’administration.'},
     {c:'citizen',u:'https://bodigital.gov.ma',ar:'مكتب الضبط الرقمي',fr:'Bureau d’ordre digital',dar:'إرسال مراسلة رسمية إلى إدارة عبر الإنترنت.',dfr:'Envoyer un courrier officiel à une administration en ligne.'},
-    {c:'citizen',u:'https://www.watiqa.ma',ar:'وثيقتي: الحالة المدنية',fr:'Watiqa : état civil',dar:'طلب نسخ عقود الحالة المدنية عبر الإنترنت.',dfr:'Commander des extraits d’actes d’état civil.'},
     {c:'citizen',u:'https://www.cnie.ma',ar:'البطاقة الوطنية للتعريف الإلكترونية',fr:'CNIE : carte nationale',dar:'المواعيد وتتبع طلب البطاقة الوطنية.',dfr:'Rendez-vous et suivi de la CNIE.'},
-    {c:'citizen',u:'https://www.passeport.ma',ar:'جواز السفر',fr:'Passeport',dar:'طلب جواز السفر وتتبعه.',dfr:'Demande et suivi du passeport.'},
     {c:'citizen',u:'https://www.tax.gov.ma',ar:'المديرية العامة للضرائب',fr:'Direction Générale des Impôts',dar:'الشواهد الجبائية والتصريحات.',dfr:'Attestations fiscales et déclarations.'},
-    {c:'citizen',u:'https://www.rsu.ma',ar:'السجل الاجتماعي الموحد',fr:'Registre social unifié (RSU)',dar:'التسجيل في السجل الاجتماعي.',dfr:'Inscription au registre social.'},
     {c:'citizen',u:'https://www.asd.ma',ar:'الدعم الاجتماعي المباشر',fr:'Aide sociale directe',dar:'طلب الدعم الاجتماعي المباشر.',dfr:'Demande d’aide sociale directe.'}
   ];
   var ulcat='all',ulCatsEl=document.getElementById('ulCats'),ulListEl=document.getElementById('ulList'),lq=document.getElementById('lq');
