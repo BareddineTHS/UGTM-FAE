@@ -1582,6 +1582,7 @@ dialog.srch::backdrop{background:rgb(20 5 12 / .5);backdrop-filter:blur(3px)}
     <div class="msheet-grip"></div>
     <button type="button" class="msheet-srch" data-search><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="ar">ابحث في الموقع…</span><span class="fr">Rechercher sur le site…</span></button>
     <div class="msheet-links" id="msheetLinks"></div>
+    <button type="button" class="btn btn-ink inst" id="instBtn" style="width:100%;justify-content:center;margin-top:.8rem"><span class="ar">📲 ثبّت التطبيق على هاتفك</span><span class="fr">📲 Installer l'application</span></button><p class="inst" id="instIos" style="font-size:.82rem;margin:.6rem 0 0;color:var(--ink-soft)"><span class="ar">على آيفون: اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».</span><span class="fr">iPhone : Partager puis « Sur l'écran d'accueil ».</span></p><p class="inst" id="instHelp" style="font-size:.82rem;margin:.6rem 0 0;color:var(--ink-soft)"><span class="ar">افتح قائمة المتصفح (⋮) ثم اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</span><span class="fr">Ouvrez le menu du navigateur (⋮) puis « Installer l'application » ou « Ajouter à l'écran d'accueil ».</span></p>
     <div class="msheet-soc">
       <a class="cbtn wa" data-link="channel" href="https://whatsapp.com/channel/0029Vb9TmzhLNSa5LWgemf2R" target="_blank" rel="noopener"><span><span class="ar">قناة واتساب</span><span class="fr">Chaîne WhatsApp</span></span></a>
       <a class="cbtn fb" data-link="facebook" href="https://www.facebook.com/profile.php?id=61590404788743" target="_blank" rel="noopener"><span>Facebook</span></a>
@@ -2252,15 +2253,21 @@ try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch(e
 })();
 </script>
 <script>
-/* install as app (PWA) */
+/* install as app (PWA): button in the phone "المزيد" sheet (wanted again, user 2026-12-09) */
 (function(){if(!('serviceWorker' in navigator)||location.protocol!=='https:')return;
   window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
-  var dp=null,btn=document.getElementById('instBtn'),ios=document.getElementById('instIos');
+  var dp=null,btn=document.getElementById('instBtn'),ios=document.getElementById('instIos'),help=document.getElementById('instHelp');
   var standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
-  if(standalone||!btn)return;  /* install button removed for now (user, 2026-12-09) */
-  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;btn.style.display='inline-flex'});
-  btn.addEventListener('click',function(){if(!dp)return;dp.prompt();dp.userChoice.finally(function(){dp=null;btn.style.display='none'})});
-  if(/iphone|ipad|ipod/i.test(navigator.userAgent))ios.style.display='block';
+  if(standalone||!btn)return;
+  var isIos=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  btn.style.display='inline-flex';
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;if(help)help.style.display='none'});
+  window.addEventListener('appinstalled',function(){dp=null;btn.style.display='none';if(help)help.style.display='none';if(ios)ios.style.display='none'});
+  btn.addEventListener('click',function(){
+    if(dp){dp.prompt();dp.userChoice.finally(function(){dp=null});return}
+    if(isIos){if(ios)ios.style.display='block'}else if(help)help.style.display='block';
+  });
+  if(isIos&&ios)ios.style.display='block';
 })();
 
   /* ===== مقالات / Articles =====
