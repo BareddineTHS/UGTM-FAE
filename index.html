@@ -1443,7 +1443,8 @@ form.f.art-f .or::before,form.f.art-f .or::after{content:"";flex:1;height:1px;ba
           <div class="fld"><label for="arA"><span class="ar">الاسم الذي يظهر مع المقال</span><span class="fr">Nom affiché</span> *</label><input id="arA" name="auteur" required maxlength="80" placeholder="مثلًا: ذ. أحمد العلمي" data-ph-fr="Ex. : Pr. Ahmed Alami"></div>
           <div class="fld"><label for="arR"><span class="ar">الصفة أو المؤسسة (اختياري)</span><span class="fr">Fonction ou établissement</span></label><input id="arR" name="fonction" maxlength="100" placeholder="مثلًا: أستاذة الابتدائي، غفساي" data-ph-fr="Ex. : Enseignante du primaire, Ghafsai"></div>
           <div class="fld full"><label for="arE"><span class="ar">بريدك أو هاتفك (اختياري، لا يُنشر أبدًا)</span><span class="fr">E-mail ou téléphone (facultatif, jamais publié)</span></label><input id="arE" name="contact" dir="ltr" maxlength="120" placeholder="name@mail.com / 06…"></div>
-          <label class="chk full"><input type="checkbox" name="accord" required> <span><span class="ar">أؤكد أن المقال من تأليفي، وأوافق على نشره باسمي المعروض أعلاه بعد مراجعة المكتب.</span><span class="fr">Je certifie être l'auteur·e de ce texte et j'accepte sa publication sous le nom affiché, après relecture.</span></span></label>
+          <label class="chk full"><input type="checkbox" name="accord" class="auth1" value="من تأليفي / Je suis l'auteur·e"> <span><span class="ar">أؤكد أن المقال من تأليفي، وأوافق على نشره باسمي المعروض أعلاه بعد مراجعة المكتب.</span><span class="fr">Je certifie être l'auteur·e de ce texte et j'accepte sa publication sous le nom affiché, après relecture.</span></span></label>
+          <label class="chk full"><input type="checkbox" name="accord" class="auth1" value="ليس من تأليفي (منقول) / Pas l'auteur·e (partage)"> <span><span class="ar">المقال ليس من تأليفي: أشاركه مع ذكر اسم كاتبه الأصلي ومصدره في الملاحظة أعلاه، وأوافق على نشره بعد مراجعة المكتب.</span><span class="fr">Je ne suis pas l'auteur·e : je le partage en citant l'auteur·e et la source dans la note ci-dessus, et j'accepte sa publication après relecture.</span></span></label>
           <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
           <div class="full f-end"><span class="note"><span class="ar">لا يُنشر أي مقال قبل مراجعته.</span><span class="fr">Rien n'est publié avant relecture.</span></span><button class="btn btn-gold" type="submit"><span class="ar">إرسال للمراجعة</span><span class="fr">Envoyer pour relecture</span></button></div>
           <div class="ok full" hidden role="status"></div>
@@ -1480,7 +1481,6 @@ form.f.art-f .or::before,form.f.art-f .or::after{content:"";flex:1;height:1px;ba
   <div class="msheet-panel" role="dialog" aria-label="القائمة">
     <div class="msheet-grip"></div>
     <div class="msheet-links" id="msheetLinks"></div>
-    <button type="button" class="btn btn-ink inst" id="instBtn" style="width:100%;justify-content:center;margin-top:.8rem"><span class="ar">📲 ثبّت التطبيق على هاتفك</span><span class="fr">📲 Installer l'application</span></button><p class="inst" id="instIos" style="font-size:.82rem;margin:.6rem 0 0;color:var(--ink-soft)"><span class="ar">على آيفون: اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».</span><span class="fr">iPhone : Partager puis « Sur l'écran d'accueil ».</span></p>
     <div class="msheet-soc">
       <a class="cbtn wa" data-link="whatsapp" href="https://wa.me/212657446478" target="_blank" rel="noopener"><span>WhatsApp</span></a>
       <a class="cbtn fb" data-link="facebook" href="https://www.facebook.com/share/19vNBEMtyG/" target="_blank" rel="noopener"><span>Facebook</span></a>
@@ -1865,7 +1865,8 @@ form.f.art-f .or::before,form.f.art-f .or::after{content:"";flex:1;height:1px;ba
   /* ===== Phone bottom bar + "more" sheet ===== */
   (function(){
     var sheet=document.getElementById('msheet'),btn=document.getElementById('mMenuBtn'),lk=document.getElementById('msheetLinks');
-    lk.innerHTML=[].slice.call(document.querySelectorAll('nav.main a')).map(function(a){return '<a href="'+a.getAttribute('href')+'"'+(a.dataset.tab?' data-tab="'+a.dataset.tab+'" data-slug="'+a.dataset.slug+'"':'')+'>'+a.innerHTML+'</a>'}).join('');
+    var inBar={};[].slice.call(document.querySelectorAll('.mbar a')).forEach(function(a){inBar[a.getAttribute('href')]=1});
+    lk.innerHTML=[].slice.call(document.querySelectorAll('nav.main a')).filter(function(a){return !inBar[a.getAttribute('href')]}).map(function(a){return '<a href="'+a.getAttribute('href')+'"'+(a.dataset.tab?' data-tab="'+a.dataset.tab+'" data-slug="'+a.dataset.slug+'"':'')+'>'+a.innerHTML+'</a>'}).join('');
     function set(o){sheet.hidden=!o;btn.setAttribute('aria-expanded',String(o))}
     btn.addEventListener('click',function(){set(sheet.hidden)});
     sheet.addEventListener('click',function(e){if(e.target.closest('a')||e.target.hasAttribute('data-close'))set(false)});
@@ -2088,7 +2089,7 @@ try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch(e
   window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
   var dp=null,btn=document.getElementById('instBtn'),ios=document.getElementById('instIos');
   var standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
-  if(standalone)return;
+  if(standalone||!btn)return;  /* install button removed for now (user, 2026-12-09) */
   window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;btn.style.display='inline-flex'});
   btn.addEventListener('click',function(){if(!dp)return;dp.prompt();dp.userChoice.finally(function(){dp=null;btn.style.display='none'})});
   if(/iphone|ipad|ipod/i.test(navigator.userAgent))ios.style.display='block';
@@ -2140,15 +2141,18 @@ try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch(e
     /* submission */
     var fm=document.getElementById('artForm'),ok=fm.querySelector('.ok'),btn=fm.querySelector('button[type=submit]');
     function m(a,f,bad){ok.textContent=L(a,f);ok.classList.toggle('bad',!!bad);ok.hidden=false}
+    fm.querySelectorAll('.auth1').forEach(function(c){c.addEventListener('change',function(){if(c.checked)fm.querySelectorAll('.auth1').forEach(function(o){if(o!==c)o.checked=false})})});
     fm.addEventListener('submit',function(e){e.preventDefault();
       var miss=[].slice.call(fm.querySelectorAll('[required]')).filter(function(x){return x.type==='checkbox'?!x.checked:!x.value.trim()});
       if(miss.length){miss[0].focus();m('المرجو ملء الخانات الإجبارية (*) والموافقة على الشرط.','Merci de remplir les champs obligatoires (*) et de cocher la case.',true);return}
+      var au=fm.querySelector('.auth1:checked');if(!au){fm.querySelector('.auth1').focus();m('اختر إحدى الخانتين: المقال من تأليفك أو ليس من تأليفك.','Cochez une des deux cases : vous êtes l\'auteur·e ou non.',true);return}
+      if(au.value.indexOf('ليس')===0&&!fm.note.value.trim()){fm.note.focus();m('اذكر اسم الكاتب الأصلي ومصدر المقال في خانة الملاحظة.','Indiquez l\'auteur·e et la source dans la note.',true);return}
       var txt=fm.texte.value.trim(),lnk=fm.lien_drive.value.trim();
       if(!txt&&!lnk){fm.texte.focus();m('أضف نص المقال أو رابط الملف.','Ajoutez le texte de l\'article ou le lien du fichier.',true);return}
       if(txt&&txt.split(/\s+/).length<80&&!lnk){fm.texte.focus();m('المقال قصير جدًا (أقل من 80 كلمة).','Article trop court (moins de 80 mots).',true);return}
       var fid=ARTICLE_FORM||window.FORMSPREE_ID||'';
       if(!fid){m('خدمة الإرسال لم تُفعَّل بعد. سيتم تفعيلها قريبًا.','L\'envoi n\'est pas encore activé. Il le sera très bientôt.',true);return}
-      btn.disabled=true;var fd=new FormData(fm);fd.append('_subject','[مقال للمراجعة] '+fm.titre.value.trim()+' · '+fm.auteur.value.trim());
+      btn.disabled=true;var fd=new FormData(fm);fd.append('_subject','[مقال للمراجعة]'+(au.value.indexOf('ليس')===0?'[منقول] ':' ')+fm.titre.value.trim()+' · '+fm.auteur.value.trim());
       fetch('https://formspree.io/f/'+fid,{method:'POST',body:fd,headers:{'Accept':'application/json'}})
         .then(function(r){if(!r.ok)throw 0;fm.reset();m('شكرًا! وصل مقالك إلى المكتب، وسيُنشر هنا بعد مراجعته.','Merci ! Votre article est bien arrivé ; il sera publié ici après relecture.')})
         .catch(function(){m('تعذّر الإرسال. المرجو المحاولة لاحقًا.','Échec de l\'envoi. Réessayez plus tard.',true)})
