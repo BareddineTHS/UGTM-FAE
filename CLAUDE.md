@@ -51,6 +51,7 @@
 | `tools/check-site.py` | يتحقق أن كل ملف مرتبط موجود |
 | `tools/stats.py`, `tools/stats_email.py` | إحصائيات GoatCounter (تحتاج `GC_TOKEN`) |
 | `tools/pink-statement/` | مولّد تصميم البيانات الوردي (انظر §8) |
+| `tools/activity-report/` | مولّد التقرير العنابي للأنشطة (انظر §8) |
 | `.github/workflows/site-check.yml` | فحص عند كل push + فحص الموقع الحي كل 6 ساعات |
 
 ## 6. كيف تضيف كل نوع من المحتوى
@@ -104,6 +105,12 @@ pdftoppm -jpeg -jpegopt quality=82 -scale-to-x 1200 -scale-to-y -1 "docs/X.pdf" 
   ```
   `spec.json` على نمط `tad.json`: `title` [كلمة بيضاء، كلمة ذهبية]، `place_date`، `intro` (`**x**` = تمييز)، `bullets`، `lead`، `points`، `closing`. (Playwright + Chromium لازمان.)
 - **ما فيه صور** (أنشطة، انتخابات، تأسيس مكاتب) = التقرير العنابي: شريط علوي عنابي بنقش نجمة ذهبية، الشعار في دائرة بإطار ذهبي، بطاقة عنوان بيضاء (التاريخ/المكان)، صورة كبيرة + شبكة صور، تذييل بشعار بخط الرقعة: "معا من أجل مدرسة عمومية ذات جودة، ومن أجل كرامة نساء ورجال التعليم". المرجع: تقريرا انتخاب المكتب المحلي (06/12/2026) وتأسيس مكتب تمزكانة في `docs/`.
+  مولّد جاهز: `tools/activity-report/`
+  ```bash
+  python3 -I tools/activity-report/mk.py spec.json /tmp/out.html
+  node tools/activity-report/shot.js /tmp/out.html "/tmp/<العنوان>.jpg" "/tmp/<العنوان>.pdf"
+  ```
+  `spec.json`: `file`، `kind` (نشاط/لقاء...)، `title`، `place_date`، `photos` (الأولى كبيرة والباقي شبكة)، `paras` (بجانب الصورة)، `more`، و`box` اختياري `{head,text}`. النص من المنشور الحقيقي فقط.
 - البلاغات الطويلة غير الموجهة للسلطات يمكن أن تأخذ تخطيط infographic بتصميمنا الخاص (أرقام بشارات نجمة ذهبية، بلا أيقونات ولا قبضات)، بنسبة قريبة من 4:5. **لا تنسخ تصميم نقابة أخرى أبدا.**
 
 ## 9. التحقق قبل الـ push
