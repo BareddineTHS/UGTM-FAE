@@ -102,9 +102,10 @@ def texts(p):
     if p['group'] == 'doc':     more_wa, more_fb = f'📄 النص الكامل لل{k} (PDF) على موقعنا:', f'📄 النص الكامل لل{k} على موقع المكتب الإقليمي:'
     elif p['group'] == 'act':   more_wa, more_fb = '📸 الصور والتقرير الكامل على موقعنا:', '📸 الصور والتقرير الكامل على موقع المكتب الإقليمي:'
     else:                       more_wa, more_fb = '📖 اقرأ المقال كاملا على موقعنا:', '📖 اقرأ المقال كاملا على موقع المكتب الإقليمي:'
-    wa = [f'{em} *{k} | {p["title"]}*'] + ([f'🗓️ {date}'] if date else []) + ([by] if by else []) + \
+    head = p['title'] if p['title'].startswith(k + ' ') else f'{k} | {p["title"]}'  # no "بلاغ | بلاغ حول ..."
+    wa = [f'{em} *{head}*'] + ([f'🗓️ {date}'] if date else []) + ([by] if by else []) + \
          ([''] + [desc] if desc else []) + ['', more_wa, link, '', f'_{SIGN}_', f'👍 تابعونا على فيسبوك: {FB_PAGE}']
-    fb = [f'{em} {k} | {p["title"]}'] + ([f'🗓️ {date}'] if date else []) + ([by] if by else []) + \
+    fb = [f'{em} {head}'] + ([f'🗓️ {date}'] if date else []) + ([by] if by else []) + \
          ([''] + [desc] if desc else []) + ['', more_fb, link, '',
          '📲 ليصلكم كل جديد أولا بأول، تابعوا قناتنا على واتساب:', CHANNEL, '',
          f'#الجامعة_الحرة_للتعليم #الاتحاد_العام_للشغالين_بالمغرب #تاونات #نساء_ورجال_التعليم {TAGS[p["group"]]}']
