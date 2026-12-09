@@ -1,5 +1,7 @@
 # FAE Taounate · الجامعة الحرة للتعليم – المكتب الإقليمي بتاونات
 
+
+**Handover / تسليم:** `HANDOVER-AR.md` (دليل المالكين والمحررين) · `CLAUDE.md` (القواعد التي يقرأها Claude تلقائيا).
 Static website (Arabic + French) for the provincial office of the Fédération Autonome de l'Enseignement (UGTM) in Taounate, hosted on GitHub Pages at https://ugtm-fae.github.io/UGTM-FAE/ (repo owned by the union's GitHub organization `ugtm-fae`).
 
 - `index.html` – the whole site (Arabic RTL by default, French toggle, 4 style options).
