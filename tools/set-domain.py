@@ -31,3 +31,5 @@ else:
     open(os.path.join(ROOT, 'CNAME'), 'w').write(dom + '\n')
     print(f'{old} -> {new} in {n} files; CNAME = {dom}')
 subprocess.run([sys.executable, os.path.join(ROOT, 'tools/make-share-pages.py')], check=False)
+print('REMINDER: links must never break. Also update NEW in 404.html/index.html of the public repo '
+      'BareddineTHS.github.io (redirect for the old address), and keep the previous address redirecting.')
