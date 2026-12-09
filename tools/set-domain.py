@@ -7,8 +7,9 @@ then rebuilds the share pages. Commit and push afterwards."""
 import os, re, sys, subprocess
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if len(sys.argv) != 2: sys.exit(__doc__)
-dom = sys.argv[1].strip().lower()
-dom = re.sub(r'^https?://', '', dom).strip('/')
+dom = re.sub(r'^https?://', '', sys.argv[1].strip()).strip('/')
+host, _, path = dom.partition('/')
+dom = host.lower() + ('/' + path if path else '')   # keep the path's capitals: GitHub Pages paths are case-sensitive
 new = 'https://' + dom + '/'
 src = open(os.path.join(ROOT, 'tools/make-share-pages.py'), encoding='utf-8').read()
 old = re.search(r"SITE = '([^']+)'", src).group(1)
