@@ -582,7 +582,7 @@ a.dl{text-decoration:none}
   nav.main{display:none}
   .wa-float{display:none}
   body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
-  .mbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:45;background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px max(6px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px))}
+  .mbar{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;left:0;right:0;bottom:0;z-index:45;background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px max(6px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px))}
   .mbar a,.mbar button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border:0;background:none;color:var(--ink-soft);font:600 .7rem var(--ff-body);text-decoration:none;border-radius:12px;cursor:pointer;min-height:52px;justify-content:center}
   .mbar a.on,.mbar button[aria-expanded="true"]{color:var(--green-zel);background:color-mix(in srgb,var(--green-zel) 10%,transparent)}
   .msheet:not([hidden]){display:block;position:fixed;inset:0;z-index:44}
@@ -726,6 +726,8 @@ dialog.cdlg::backdrop{background:rgba(20,4,12,.72);backdrop-filter:blur(3px)}
 .pl-bar{margin-bottom:.7rem}
 .pl-bar div{display:flex;justify-content:space-between;font-size:.86rem;margin-bottom:.25rem}
 .pl-bar span.t{height:8px;border-radius:99px;background:var(--paper-2);display:block;overflow:hidden}
+.pl-bar.me div{font-weight:700;color:var(--green-zel)}
+.pl-tot{font-size:.78rem;color:var(--ink-soft);margin:.2rem 0 0}
 .pl-bar span.t i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--green-zel));border-radius:99px}
 .notes{margin-top:2.2rem}
 .nt-row{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem}
@@ -1207,7 +1209,7 @@ form.f.art-f .or::before,form.f.art-f .or::after{content:"";flex:1;height:1px;ba
           <h3 id="plQ"></h3>
           <div id="plOpts"></div>
           <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
-          <div class="pl-f"><small><span class="ar">صوت واحد لكل جهاز · النتائج تُنشر بعد الإغلاق</span><span class="fr">Un vote par appareil · résultats publiés à la clôture</span></small><button class="btn btn-ink btn-sm" type="submit"><span class="ar">صوّت</span><span class="fr">Voter</span></button></div>
+          <div class="pl-f"><small><span class="ar">صوت واحد لكل جهاز · تظهر النتائج بعد التصويت</span><span class="fr">Un vote par appareil · résultats affichés après le vote</span></small><button class="btn btn-ink btn-sm" type="submit"><span class="ar">صوّت</span><span class="fr">Voter</span></button></div>
           <div class="pl-msg" id="plMsg" hidden></div>
         </form>
         <div class="pl-c">
@@ -1465,10 +1467,11 @@ form.f.art-f .or::before,form.f.art-f .or::after{content:"";flex:1;height:1px;ba
 <a class="wa-float" data-link="whatsapp" href="https://wa.me/212657446478" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg><span><span class="ar">راسلنا على واتساب</span><span class="fr">Écrivez-nous</span></span></a>
 
 <nav class="mbar" aria-label="القائمة السفلية">
-  <a href="#top"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-6h6v6"/></svg><span><span class="ar">الرئيسية</span><span class="fr">Accueil</span></span></a>
-  <a href="#guide"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><span><span class="ar">الوثائق</span><span class="fr">Documents</span></span></a>
-  <a href="#archive"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span><span class="ar">البلاغات</span><span class="fr">Communiqués</span></span></a>
-  <a href="#services" data-tab="tabContact" data-slug="contact"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span><span class="ar">تواصل</span><span class="fr">Contact</span></span></a>
+  <a href="#top"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-6h6v6"/></svg><span><span class="ar">الرئيسية</span><span class="fr">Accueil</span></span></a>
+  <a href="#about"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.2c3 .2 5.5 2.6 5.5 5.8"/></svg><span><span class="ar">من نحن</span><span class="fr">Qui ?</span></span></a>
+  <a href="#news"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2.5h5L16 6"/></svg><span><span class="ar">الأنشطة</span><span class="fr">Activités</span></span></a>
+  <a href="#statements"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span><span class="ar">البلاغات</span><span class="fr">Communiqués</span></span></a>
+  <a href="#guide"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><span><span class="ar">دليل الأستاذ</span><span class="fr">Guide</span></span></a>
   <button type="button" id="mMenuBtn" aria-expanded="false" aria-controls="msheet"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span><span class="ar">المزيد</span><span class="fr">Plus</span></span></button>
 </nav>
 <dialog class="cdlg" id="cardDlg" aria-label="بطاقة المنخرط"><div class="cd-in" id="cardIn"></div></dialog>
@@ -2009,23 +2012,27 @@ form.f.art-f .or::before,form.f.art-f .or::after{content:"";flex:1;height:1px;ba
     opts:[{ar:'الحركة الانتقالية المحلية',fr:'Le mouvement local'},{ar:'السكن الوظيفي بالوسط القروي',fr:'Le logement de fonction en milieu rural'},{ar:'التعويضات المتأخرة',fr:'Les indemnités en retard'},{ar:'الاكتظاظ والخصاص في الأطر',fr:'Surcharge des classes et manque d\'effectifs'}]};
   var PREV={q:{ar:'ما هي أنسب صيغة للقاءات التواصلية مع المنخرطين؟',fr:'Quel format pour les rencontres avec les adhérents ?'},
     res:[{ar:'لقاءات حضورية بكل دائرة',fr:'Rencontres dans chaque cercle',p:48},{ar:'لقاءات عن بعد مساءً',fr:'Visio en soirée',p:31},{ar:'يوم السبت بالمقر',fr:'Le samedi au siège',p:21}]};
-  FORMS.poll=FORMS.poll||'';
-  (function(){var f=document.getElementById('pollForm'),msg=document.getElementById('plMsg'),key='fae-poll-'+POLL.id;
-    function voted(){try{return localStorage.getItem(key)}catch(e){return null}}
+  /* Live poll: Google Apps Script web app (tools/poll-backend.gs) on the union's Google account. Paste its /exec URL here. */
+  var POLL_API='';
+  (function(){var f=document.getElementById('pollForm'),msg=document.getElementById('plMsg'),btn=f.querySelector('button[type=submit]'),res=null;
+    var dev;try{dev=localStorage.getItem('fae-dev');if(!dev){dev=Date.now().toString(36)+Math.random().toString(36).slice(2,10);localStorage.setItem('fae-dev',dev)}}catch(e){dev='nolocal'+Math.random().toString(36).slice(2)}
+    function api(extra){return fetch(POLL_API+'?poll='+encodeURIComponent(POLL.id)+'&n='+POLL.opts.length+'&dev='+dev+(extra||'')).then(function(r){if(!r.ok)throw 0;return r.json()})}
+    function bars(){var l=root.lang,t=res.total||0;
+      return POLL.opts.map(function(o,i){var c=res.counts[i]||0,pc=t?Math.round(c*100/t):0;return '<div class="pl-bar'+(i===res.mine?' me':'')+'"><div><span>'+(i===res.mine?'✓ ':'')+esc(o[l])+'</span><b>'+pc+'%</b></div><span class="t"><i style="width:'+pc+'%"></i></span></div>'}).join('')+
+        '<p class="pl-tot">'+t+' '+L(t===1?'صوت':(t===2?'صوتان':(t>=3&&t<=10?'أصوات':'صوتًا')),t===1?'vote':'votes')+'</p>'}
     function draw(){var l=root.lang,cur=(f.querySelector('input:checked')||{}).value;
       document.getElementById('plQ').textContent=POLL.q[l];
-      document.getElementById('plOpts').innerHTML=POLL.opts.map(function(o,i){return '<label class="pl-o"><input type="radio" name="choix" value="'+esc(o.ar+' / '+o.fr)+'"'+(cur===o.ar+' / '+o.fr?' checked':'')+'> '+esc(o[l])+'</label>'}).join('');
+      if(res&&res.mine>=0){document.getElementById('plOpts').innerHTML=bars();btn.hidden=true;msg.hidden=false;msg.textContent=L('✓ شكرًا، تم احتساب صوتك.','✓ Merci, votre vote est enregistré.')}
+      else{btn.hidden=false;document.getElementById('plOpts').innerHTML=POLL.opts.map(function(o,i){return '<label class="pl-o"><input type="radio" name="choix" value="'+i+'"'+(cur===String(i)?' checked':'')+'> '+esc(o[l])+'</label>'}).join('')}
       document.getElementById('plPQ').textContent=PREV.q[l];
-      document.getElementById('plRes').innerHTML=PREV.res.map(function(r){return '<div class="pl-bar"><div><span>'+esc(r[l])+'</span><b>'+r.p+'%</b></div><span class="t"><i style="width:'+r.p+'%"></i></span></div>'}).join('');
-      if(voted()){f.querySelectorAll('input[type=radio],button').forEach(function(x){x.disabled=true});msg.hidden=false;msg.textContent=L('✓ شكرًا، تم احتساب صوتك. النتائج تُنشر بعد إغلاق الاستطلاع.','✓ Merci, votre vote est enregistré. Résultats à la clôture.')}}
+      document.getElementById('plRes').innerHTML=PREV.res.map(function(r){return '<div class="pl-bar"><div><span>'+esc(r[l])+'</span><b>'+r.p+'%</b></div><span class="t"><i style="width:'+r.p+'%"></i></span></div>'}).join('')}
     draw();onLang(draw);
+    if(POLL_API)api().then(function(j){res=j;draw()}).catch(function(){});
     f.addEventListener('submit',function(e){e.preventDefault();var c=f.querySelector('input[name=choix]:checked');msg.hidden=false;
       if(!c){msg.textContent=L('اختر جوابًا أولًا.','Choisissez une réponse.');return}
-      var fid=FORMS.poll||fsId('poll');
-      function done(){try{localStorage.setItem(key,'1')}catch(x){}draw()}
-      if(!fid){msg.textContent=L('نسخة تجريبية: لم يُرسَل الصوت بعد. بعد التفعيل يصل مباشرة إلى المكتب.','Prototype : vote non envoyé. Une fois activé, il arrivera au bureau.');return}
-      var fd=new FormData(f);fd.append('_subject','استطلاع '+POLL.id);
-      fetch('https://formspree.io/f/'+fid,{method:'POST',body:fd,headers:{'Accept':'application/json'}}).then(function(r){if(!r.ok)throw 0;done()}).catch(function(){msg.textContent=L('تعذّر الإرسال، حاول لاحقًا.','Échec, réessayez plus tard.')})})})();
+      if(!POLL_API){msg.textContent=L('التصويت سيُفعَّل قريبًا.','Le vote sera bientôt activé.');return}
+      btn.disabled=true;msg.textContent=L('جارٍ التصويت…','Envoi…');
+      api('&vote='+c.value).then(function(j){res=j;draw()}).catch(function(){msg.textContent=L('تعذّر التصويت، حاول لاحقًا.','Échec, réessayez plus tard.')}).then(function(){btn.disabled=false})})})();
 
 
   /* ----- Member check on forms: number + phone must match the office list ----- */
