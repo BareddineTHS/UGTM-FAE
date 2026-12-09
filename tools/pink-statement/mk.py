@@ -9,6 +9,8 @@ def rich(t):  # **x** -> highlighted
 w1,w2=spec['title']
 bul=''.join(f'<li>{rich(x)}</li>' for x in spec.get('bullets',[]))
 num=''.join(f'<div class="row"><span class="n">{i}</span><p>{rich(x)}</p></div>' for i,x in enumerate(spec.get('points',[]),1))
+SG=spec.get('sign',['عن المكتب الإقليمي','بتاونات'])
+note=f'<div class="note">{e(spec["note"])}</div>' if spec.get('note') else ''
 sub=f'<div class="sub">{e(spec["subtitle"])}</div>' if spec.get('subtitle') else ''
 seal='''<svg viewBox="0 0 200 200" class="seal"><defs><path id="c" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs>
 <circle cx="100" cy="100" r="94" fill="none" stroke="#B0306A" stroke-width="3"/><circle cx="100" cy="100" r="56" fill="none" stroke="#B0306A" stroke-width="2"/>
@@ -39,6 +41,7 @@ html{{overflow:hidden}}body{{margin:0;width:1440px;overflow:hidden;font-family:C
 .sub{{text-align:center;font-weight:800;font-size:33px;color:#8E1752;margin:4px 0 14px}}
 .intro{{font-weight:700;font-size:28px;line-height:1.85;text-align:justify;margin:0}}
 .hl{{color:#A3195B}}
+.note{{text-align:center;font-weight:700;font-size:22px;color:#6b4a5a;margin:-4px 0 16px}}
 .box{{margin:20px 0 22px;border:2px solid #E7A9C6;background:rgb(247 214 230/.55);border-radius:22px;padding:14px 30px}}
 .box ul{{margin:0;padding:0 22px 0 0}}.box li{{font-weight:700;font-size:26px;line-height:1.8;padding:3px 0}}.box li::marker{{color:#A3195B;font-size:30px}}
 .pill{{background:linear-gradient(180deg,#9C1E5C,#6B0F3C);color:#fff;border-radius:40px;text-align:center;font-weight:800;font-size:27px;padding:16px 20px;box-shadow:0 8px 14px rgb(107 15 60/.3)}}
@@ -58,12 +61,12 @@ html{{overflow:hidden}}body{{margin:0;width:1440px;overflow:hidden;font-family:C
 <div class="org"><div class="a">الاتحاد العام للشغالين بالمغرب</div><div class="b">الجامعة الحرة للتعليم</div><div class="c">المكتب الإقليمي بتاونات</div></div>
 <div class="strokes"><i style="width:170px"></i><i style="width:200px;margin-inline-start:-14px"></i><i style="width:150px"></i></div></div>
 <div class="rib"><div class="tail r"></div><div class="tail l"></div><div class="bar"><h1>{e(w1)} <span>{e(w2)}</span></h1></div></div>
-<div class="date">{e(spec["place_date"])}</div>{sub}
+<div class="date">{e(spec["place_date"])}</div>{sub}{note}
 <p class="intro">{rich(spec["intro"])}</p>
 {'<div class="box"><ul>'+bul+'</ul></div>' if bul else ''}
-<div class="pill">{e(spec["lead"])}</div>
+{f'<div class="pill">{e(spec["lead"])}</div>' if spec.get("lead") else ''}
 <div class="rows">{num}</div>
-<div class="close"><p>{rich(spec["closing"])}</p><div class="sign">عن المكتب الإقليمي<b>بتاونات</b></div>{seal}</div>
+<div class="close"><p>{rich(spec["closing"])}</p><div class="sign">{e(SG[0])}<b>{e(SG[1])}</b></div>{seal if spec.get("seal",True) else ""}</div>
 </div>
 <div class="ft"><img class="crowd" src="{crowd}" alt="">
 <div class="band">عاشت الشغيلة التعليمية موحّدة ومناضلة<br>عاشت الجامعة الحرة للتعليم وفية لمبادئها</div></div>
