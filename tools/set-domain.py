@@ -23,6 +23,10 @@ for f in FILES:
     t = open(p, encoding='utf-8').read()
     if old in t:
         open(p, 'w', encoding='utf-8').write(t.replace(old, new)); n += 1
-open(os.path.join(ROOT, 'CNAME'), 'w').write(dom + '\n')
-print(f'{old} -> {new} in {n} files; CNAME = {dom}')
+if dom.endswith('.github.io') or '.github.io/' in dom:   # plain GitHub Pages address: no CNAME
+    if os.path.exists(os.path.join(ROOT, 'CNAME')): os.remove(os.path.join(ROOT, 'CNAME'))
+    print(f'{old} -> {new} in {n} files; no CNAME (GitHub Pages address)')
+else:
+    open(os.path.join(ROOT, 'CNAME'), 'w').write(dom + '\n')
+    print(f'{old} -> {new} in {n} files; CNAME = {dom}')
 subprocess.run([sys.executable, os.path.join(ROOT, 'tools/make-share-pages.py')], check=False)

@@ -1,6 +1,6 @@
 # FAE Taounate · الجامعة الحرة للتعليم – المكتب الإقليمي بتاونات
 
-Static website (Arabic + French) for the provincial office of the Fédération Autonome de l'Enseignement (UGTM) in Taounate, hosted on GitHub Pages.
+Static website (Arabic + French) for the provincial office of the Fédération Autonome de l'Enseignement (UGTM) in Taounate, hosted on GitHub Pages at https://ugtm-fae.github.io/UGTM-FAE/ (repo owned by the union's GitHub organization `ugtm-fae`).
 
 - `index.html` – the whole site (Arabic RTL by default, French toggle, 4 style options).
 - `assets/` – logos and photos.
@@ -11,13 +11,13 @@ Every commit to `main` goes live automatically within about a minute. Visitors d
 
 ## Share previews
 Every bulletin, activity and article is shared through a small page in `s/` that carries its own title, text and picture (WhatsApp/Facebook previews).
-After adding a post, run `python3 tools/make-share-pages.py` and commit `s/`. When the domain is bought, change `SITE` in that script and in index.html, then run it again.
+After adding a post, run `python3 tools/make-share-pages.py` and commit `s/`.
 
 ## Site search
 The search button (header, PC menu bar, and "المزيد" on phones; shortcut `/` or Ctrl+K) searches documents, curricula, schools, bulletins, activities, articles and services. Results from the section/tab the visitor is on come first; a chip switches to the whole site. New items in `DOCSG`, `CUR`, `SCH`, `DOCS`, `ARTICLES` and new activity cards are picked up automatically.
 
 ## Domain switch
-`python3 tools/set-domain.py fae-taounate.org` replaces the address everywhere, writes `CNAME` and rebuilds the share pages. Then in GitHub: Settings → Pages → Custom domain, and tick "Enforce HTTPS".
+`python3 tools/set-domain.py fae-taounate.org` is the one switch for the site address: it replaces it everywhere, writes `CNAME` and rebuilds the share pages. Then in GitHub: Settings → Pages → Custom domain, and tick "Enforce HTTPS".
 
 ## Security and uptime
 - `index.html` carries a Content-Security-Policy: only Google Fonts, GoatCounter, Formspree and YouTube/Facebook video may run code or receive data. Wiring a new outside service = add its host there.

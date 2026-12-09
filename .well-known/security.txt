@@ -1,4 +1,4 @@
 Contact: mailto:ugtm.fae.taounate@outlook.com
 Expires: 2027-12-31T23:00:00.000Z
 Preferred-Languages: ar, fr, en
-Canonical: https://bareddineths.github.io/UGTM-FAE/.well-known/security.txt
+Canonical: https://ugtm-fae.github.io/UGTM-FAE/.well-known/security.txt

@@ -4,4 +4,4 @@ Disallow: /share-texts.html
 Disallow: /share-texts.md
 Disallow: /tools/
 
-Sitemap: https://bareddineths.github.io/UGTM-FAE/sitemap.xml
+Sitemap: https://ugtm-fae.github.io/UGTM-FAE/sitemap.xml
