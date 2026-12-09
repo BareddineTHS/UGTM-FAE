@@ -748,6 +748,11 @@ dialog.cdlg::backdrop{background:rgba(20,4,12,.72);backdrop-filter:blur(3px)}
 .nt time{display:block;font-size:.72rem;color:var(--ink-soft);margin-top:.4rem}
 .nt.taazi{border-top-color:#6B6B6B;background:color-mix(in srgb,#888 6%,var(--card))}
 .nt.taazi .nt-k{color:var(--ink-soft)}
+.nt.taazi{border-top-color:#7A1145;box-shadow:inset 0 0 0 4px var(--card),inset 0 0 0 5px color-mix(in srgb,#C9962E 55%,transparent)}
+.nt-img{display:block;width:calc(100% + 2rem);margin:-.9rem -1rem .6rem;padding:0;border:0;aspect-ratio:4/3;overflow:hidden;background:#F7F0E6;cursor:zoom-in;border-radius:calc(var(--r) - 4px) calc(var(--r) - 4px) 0 0}
+.nt-img img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.nt-img:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+@media (max-width:640px){.nt-img{width:calc(100% + 1.5rem);margin:-.7rem -.75rem .45rem}}
 .inst{display:none}
 @media (max-width:960px){.off-grid,.nt-row{grid-template-columns:1fr 1fr}.poll{grid-template-columns:1fr}}
 @media (max-width:640px){.off-grid{grid-template-columns:1fr 1fr}.off.lead{grid-column:1/-1}.nt-row{grid-template-columns:1fr 1fr;gap:.6rem}.nt{aspect-ratio:1;display:flex;flex-direction:column;padding:.7rem .75rem;font-size:.8rem;line-height:1.55}.nt .nt-k{font-size:.7rem}.nt time{margin-top:auto;padding-top:.3rem;font-size:.68rem}.off{flex-direction:column;text-align:center;padding:.8rem .5rem}.off.lead{flex-direction:row;text-align:start}.mcard-box{flex-direction:column;align-items:flex-start}.mc-qr{width:92px;height:92px}.svc-tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}.svc-tabs button{flex:none}}
@@ -1959,7 +1964,7 @@ dialog.srch::backdrop{background:rgb(20 5 12 / .5);backdrop-filter:blur(3px)}
   })();
   /* ===== ألبومات الأنشطة: لإضافة نشاط جديد أضف عنصرا هنا + بطاقة في #newsGrid (data-gal="المعرّف") ===== */
   /* activity report images (designed infographic) */
-  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-repimg]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();++vToken;vTitle.textContent=b.dataset.reptitle;vDl.hidden=false;vDl.href=b.dataset.reppdf;vDl.setAttribute('download',b.dataset.reppdf.split('/').pop());vBody.innerHTML='<img class="v-img" src="'+b.dataset.repimg+'" alt="'+esc(b.dataset.reptitle)+'">';vBody.scrollTop=0;if(viewer.showModal&&!viewer.open)viewer.showModal();else viewer.setAttribute('open','');vTop()},true);
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-repimg]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();++vToken;vTitle.textContent=b.dataset.reptitle;vDl.hidden=false;var dlf=b.dataset.reppdf||b.dataset.repimg;vDl.href=dlf;vDl.setAttribute('download',dlf.split('/').pop());vBody.innerHTML='<img class="v-img" src="'+b.dataset.repimg+'" alt="'+esc(b.dataset.reptitle)+'">';vBody.scrollTop=0;if(viewer.showModal&&!viewer.open)viewer.showModal();else viewer.setAttribute('open','');vTop()},true);
   var GALLERIES={
     el261206:{ar:'انتخاب أعضاء المكتب المحلي للجامعة الحرة للتعليم · 06/12/2026',fr:'Élection des membres du bureau local de la FAE · 06/12/2026',dir:'assets/activities/انتخاب-المكتب-المحلي-2026-12-06-',n:7}
   };
@@ -2173,12 +2178,14 @@ dialog.srch::backdrop{background:rgb(20 5 12 / .5);backdrop-filter:blur(3px)}
 
   /* ----- 8. Congratulations & condolences ----- */
   var NOTES=[
-    /* {t:'tahni'|'promo'|'ret'|'taazi', d:'YYYY-MM-DD', ar:'…', fr:'…'} — the section stays hidden while this list is empty */
+    /* {t:'tahni'|'promo'|'ret'|'taazi', d:'YYYY-MM-DD', ar:'…', fr:'…', img:'docs/<العنوان>.jpg' (optional)} — the section stays hidden while this list is empty.
+       Condolences (taazi): make the image with tools/condolence/ (manuscript frame), put it in docs/ and set img; the card shows it and opens it full size. */
   ];
   var NK={tahni:['🎉 تهنئة','🎉 Félicitations'],promo:['🎓 تهنئة بالنجاح','🎓 Réussite'],ret:['🌿 تقاعد','🌿 Retraite'],taazi:['تعزية','Condoléances']};
   function notes(){var l=root.lang;var box=document.getElementById('ntRow').closest('.notes');if(box)box.hidden=!NOTES.length;document.getElementById('ntRow').innerHTML=NOTES.map(function(n){var k=NK[n.t]||NK.tahni;
     var dt=new Date(n.d+'T12:00:00').toLocaleDateString(l==='ar'?'ar-MA-u-nu-latn':'fr-FR',{day:'numeric',month:'long',year:'numeric'});
-    return '<article class="nt '+n.t+'"><span class="nt-k">'+(l==='ar'?k[0]:k[1])+'</span><p style="margin:0">'+esc(n[l])+'</p><time datetime="'+n.d+'">'+dt+'</time></article>'}).join('')}
+    var im=n.img?'<button type="button" class="nt-img" data-repimg="'+esc(n.img)+'" data-reptitle="'+esc(n.ar)+'" aria-label="'+(l==='ar'?'عرض الصورة':'Voir l\'image')+'"><img src="'+esc(n.img)+'" alt="" loading="lazy"></button>':'';
+    return '<article class="nt '+n.t+(n.img?' has-img':'')+'">'+im+'<span class="nt-k">'+(l==='ar'?k[0]:k[1])+'</span><p style="margin:0">'+esc(n[l])+'</p><time datetime="'+n.d+'">'+dt+'</time></article>'}).join('')}
   notes();onLang(notes);
 
   var links=[].slice.call(document.querySelectorAll('nav.main a'));
