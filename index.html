@@ -1643,8 +1643,11 @@ form.f.art-f .or::before,form.f.art-f .or::after{content:"";flex:1;height:1px;ba
     var t=a.dataset.title||(x?x[l]:document.title);return {url:base()+'s/'+sid+'.html',title:t+' — '+(l==='ar'?'الجامعة الحرة للتعليم بتاونات':'FAE Taounate')}}
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a.sh[data-net]'); if(!a)return;var i=shareInfo(a);
-    a.href=a.dataset.net==='fb'?'https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(i.url):'https://wa.me/?text='+encodeURIComponent(i.title+'\n'+i.url);
+    var sid=a.dataset.share||a.dataset.doc||'',tx=root.lang==='ar'&&TX[sid]&&TX[sid].wa;
+    a.href=a.dataset.net==='fb'?'https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(i.url):'https://wa.me/?text='+encodeURIComponent(tx||(i.title+'\n'+i.url));
   });
+  /* ready-made Arabic WhatsApp texts per post, built by tools/make-share-pages.py */
+  var TX={};fetch('s/texts.json').then(function(r){return r.ok?r.json():{}}).then(function(j){TX=j||{}}).catch(function(){});
   document.addEventListener('click',function(e){
     var b=e.target.closest&&e.target.closest('button.sh.nt'); if(!b)return;e.preventDefault();var i=shareInfo(b);
     if(navigator.share){navigator.share({title:i.title,url:i.url}).catch(function(){});return}
