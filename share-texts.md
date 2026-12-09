@@ -15,7 +15,7 @@
 https://ugtm-fae-taounate.org/s/act-r1209.html
 
 _الجامعة الحرة للتعليم – المكتب الإقليمي بتاونات_
-👍 تابعونا على فيسبوك: https://www.facebook.com/share/19vNBEMtyG/
+👍 تابعونا على فيسبوك: https://www.facebook.com/profile.php?id=61590404788743
 ```
 
 ### فيسبوك
@@ -47,7 +47,7 @@ https://whatsapp.com/channel/0029Vb9TmzhLNSa5LWgemf2R
 https://ugtm-fae-taounate.org/s/u1207.html
 
 _الجامعة الحرة للتعليم – المكتب الإقليمي بتاونات_
-👍 تابعونا على فيسبوك: https://www.facebook.com/share/19vNBEMtyG/
+👍 تابعونا على فيسبوك: https://www.facebook.com/profile.php?id=61590404788743
 ```
 
 ### فيسبوك
@@ -79,7 +79,7 @@ https://whatsapp.com/channel/0029Vb9TmzhLNSa5LWgemf2R
 https://ugtm-fae-taounate.org/s/act-el261206.html
 
 _الجامعة الحرة للتعليم – المكتب الإقليمي بتاونات_
-👍 تابعونا على فيسبوك: https://www.facebook.com/share/19vNBEMtyG/
+👍 تابعونا على فيسبوك: https://www.facebook.com/profile.php?id=61590404788743
 ```
 
 ### فيسبوك
@@ -111,7 +111,7 @@ https://whatsapp.com/channel/0029Vb9TmzhLNSa5LWgemf2R
 https://ugtm-fae-taounate.org/s/y1204.html
 
 _الجامعة الحرة للتعليم – المكتب الإقليمي بتاونات_
-👍 تابعونا على فيسبوك: https://www.facebook.com/share/19vNBEMtyG/
+👍 تابعونا على فيسبوك: https://www.facebook.com/profile.php?id=61590404788743
 ```
 
 ### فيسبوك
@@ -143,7 +143,7 @@ https://whatsapp.com/channel/0029Vb9TmzhLNSa5LWgemf2R
 https://ugtm-fae-taounate.org/s/y1203.html
 
 _الجامعة الحرة للتعليم – المكتب الإقليمي بتاونات_
-👍 تابعونا على فيسبوك: https://www.facebook.com/share/19vNBEMtyG/
+👍 تابعونا على فيسبوك: https://www.facebook.com/profile.php?id=61590404788743
 ```
 
 ### فيسبوك
@@ -175,7 +175,7 @@ https://whatsapp.com/channel/0029Vb9TmzhLNSa5LWgemf2R
 https://ugtm-fae-taounate.org/s/u1124.html
 
 _الجامعة الحرة للتعليم – المكتب الإقليمي بتاونات_
-👍 تابعونا على فيسبوك: https://www.facebook.com/share/19vNBEMtyG/
+👍 تابعونا على فيسبوك: https://www.facebook.com/profile.php?id=61590404788743
 ```
 
 ### فيسبوك
@@ -207,7 +207,7 @@ https://whatsapp.com/channel/0029Vb9TmzhLNSa5LWgemf2R
 https://ugtm-fae-taounate.org/s/k1120.html
 
 _الجامعة الحرة للتعليم – المكتب الإقليمي بتاونات_
-👍 تابعونا على فيسبوك: https://www.facebook.com/share/19vNBEMtyG/
+👍 تابعونا على فيسبوك: https://www.facebook.com/profile.php?id=61590404788743
 ```
 
 ### فيسبوك
@@ -239,7 +239,7 @@ https://whatsapp.com/channel/0029Vb9TmzhLNSa5LWgemf2R
 https://ugtm-fae-taounate.org/s/y1119.html
 
 _الجامعة الحرة للتعليم – المكتب الإقليمي بتاونات_
-👍 تابعونا على فيسبوك: https://www.facebook.com/share/19vNBEMtyG/
+👍 تابعونا على فيسبوك: https://www.facebook.com/profile.php?id=61590404788743
 ```
 
 ### فيسبوك
@@ -271,7 +271,7 @@ https://whatsapp.com/channel/0029Vb9TmzhLNSa5LWgemf2R
 https://ugtm-fae-taounate.org/s/k1115.html
 
 _الجامعة الحرة للتعليم – المكتب الإقليمي بتاونات_
-👍 تابعونا على فيسبوك: https://www.facebook.com/share/19vNBEMtyG/
+👍 تابعونا على فيسبوك: https://www.facebook.com/profile.php?id=61590404788743
 ```
 
 ### فيسبوك
@@ -303,7 +303,7 @@ https://whatsapp.com/channel/0029Vb9TmzhLNSa5LWgemf2R
 https://ugtm-fae-taounate.org/s/act-g1115.html
 
 _الجامعة الحرة للتعليم – المكتب الإقليمي بتاونات_
-👍 تابعونا على فيسبوك: https://www.facebook.com/share/19vNBEMtyG/
+👍 تابعونا على فيسبوك: https://www.facebook.com/profile.php?id=61590404788743
 ```
 
 ### فيسبوك
@@ -335,7 +335,7 @@ https://whatsapp.com/channel/0029Vb9TmzhLNSa5LWgemf2R
 https://ugtm-fae-taounate.org/s/act-k1115.html
 
 _الجامعة الحرة للتعليم – المكتب الإقليمي بتاونات_
-👍 تابعونا على فيسبوك: https://www.facebook.com/share/19vNBEMtyG/
+👍 تابعونا على فيسبوك: https://www.facebook.com/profile.php?id=61590404788743
 ```
 
 ### فيسبوك
@@ -367,7 +367,7 @@ https://whatsapp.com/channel/0029Vb9TmzhLNSa5LWgemf2R
 https://ugtm-fae-taounate.org/s/u1021.html
 
 _الجامعة الحرة للتعليم – المكتب الإقليمي بتاونات_
-👍 تابعونا على فيسبوك: https://www.facebook.com/share/19vNBEMtyG/
+👍 تابعونا على فيسبوك: https://www.facebook.com/profile.php?id=61590404788743
 ```
 
 ### فيسبوك
