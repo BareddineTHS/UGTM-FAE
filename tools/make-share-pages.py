@@ -48,7 +48,7 @@ def thumb(path, pid):
 
 e = lambda s: html.escape(s or '', quote=True)
 for p in posts:
-    img = thumb(p['img'], p['id']); url = SITE + 's/' + p['id'] + '.html'; target = '../#' + p['hash']
+    img = thumb(p['img'], p['id']); url = SITE + 's/' + p['id'] + '.html'; target = '../?from=s-' + p['id'] + '#' + p['hash']
     desc = (p['desc'] or '')[:200]
     page = f'''<!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">

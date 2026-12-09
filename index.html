@@ -860,6 +860,7 @@ form.f.art-f .or::before,form.f.art-f .or::after{content:"";flex:1;height:1px;ba
 .cur-grid .dc .thumb{display:block;width:100%;aspect-ratio:1200/849;object-fit:cover;border-radius:8px;margin:-.2rem 0 .6rem;border:1px solid rgb(0 0 0 / .08);cursor:pointer;background:#f6eef2}
 .cur-soon{grid-column:1/-1;text-align:center;padding:2.2rem 1rem;border:1.5px dashed rgb(122 17 69 / .3);border-radius:14px;color:var(--ink-soft)}.cur-soon b{display:block;color:#7A1145;font-size:1.15rem;margin-bottom:.3rem}
 </style>
+<script data-goatcounter="https://ugtmfae.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -2158,6 +2159,29 @@ try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch(e
         .catch(function(){m('تعذّر الإرسال. المرجو المحاولة لاحقًا.','Échec de l\'envoi. Réessayez plus tard.',true)})
         .then(function(){btn.disabled=false})});
   })();
+</script>
+<script>
+/* Visitor stats (GoatCounter, dashboard: https://ugtmfae.goatcounter.com). Page views are automatic; these are per-post events. */
+(function(){
+  function ev(path,title){var go=function(){if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:path.slice(0,250),title:(title||path).slice(0,250),event:true})};
+    if(window.goatcounter&&window.goatcounter.count)go();else setTimeout(go,1500)}
+  window.faeEv=ev;
+  var q=new URLSearchParams(location.search),from=q.get('from');
+  if(from){ev('وصول من رابط مشارك/'+from.replace(/^s-/,''),'Arrivée via lien partagé');try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}}
+  function name(el){return (el.dataset.title||el.getAttribute('aria-label')||el.textContent||'').trim().replace(/\s+/g,' ').slice(0,120)}
+  document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('a,button');if(!t)return;
+    if(t.dataset.arcfile)return ev('فتح بلاغ/'+(t.dataset.title||t.dataset.arcfile.split('/').pop()));
+    if(t.dataset.preview)return ev('معاينة وثيقة/'+(t.dataset.fname||t.dataset.preview.split('/').pop()));
+    if(t.hasAttribute('download'))return ev('تحميل/'+decodeURIComponent((t.getAttribute('href')||'').split('/').pop()));
+    if(t.dataset.gal)return ev('ألبوم نشاط/'+t.dataset.gal);
+    if(t.dataset.repimg)return ev('تقرير نشاط/'+(t.dataset.reptitle||''));
+    if(t.dataset.read)return ev('قراءة مقال/'+t.dataset.read);
+    if(t.classList.contains('sh'))return ev('مشاركة/'+(t.dataset.net||'share')+'/'+(t.dataset.share||t.dataset.doc||''));
+    if(t.dataset.link==='whatsapp')return ev('نقرة/واتساب');
+    if(t.dataset.link==='facebook')return ev('نقرة/فيسبوك');
+    if(t.dataset.link==='channel')return ev('نقرة/قناة واتساب');
+  },true);
+})();
 </script>
 </body>
 </html>
