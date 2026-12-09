@@ -11,7 +11,7 @@ from PIL import Image
 
 # Site address. Change it with tools/set-domain.py (also writes CNAME, sitemap, robots, 404...).
 # If index.html still carries another address, this script brings it in line.
-SITE = 'https://ugtm-fae.github.io/UGTM-FAE/'
+SITE = 'https://ugtm-fae-taounate.org/'
 NAME = 'الجامعة الحرة للتعليم · تاونات'
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _index = os.path.join(ROOT, 'index.html')

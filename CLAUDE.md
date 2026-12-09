@@ -9,7 +9,7 @@
 - العربية هي اللغة الافتراضية (RTL)، والفرنسية عبر زر FR أو `?lang=fr`. الإنجليزية فقط إن جاء محتوى بها.
 - يعمل على الهاتف والحاسوب. كل تعديل يجب أن يبقى سليما على عرض 320px وعلى الحاسوب.
 - الاستضافة: GitHub Pages من الفرع `main` في `github.com/ugtm-fae/UGTM-FAE`. كل `git push` إلى `main` يظهر على الموقع خلال دقيقة تقريبا.
-- العنوان الحالي: `https://ugtm-fae.github.io/UGTM-FAE/` (إلى أن يُشترى domain خاص، انظر §7).
+- العنوان: `https://ugtm-fae-taounate.org/` (domain خاص منذ 2026-12-09، مسجّل لدى Namecheap بحساب بريد النقابة Outlook، باسم د. محمد كنوني، يُجدَّد سنويا قبل 2027-12-09). ملف `CNAME` في الـ repo يربطه بـ GitHub Pages، لا تحذفه. العنوان السابق `ugtm-fae.github.io/UGTM-FAE/...` يحوّله GitHub آليا إلى نفس الصفحة في الـ domain، فالروابط القديمة تبقى تعمل.
 
 ## 2. طريقة العمل (Workflow)
 1. ابدأ دائما بـ `git pull` (أكثر من شخص/جلسة قد يعدّل الموقع).
@@ -95,7 +95,7 @@ pdftoppm -jpeg -jpegopt quality=82 -scale-to-x 1200 -scale-to-y -1 "docs/X.pdf" 
 
 ## 7. الإعدادات المركزية في `index.html`
 - `LINKS` (قناة WhatsApp، Facebook، البريد) · `FORMSPREE_ID` (نموذج التواصل، ويستقبل أيضا الاستشارة القانونية والاستطلاع) · `FORMS` (`join` انخراط، `griev` شكاية سرية بنموذج خاص **بدون fallback** عمدا) · `ARTICLE_FORM` · `GC_HOST` (GoatCounter) · `CARD_YEAR`, `VALID`, `MEMBER_KEYS` (بطاقة العضوية: بصمات hash فقط، لا أسماء).
-- **تغيير العنوان (domain)**: `python3 tools/set-domain.py <domain>` فقط. لا تعدّل `SITE` أو `SITE_URL` أو canonical يدويا. بعدها في GitHub: Settings → Pages → Custom domain + Enforce HTTPS.
+- **تغيير العنوان (domain)**: `python3 tools/set-domain.py <domain>` فقط. لا تعدّل `SITE` أو `SITE_URL` أو canonical يدويا. بعدها في GitHub: Settings → Pages → Custom domain + Enforce HTTPS. سجلات DNS الحالية في Namecheap (Advanced DNS): 4 سجلات `A` للـ `@` ← `185.199.108.153` / `185.199.109.153` / `185.199.110.153` / `185.199.111.153`، و`CNAME` للـ `www` ← `ugtm-fae.github.io`. لا تُدفع تغييرات `CNAME` قبل أن يشير DNS إلى GitHub، وإلا يُحوَّل الزوار إلى عنوان لا يعمل.
 - الانخراط: 100 درهم سنويا، يُدفع نقدا بالمكتب مقابل وصل (الطريقة الوحيدة)، ثم يرسل المكتب رابط البطاقة الرقمية.
 
 ## 8. التصميم (House style)
