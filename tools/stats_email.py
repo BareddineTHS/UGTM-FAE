@@ -57,20 +57,25 @@ mvals = [v(m, mend(m)) for m in months]
 mlabels = [m.strftime('%m/%Y') for m in months]
 
 def chart(vals, labels, path, color):
-    W, H, pad, top, bot = 1000, 420, 60, 40, 70
+    S = 2; W, H = 1100 * S, 440 * S; pad, top, bot = 70 * S, 50 * S, 70 * S
     im = Image.new('RGB', (W, H), 'white'); d = ImageDraw.Draw(im)
-    f = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 22)
-    fb = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 24)
-    mx = max(vals + [1]); n = len(vals); slot = (W - 2 * pad) / max(n, 6); bw = slot * 0.62; pad = (W - slot * n) / 2
-    d.line((pad, H - bot, W - pad, H - bot), fill='#d9c7cf', width=2)
+    f = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 20 * S)
+    fb = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 22 * S)
+    mx = max(vals + [1]); step = max(1, -(-mx // 4)); mx = step * 4
+    for k in range(5):  # light grid
+        y = H - bot - (H - top - bot) * k / 4
+        d.line((pad, y, W - pad // 2, y), fill='#eeeaec', width=S)
+        t = str(step * k); d.text((pad - 12 * S - d.textlength(t, font=f), y - 12 * S), t, font=f, fill='#a89aa1')
+    n = len(vals); slot = (W - pad - pad // 2) / max(n, 6); bw = min(slot * 0.55, 90 * S); x0s = pad + (W - pad - pad // 2 - slot * n) / 2
     for i, (val, lab) in enumerate(zip(vals, labels)):
-        x0 = pad + i * slot + (slot - bw) / 2; h = (H - top - bot - 30) * val / mx
-        c = color if i == n - 1 else '#e6b9cc'
-        d.rounded_rectangle((x0, H - bot - h, x0 + bw, H - bot), radius=8, fill=c) if h >= 2 else None
-        t = str(val); tw = d.textlength(t, font=fb)
-        d.text((x0 + bw / 2 - tw / 2, H - bot - h - 32), t, font=fb, fill='#3a0d22')
-        lw = d.textlength(lab, font=f); d.text((x0 + bw / 2 - lw / 2, H - bot + 14), lab, font=f, fill='#6b5560')
-    im.save(path)
+        cx = x0s + i * slot + slot / 2; h = (H - top - bot) * val / mx; last = i == n - 1
+        c = color if last else '#ecd3df'
+        if h >= 1: d.rounded_rectangle((cx - bw / 2, H - bot - h, cx + bw / 2, H - bot), radius=int(14 * S), fill=c, corners=(True, True, False, False))
+        if val:
+            t = str(val); tw = d.textlength(t, font=fb)
+            d.text((cx - tw / 2, H - bot - h - 34 * S), t, font=fb, fill=color if last else '#9c7f8c')
+        lw = d.textlength(lab, font=f); d.text((cx - lw / 2, H - bot + 16 * S), lab, font=f, fill='#3a0d22' if last else '#8b7c83')
+    im = im.resize((W // S, H // S), Image.LANCZOS); im.save(path, optimize=True)
 chart(wvals, wlabels, os.path.join(OUT, 'weekly.png'), '#7A1145')
 chart(mvals, mlabels, os.path.join(OUT, 'monthly.png'), '#B8860B')
 
@@ -128,37 +133,46 @@ for pth, c in events_y.items():
 visits_m = v(yday.replace(day=1), yday)
 wdiff = wvals[-1] - wvals[-2] if len(wvals) > 1 else None
 arrow = '' if wdiff is None else ('<span style="color:#1a7f37">▲ %d</span>' % wdiff if wdiff > 0 else '<span style="color:#b42318">▼ %d</span>' % -wdiff if wdiff < 0 else '<span style="color:#888">=</span>')
-C = '#7A1145'; G = '#B8860B'
-def tile(num, lab, color=C, sub=''):
-    return (f'<td align="center" width="{W_}%" style="padding:6px"><div style="background:#fbf3f7;border-radius:12px;padding:12px 4px">'
-            f'<div style="font-size:30px;font-weight:bold;color:{color};line-height:1.1">{num}</div>'
-            f'<div style="font-size:12px;color:#555">{lab}</div>{f"<div style=font-size:12px>{sub}</div>" if sub else ""}</div></td>')
-W_ = 33
-tiles1 = tile(visits_y, 'زيارات أمس') + tile(visits_7, 'آخر 7 أيام', C, arrow) + tile(visits_m, 'هذا الشهر')
-W_ = 25
-tiles2 = tile(kind['open'], 'فتح وثيقة', G) + tile(kind['dl'], 'تحميل', G) + tile(kind['share'], 'مشاركة', G) + tile(kind['arr'], 'دخول من رابط مشارك', G)
-th = 'style="padding:6px 8px;font-size:12px;color:#777;font-weight:normal;border-bottom:1px solid #eee"'
-td = 'style="padding:6px 8px;border-bottom:1px solid #f3e6ec;text-align:center"'
+C = '#7A1145'; G = '#B8860B'; INK = '#1f1418'; MUTED = '#8b7c83'
+CARD = 'background:#ffffff;border-radius:16px;padding:18px;margin-top:14px'
+def tile(num, lab, color=C, sub='', w=33):
+    return (f'<td align="center" width="{w}%" style="padding:5px"><div style="background:#fff;border:1px solid #f0e6eb;border-radius:14px;padding:14px 4px 12px">'
+            f'<div style="font-size:32px;font-weight:800;color:{color};line-height:1;letter-spacing:-1px">{num}</div>'
+            f'<div style="font-size:12px;color:{MUTED};margin-top:6px">{lab}</div>{f"<div style=font-size:12px;margin-top:2px>{sub}</div>" if sub else ""}</div></td>')
+def mini(num, lab, w=25):
+    return (f'<td align="center" width="{w}%" style="padding:8px 2px;border-left:1px solid #f3eaee">'
+            f'<div style="font-size:24px;font-weight:800;color:{INK};line-height:1">{num}</div><div style="font-size:11px;color:{MUTED};margin-top:4px">{lab}</div></td>')
+head = lambda icon, t: f'<div style="font-size:14px;font-weight:700;color:{INK};margin:0 0 12px">{icon}&nbsp; {t}</div>'
+pill = lambda t, bg, fg: f'<span style="display:inline-block;background:{bg};color:{fg};border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700">{t}</span>'
+trend = '' if wdiff is None else (pill(f'▲ {wdiff}+ عن الأسبوع الماضي', '#e7f6ec', '#1a7f37') if wdiff > 0 else pill(f'▼ {-wdiff}- عن الأسبوع الماضي', '#fdecea', '#b42318') if wdiff < 0 else pill('= مثل الأسبوع الماضي', '#f1f1f1', '#666'))
+tiles1 = tile(visits_y, 'زيارات أمس', C) + tile(visits_7, 'آخر 7 أيام', C) + tile(visits_m, 'هذا الشهر', C)
+acts = mini(kind['open'], 'فتح') + mini(kind['dl'], 'تحميل') + mini(kind['share'], 'مشاركة') + mini(kind['arr'], 'دخول من رابط')
 rows = sorted(posts.items(), key=lambda x: -sum(x[1].values()))[:5]
-ptable = ''.join(f'<tr><td style="padding:6px 8px;border-bottom:1px solid #f3e6ec">{n}</td><td {td}>{d["open"] or "–"}</td><td {td}>{d["dl"] or "–"}</td><td {td}>{d["share"] or "–"}</td><td {td}>{d["arr"] or "–"}</td></tr>' for n, d in rows) \
-    or f'<tr><td colspan="5" {td}>—</td></tr>'
-tot = max(1, mobile + comp)
-srcs = sorted(refs.items(), key=lambda x: -x[1])
-src_cells = ''.join(f'<td align="center" style="padding:4px 10px"><div style="font-size:20px;font-weight:bold;color:{C}">{c}</div><div style="font-size:12px;color:#555">{k}</div></td>' for k, c in srcs[:4]) or '<td>—</td>'
-sec = lambda t: f'<div style="font-size:13px;font-weight:bold;color:{C};margin:18px 0 6px;border-right:4px solid {G};padding-right:8px">{t}</div>'
-html = f"""<div dir="rtl" style="font-family:Tahoma,Arial,sans-serif;color:#222;max-width:620px;margin:auto">
-<div style="background:{C};color:#fff;border-radius:12px;padding:12px 16px"><div style="font-size:16px;font-weight:bold">📊 إحصائيات الموقع</div><div style="font-size:13px;opacity:.85">{dstr}</div></div>
-<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin-top:8px"><tr>{tiles1}</tr></table>
-{sec('👆 ماذا فعل الزوار أمس')}
-<table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr>{tiles2}</tr></table>
-{sec('📄 أكثر المنشورات تفاعلا (أمس)')}
-<table width="100%" cellspacing="0" cellpadding="0" style="font-size:14px;border-collapse:collapse"><tr><th align="right" {th}>المنشور</th><th {th}>فتح</th><th {th}>تحميل</th><th {th}>مشاركة</th><th {th}>دخول</th></tr>{ptable}</table>
-{sec('🔗 مصدر الزوار')}
-<table role="presentation" cellspacing="0" cellpadding="0"><tr>{src_cells}</tr></table>
-<div style="font-size:13px;color:#555;margin-top:6px">📱 {round(100 * mobile / tot)}% هاتف &nbsp;·&nbsp; 💻 {round(100 * comp / tot)}% حاسوب &nbsp;·&nbsp; 📍 {"، ".join(LOC.get(n, n) for n, c in locs) or "—"}</div>
-{sec('📊 الزيارات حسب الأسبوع')}<img src="cid:att0" width="600" alt="" style="max-width:100%;border:1px solid #eee;border-radius:8px">
-{sec('📈 الزيارات حسب الشهر')}<img src="cid:att1" width="600" alt="" style="max-width:100%;border:1px solid #eee;border-radius:8px">
-<div style="font-size:11px;color:#999;margin-top:12px">العمود الداكن = الفترة الحالية · ugtmfae.goatcounter.com</div></div>"""
+cell = lambda v: f'<td align="center" style="padding:9px 4px;border-top:1px solid #f3eaee;color:{INK if v else "#cdbfc6"};font-weight:{700 if v else 400}">{v or "·"}</td>'
+ptable = ''.join(f'<tr><td style="padding:9px 4px;border-top:1px solid #f3eaee;color:{INK}">{n}</td>{cell(d["open"])}{cell(d["dl"])}{cell(d["share"])}{cell(d["arr"])}</tr>' for n, d in rows) \
+    or f'<tr><td colspan="5" align="center" style="padding:10px;color:{MUTED}">لا تفاعل أمس</td></tr>'
+th = f'style="padding:0 4px 8px;font-size:11px;color:{MUTED};font-weight:600"'
+tot = max(1, mobile + comp); srcs = sorted(refs.items(), key=lambda x: -x[1]); stot = max(1, sum(c for k, c in srcs))
+bar = lambda k, c: (f'<tr><td style="padding:5px 0;font-size:13px;color:{INK};width:110px">{k}</td><td style="padding:5px 8px">'
+                    f'<div style="background:#f5edf1;border-radius:99px;height:10px"><div style="background:{C};width:{max(4, round(100 * c / stot))}%;height:10px;border-radius:99px"></div></div></td>'
+                    f'<td align="left" style="font-size:13px;font-weight:700;color:{INK};width:40px">{c}</td></tr>')
+src_rows = ''.join(bar(k, c) for k, c in srcs[:4]) or f'<tr><td style="color:{MUTED}">—</td></tr>'
+html = f"""<div dir="rtl" style="background:#f6f2f4;padding:16px 10px;font-family:'Segoe UI',Tahoma,Arial,sans-serif">
+<div style="max-width:600px;margin:auto">
+<div style="background:{C};background-image:linear-gradient(135deg,#8E1652,#5A0C33);border-radius:18px;padding:20px 20px 18px;color:#fff">
+ <div style="font-size:12px;opacity:.75;letter-spacing:.5px">الجامعة الحرة للتعليم · تاونات</div>
+ <div style="font-size:22px;font-weight:800;margin-top:4px">إحصائيات الموقع</div>
+ <div style="font-size:13px;opacity:.85;margin-top:2px">{dstr}</div></div>
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin-top:10px"><tr>{tiles1}</tr></table>
+<div style="text-align:center;margin-top:6px">{trend}</div>
+<div style="{CARD}">{head('👆', 'تفاعل الزوار أمس')}<table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr>{acts}</tr></table></div>
+<div style="{CARD}">{head('🔥', 'أكثر المنشورات تفاعلا')}<table width="100%" cellspacing="0" cellpadding="0" style="font-size:14px;border-collapse:collapse"><tr><th align="right" {th}>المنشور</th><th {th}>فتح</th><th {th}>تحميل</th><th {th}>مشاركة</th><th {th}>دخول</th></tr>{ptable}</table></div>
+<div style="{CARD}">{head('🧭', 'من أين جاء الزوار')}<table role="presentation" width="100%" cellspacing="0" cellpadding="0">{src_rows}</table>
+ <div style="margin-top:12px">{pill(f'📱 {round(100 * mobile / tot)}% هاتف', '#f5edf1', C)} {pill(f'💻 {round(100 * comp / tot)}% حاسوب', '#f5edf1', C)} {pill('📍 ' + ("، ".join(LOC.get(n, n) for n, c in locs) or "—"), '#f5edf1', C)}</div></div>
+<div style="{CARD}">{head('📊', 'الزيارات حسب الأسبوع')}<img src="cid:att0" width="564" alt="" style="width:100%;max-width:564px;display:block"></div>
+<div style="{CARD}">{head('📈', 'الزيارات حسب الشهر')}<img src="cid:att1" width="564" alt="" style="width:100%;max-width:564px;display:block"></div>
+<div style="text-align:center;font-size:11px;color:{MUTED};margin-top:14px">العمود الملوّن = الفترة الحالية · لوحة كاملة: ugtmfae.goatcounter.com</div>
+</div></div>"""
 open(os.path.join(OUT, 'email.html'), 'w', encoding='utf-8').write(html)
 open(os.path.join(OUT, 'subject.txt'), 'w', encoding='utf-8').write(f'إحصائيات الموقع · {yday.strftime("%d/%m/%Y")}')
 print(json.dumps({'yesterday': yday.isoformat(), 'visits_y': visits_y, 'visits_7': visits_7, 'weeks': wvals, 'months': mvals, 'out': OUT}, ensure_ascii=False))
