@@ -534,6 +534,19 @@ html[dir="ltr"] .pager .pg-b svg{transform:scaleX(-1)}
 .dc h3{font-size:.98rem}
 .dc p{font-size:.85rem;color:var(--ink-soft);line-height:1.6;flex:1}
 .dc .ft{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:.7rem;font-size:.78rem;color:var(--ink-soft)}
+.ulinks{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.ul-g{grid-column:1/-1;font-size:.95rem;margin:.6rem 0 -.2rem;color:var(--green);display:flex;align-items:center;gap:.5rem}
+.ul-g:first-child{margin-top:0}
+.ul-g::after{content:"";flex:1;height:1px;background:var(--line)}
+.ulc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1rem 1.1rem;display:flex;flex-direction:column;gap:.4rem;min-width:0;text-decoration:none;color:var(--ink);transition:border-color .2s,transform .15s}
+.ulc:hover{border-color:var(--gold);transform:translateY(-2px)}
+.ulc h3{font-size:.95rem;line-height:1.45}
+.ulc p{font-size:.84rem;color:var(--ink-soft);line-height:1.6;flex:1;margin:0}
+.ulc .ul-u{display:flex;justify-content:space-between;align-items:center;gap:.5rem;border-top:1px solid var(--line);padding-top:.6rem;font-size:.78rem;color:var(--ink-soft)}
+.ulc .ul-u bdi{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.ulc .ul-go{flex:none;font-weight:700;color:var(--green-zel)}
+@media (max-width:900px){.ulinks{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.ulinks{grid-template-columns:1fr;gap:.7rem}#ulCats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}#ulCats::-webkit-scrollbar{display:none}#ulCats .chip{flex:none}.guide .tabs{border-radius:22px}}
 .dl{display:inline-flex;align-items:center;gap:.35rem;background:var(--green);color:var(--on-green);border:0;border-radius:999px;padding:.4rem .9rem;font:600 .82rem var(--ff-body);cursor:pointer}
 .schools{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
 .sch{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;min-width:0}
@@ -956,7 +969,7 @@ dialog.srch::backdrop{background:rgb(20 5 12 / .5);backdrop-filter:blur(3px)}
 .srch-g{font-size:.85rem;margin:.9rem .2rem .4rem;color:var(--green-zel)}
 .srch-g span{display:inline-block;min-width:1.6em;text-align:center;font-size:.75rem;background:var(--paper-2);color:var(--ink-soft);border-radius:999px;padding:0 .4rem;margin-inline-start:.3rem}
 .srch-sub{font-size:.75rem;font-weight:700;color:var(--ink-soft);margin:.6rem .3rem .2rem}
-.srch-r{display:flex;gap:.7rem;align-items:flex-start;width:100%;text-align:start;border:0;background:transparent;color:inherit;padding:.6rem .55rem;border-radius:12px;cursor:pointer;font:inherit}
+.srch-r{text-decoration:none;display:flex;gap:.7rem;align-items:flex-start;width:100%;text-align:start;border:0;background:transparent;color:inherit;padding:.6rem .55rem;border-radius:12px;cursor:pointer;font:inherit}
 .srch-r:hover,.srch-r:focus-visible{background:var(--paper-2);outline:none}
 .srch-ic{flex:none;width:1.4rem;text-align:center;line-height:1.5}
 .srch-t{min-width:0;flex:1}
@@ -1200,6 +1213,7 @@ dialog.srch::backdrop{background:rgb(20 5 12 / .5);backdrop-filter:blur(3px)}
           <button type="button" role="tab" id="tabCur" aria-selected="false" aria-controls="pCur"><span class="ar">المقررات الدراسية</span><span class="fr">Programmes scolaires</span></button>
           <button type="button" role="tab" id="tabSch" aria-selected="false" aria-controls="pSch"><span class="ar">المؤسسات التعليمية</span><span class="fr">Établissements</span></button>
           <button type="button" role="tab" id="tabExam" aria-selected="false" aria-controls="pExam"><span class="ar">الامتحان المهني</span><span class="fr">Examen professionnel</span></button>
+          <button type="button" role="tab" id="tabLinks" aria-selected="false" aria-controls="pLinks"><span class="ar">روابط مفيدة</span><span class="fr">Liens utiles</span></button>
         </div>
       </div>
 
@@ -1248,6 +1262,15 @@ dialog.srch::backdrop{background:rgb(20 5 12 / .5);backdrop-filter:blur(3px)}
           <div class="ex-c"><h3><span class="ar">📚 لائحة المراجع</span><span class="fr">📚 Bibliographie</span></h3><ul><li><span class="ar">النظام الأساسي لموظفي قطاع التربية الوطنية</span><span class="fr">Statut des fonctionnaires de l'Éducation nationale</span></li><li><span class="ar">القانون الإطار 51.17</span><span class="fr">Loi-cadre 51.17</span></li><li><span class="ar">المذكرة المنظمة للامتحان (السنة الجارية)</span><span class="fr">Note organisant l'examen (année en cours)</span></li></ul></div>
           <div class="ex-c"><h3><span class="ar">🎓 حصص تحضيرية</span><span class="fr">🎓 Séances de préparation</span></h3><p><span class="ar">حصص جماعية لفائدة المنخرطين قبل كل دورة. سجّل اسمك لتتوصل بالبرنامج.</span><span class="fr">Séances collectives pour les adhérents avant chaque session. Inscrivez-vous pour recevoir le programme.</span></p><a class="btn btn-ink btn-sm" id="examWa" href="https://wa.me/212657446478" target="_blank" rel="noopener"><span class="ar">التسجيل عبر واتساب</span><span class="fr">S'inscrire via WhatsApp</span></a></div>
         </div>
+      </div>
+      <div id="pLinks" role="tabpanel" aria-labelledby="tabLinks" hidden>
+        <p class="g-intro"><span class="ar">روابط المواقع والمنصات الرسمية التي يحتاجها الأستاذ(ة): مسار، الحركة، الأجرة، التقاعد، التعاضدية، مؤسسة محمد السادس… تُفتح في نافذة جديدة.</span><span class="fr">Les sites et plateformes officiels utiles à l’enseignant : Massar, mouvement, paie, retraite, mutuelle, Fondation Mohammed VI… Ils s’ouvrent dans un nouvel onglet.</span></p>
+        <div class="g-tools">
+          <div class="arc-search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><label for="lq" class="vh">search</label><input id="lq" type="search" autocomplete="off" data-ph-ar="ابحث: مسار، الحركة، بيان الأجرة…" data-ph-fr="Chercher : Massar, mouvement, bulletin de paie…"></div>
+        </div>
+        <div class="orgs" id="ulCats" role="group"></div>
+        <div class="ulinks" id="ulList"></div>
+        <p class="g-note"><span class="ar">كل الروابط تؤدي إلى مواقع رسمية، والمكتب غير مسؤول عن محتواها. بعض المنصات لا تفتح إلا بعد تسجيل الدخول أو من داخل المغرب. رابط لا يعمل أو موقع ناقص؟ راسلنا.</span><span class="fr">Tous les liens mènent à des sites officiels ; le bureau n’est pas responsable de leur contenu. Certaines plateformes demandent une connexion ou ne s’ouvrent que depuis le Maroc. Un lien cassé ou un site manquant ? Écrivez-nous.</span></p>
       </div>
     </div>
   </section>
@@ -1874,6 +1897,63 @@ dialog.srch::backdrop{background:rgb(20 5 12 / .5);backdrop-filter:blur(3px)}
   document.getElementById('docsPg').addEventListener('click',function(e){var b=e.target.closest('[data-pg]');if(!b||b.disabled)return;var d=+b.dataset.pg;dpage+=d;swapAnim(docsEl,d,renderDocs);var t=document.getElementById('orgs').getBoundingClientRect().top;if(t<0||t>innerHeight)document.getElementById('orgs').scrollIntoView({behavior:'smooth',block:'start'})});
   window.matchMedia('(max-width:640px)').addEventListener('change',function(){docsH={};renderDocs()});
 
+  /* ===== Teacher guide: useful official links (checked 2026-12-09; outbound only, open in a new tab) ===== */
+  var ULCAT=[['all','الكل','Tous'],['men','وزارة التربية الوطنية','Ministère de l’Éducation'],['pay','الأجرة والتقاعد','Salaire et retraite'],['health','الصحة والتغطية','Santé et couverture'],['social','الأعمال الاجتماعية','Œuvres sociales'],['law','الوظيفة العمومية والقوانين','Fonction publique et textes'],['citizen','خدمات إدارية عامة','Démarches administratives']];
+  var ULINKS=[
+    {c:'men',u:'https://www.men.gov.ma',ar:'وزارة التربية الوطنية والتعليم الأولي والرياضة',fr:'Ministère de l’Éducation nationale',dar:'الموقع الرسمي: المذكرات والمستجدات والمباريات والنتائج.',dfr:'Site officiel : notes ministérielles, actualités, concours, résultats.'},
+    {c:'men',u:'https://massar.men.gov.ma',ar:'مسار: فضاء الأستاذ',fr:'Massar : espace enseignant',dar:'مسك النقط والغياب واستعمال الزمن (الدخول بحساب الوزارة).',dfr:'Saisie des notes, absences, emplois du temps (compte MEN).'},
+    {c:'men',u:'https://masirh.men.gov.ma',ar:'مسير: تدبير الموارد البشرية',fr:'Masir : ressources humaines',dar:'ملفك الإداري وطلبات الموارد البشرية عبر الإنترنت.',dfr:'Dossier administratif et demandes RH en ligne.'},
+    {c:'men',u:'https://notifrh.men.gov.ma',ar:'تبليغ: الوضعية الإدارية والمالية',fr:'NotifRH : situation administrative',dar:'الاطلاع على القرارات الإدارية ووضعيتك الإدارية والمالية.',dfr:'Décisions et situation administrative et financière.'},
+    {c:'men',u:'https://haraka.men.gov.ma',ar:'الحركة الانتقالية',fr:'Haraka : mouvement',dar:'المشاركة في الحركة الانتقالية وتتبع نتائجها.',dfr:'Participer au mouvement et suivre les résultats.'},
+    {c:'men',u:'https://moubaratati.men.gov.ma',ar:'مبارياتي',fr:'Moubaratati : concours',dar:'الترشح لمباريات الوزارة.',dfr:'Candidature aux concours du ministère.'},
+    {c:'men',u:'https://cnee.men.gov.ma',ar:'المركز الوطني للتقويم والامتحانات',fr:'CNEE : évaluation et examens',dar:'الامتحانات الإشهادية والأطر المرجعية.',dfr:'Examens certificatifs et cadres de référence.'},
+    {c:'men',u:'https://e-takwine-tanmia.men.gov.ma',ar:'إ-تكوين تنمية',fr:'E-Takwine Tanmia',dar:'منصة التكوين المستمر عن بعد.',dfr:'Plateforme de formation continue à distance.'},
+    {c:'men',u:'https://telmidtice.men.gov.ma',ar:'تلميذ تيس',fr:'TelmidTICE',dar:'دروس وموارد رقمية للقسم.',dfr:'Cours et ressources numériques pour la classe.'},
+    {c:'pay',u:'https://www.tgr.gov.ma',ar:'الخزينة العامة للمملكة',fr:'Trésorerie Générale du Royaume (TGR)',dar:'معلومات حول أجور الموظفين.',dfr:'Informations sur la paie des fonctionnaires.'},
+    {c:'pay',u:'https://eservices.tgr.gov.ma/my/auth/login',ar:'الخدمات الإلكترونية للخزينة',fr:'TGR e-services',dar:'تحميل بيان الأجرة وشهادة الأجرة.',dfr:'Bulletin de paie et attestation de salaire.'},
+    {c:'pay',u:'https://www.cmr.gov.ma',ar:'الصندوق المغربي للتقاعد',fr:'Caisse Marocaine des Retraites (CMR)',dar:'تقاعد الموظفين الرسميين: الأدلة والخدمات.',dfr:'Retraite des fonctionnaires titulaires : guides et services.'},
+    {c:'pay',u:'https://www.cmr.gov.ma/Portal/cmr/formulaires',ar:'مطبوعات الصندوق المغربي للتقاعد',fr:'Formulaires de la CMR',dar:'كل مطبوعات الصندوق: المعاش، التكميلي، التصريحات.',dfr:'Tous les formulaires : pension, Attakmili, déclarations.'},
+    {c:'pay',u:'https://www.rcar.ma',ar:'النظام الجماعي لمنح رواتب التقاعد',fr:'RCAR',dar:'تقاعد الأطر المتعاقدة (أطر الأكاديميات).',dfr:'Retraite des agents contractuels (cadres des AREF).'},
+    {c:'health',u:'https://www.mgen.ma',ar:'التعاضدية العامة للتربية الوطنية',fr:'MGEN',dar:'تعاضدية نساء ورجال التعليم: الانخراط والخدمات والمستجدات.',dfr:'Mutuelle des enseignants : adhésion, services, actualités.'},
+    {c:'health',u:'https://www.mgen.ma/login/adherent',ar:'فضاء المنخرط: التعاضدية',fr:'MGEN : espace adhérent',dar:'تتبع ملفات المرض.',dfr:'Suivi des dossiers maladie.'},
+    {c:'health',u:'https://www.mgen.ma/document',ar:'وثائق الانخراط في التعاضدية',fr:'MGEN : pièces d’adhésion',dar:'الوثائق المطلوبة للانخراط وإضافة الزوج(ة) والأبناء.',dfr:'Pièces pour adhérer et ajouter conjoint et enfants.'},
+    {c:'health',u:'https://www.cnops.org.ma',ar:'الصندوق الوطني لمنظمات الاحتياط الاجتماعي',fr:'CNOPS',dar:'التأمين الإجباري عن المرض للموظفين: المطبوعات وتتبع الملفات.',dfr:'Assurance maladie (AMO) des fonctionnaires : formulaires, suivi.'},
+    {c:'health',u:'https://www.cnss.ma',ar:'الصندوق الوطني للضمان الاجتماعي',fr:'CNSS',dar:'التأمين الإجباري عن المرض والضمان الاجتماعي.',dfr:'Assurance maladie obligatoire et sécurité sociale.'},
+    {c:'social',u:'https://www.fm6education.ma',ar:'مؤسسة محمد السادس للنهوض بالأعمال الاجتماعية للتربية والتكوين',fr:'Fondation Mohammed VI (FM6 Éducation)',dar:'الخدمات الاجتماعية: السكن، القروض، الأسفار، المنح.',dfr:'Prestations : logement, crédits, voyages, bourses.'},
+    {c:'social',u:'https://espaceadherent.fm6education.ma',ar:'فضاء المنخرط: مؤسسة محمد السادس',fr:'FM6 : espace adhérent',dar:'طلب البطاقة، التصريح بالزوج(ة) والأبناء، التغطية التكميلية.',dfr:'Carte, déclaration conjoint et enfants, AMC+.'},
+    {c:'social',u:'https://www.fm6education.ma/les-adherents/carte-dadhesion/',ar:'بطاقة الانخراط: مؤسسة محمد السادس',fr:'FM6 : carte d’adhésion',dar:'طريقة الحصول على بطاقة الانخراط.',dfr:'Procédure pour obtenir la carte d’adhésion.'},
+    {c:'social',u:'https://zephyr.ma',ar:'زفير: مؤسسات الاصطياف',fr:'Zephyr : séjours',dar:'حجز الإقامات والعطل بمؤسسات زفير التابعة للمؤسسة.',dfr:'Réservation de séjours dans les établissements Zephyr de la Fondation.'},
+    {c:'social',u:'https://www.oncf-voyages.ma',ar:'حجز تذاكر القطار',fr:'ONCF Voyages',dar:'شراء تذاكر القطار (تخفيض لمنخرطي المؤسسة).',dfr:'Billets de train (réduction pour les adhérents FM6).'},
+    {c:'law',u:'https://www.mmsp.gov.ma',ar:'وزارة الذكاء الاصطناعي والتحول الرقمي وإصلاح الإدارة',fr:'Ministère chargé de la Transition numérique et de la Réforme de l’administration',dar:'النظام الأساسي للوظيفة العمومية والمناشير.',dfr:'Statut de la fonction publique et circulaires.'},
+    {c:'law',u:'https://www.emploi-public.ma',ar:'بوابة التشغيل العمومي',fr:'Emploi public',dar:'كل مباريات الوظيفة العمومية.',dfr:'Tous les concours de la fonction publique.'},
+    {c:'law',u:'https://adala.justice.gov.ma',ar:'بوابة عدالة: النصوص القانونية',fr:'Adala : textes juridiques',dar:'القوانين والمراسيم (النظام الأساسي، التقاعد…).',dfr:'Lois et décrets (statut, retraite…).'},
+    {c:'law',u:'https://www.sgg.gov.ma',ar:'الأمانة العامة للحكومة',fr:'Secrétariat Général du Gouvernement',dar:'الجريدة الرسمية.',dfr:'Bulletin officiel.'},
+    {c:'citizen',u:'https://www.idarati.ma',ar:'إدارتي: بوابة المساطر الإدارية',fr:'Idarati : démarches administratives',dar:'الوثائق المطلوبة لكل مسطرة إدارية.',dfr:'Pièces à fournir pour chaque démarche.'},
+    {c:'citizen',u:'https://www.chikaya.ma',ar:'البوابة الوطنية للشكايات',fr:'Chikaya : réclamations',dar:'تقديم شكاية إلى الإدارة وتتبعها.',dfr:'Déposer et suivre une réclamation auprès de l’administration.'},
+    {c:'citizen',u:'https://bodigital.gov.ma',ar:'مكتب الضبط الرقمي',fr:'Bureau d’ordre digital',dar:'إرسال مراسلة رسمية إلى إدارة عبر الإنترنت.',dfr:'Envoyer un courrier officiel à une administration en ligne.'},
+    {c:'citizen',u:'https://www.watiqa.ma',ar:'وثيقتي: الحالة المدنية',fr:'Watiqa : état civil',dar:'طلب نسخ عقود الحالة المدنية عبر الإنترنت.',dfr:'Commander des extraits d’actes d’état civil.'},
+    {c:'citizen',u:'https://www.cnie.ma',ar:'البطاقة الوطنية للتعريف الإلكترونية',fr:'CNIE : carte nationale',dar:'المواعيد وتتبع طلب البطاقة الوطنية.',dfr:'Rendez-vous et suivi de la CNIE.'},
+    {c:'citizen',u:'https://www.passeport.ma',ar:'جواز السفر',fr:'Passeport',dar:'طلب جواز السفر وتتبعه.',dfr:'Demande et suivi du passeport.'},
+    {c:'citizen',u:'https://www.tax.gov.ma',ar:'المديرية العامة للضرائب',fr:'Direction Générale des Impôts',dar:'الشواهد الجبائية والتصريحات.',dfr:'Attestations fiscales et déclarations.'},
+    {c:'citizen',u:'https://www.rsu.ma',ar:'السجل الاجتماعي الموحد',fr:'Registre social unifié (RSU)',dar:'التسجيل في السجل الاجتماعي.',dfr:'Inscription au registre social.'},
+    {c:'citizen',u:'https://www.asd.ma',ar:'الدعم الاجتماعي المباشر',fr:'Aide sociale directe',dar:'طلب الدعم الاجتماعي المباشر.',dfr:'Demande d’aide sociale directe.'}
+  ];
+  var ulcat='all',ulCatsEl=document.getElementById('ulCats'),ulListEl=document.getElementById('ulList'),lq=document.getElementById('lq');
+  function ulHost(u){return u.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'')}
+  function renderLinks(){var l=root.lang,q=norm(lq.value.trim()),cn={};ULCAT.forEach(function(c){cn[c[0]]=c});
+    ulCatsEl.innerHTML=ULCAT.map(function(c){return '<button type="button" class="chip" data-uc="'+c[0]+'" aria-pressed="'+(c[0]===ulcat)+'">'+(l==='ar'?c[1]:c[2])+'</button>'}).join('');
+    var res=ULINKS.filter(function(x){return (ulcat==='all'||x.c===ulcat)&&(!q||norm([x.ar,x.fr,x.dar,x.dfr,x.u,cn[x.c][1],cn[x.c][2]].join(' ')).indexOf(q)>=0)}),html='',last='';
+    res.forEach(function(x){if(ulcat==='all'&&x.c!==last){last=x.c;html+='<h3 class="ul-g">'+(l==='ar'?cn[x.c][1]:cn[x.c][2])+'</h3>'}
+      html+='<a class="ulc" href="'+x.u+'" target="_blank" rel="noopener" data-ev="رابط/'+esc(ulHost(x.u))+'"><h3>'+esc(x[l])+'</h3><p>'+esc(l==='ar'?x.dar:x.dfr)+'</p><span class="ul-u"><bdi dir="ltr">'+esc(ulHost(x.u))+'</bdi><span class="ul-go">'+(l==='ar'?'فتح ↗':'Ouvrir ↗')+'</span></span></a>'});
+    ulListEl.innerHTML=html||'<p class="arc-count">'+(l==='ar'?'لا توجد نتائج.':'Aucun résultat.')+'</p>'}
+  ulCatsEl.addEventListener('click',function(e){var b=e.target.closest('[data-uc]');if(b&&b.dataset.uc!==ulcat){ulcat=b.dataset.uc;swapAnim(ulListEl,0,renderLinks)}});
+  lq.addEventListener('input',renderLinks);
+  ulListEl.addEventListener('click',function(e){var a=e.target.closest('a.ulc');if(a&&window.faeEv)window.faeEv(a.dataset.ev)});
+  renderLinks();
+  /* direct link to this tab: #liens */
+  function ulHash(){if(location.hash==='#liens'){var b=document.getElementById('tabLinks');if(b){b.click();setTimeout(function(){document.getElementById('guide').scrollIntoView({block:'start'})},60)}}}
+  setTimeout(ulHash,80);window.addEventListener('hashchange',ulHash);
+
   /* ===== Teacher guide: schools (real data; source: etenma.com directory of MEN codes, Facebook pages found online) ===== */
   var COMMUNES=[["تاونات", "Taounate"], ["قرية بامحمد", "Karia Ba Mohamed"], ["غفساي", "Ghafsai"], ["طهر السوق", "Tahar Souk"], ["تيسة", "Tissa"], ["بوشابل", "Bouchabel"], ["اجبابرة", "Jbabra"], ["سيدي العابد", "Sidi El Abed"], ["الولجة", "El Oulja"], ["مولاي عبد الكريم", "Moulay Abdelkrim"], ["بني سنوس", "Bni Snous"], ["مولاي بوشتى", "Moulay Bouchta"], ["المكانسة", "Mkansa"], ["الغوازي", "Ghouazi"], ["كلاز", "Galaz"], ["اورتزاغ", "Ourtzagh"], ["سيدي الحاج امحمد", "Sidi El Haj M'hamed"], ["الرتبة", "Rtiba"], ["البيبان", "Bibane"], ["ودكة", "Oudka"], ["سيدي يحيى بني زروال", "Sidi Yahya Bni Zeroual"], ["سيدي يحيى المخفي", "Sidi Mokhfi"], ["تمزكانة", "Timezgana"], ["كيسان", "Kissane"], ["تبودة", "Tabouda"], ["تافرانت", "Tafrant"], ["عين مديونة", "Ain Mediouna"], ["بني وليد", "Bni Oulid"], ["بوعادل", "Bouadel"], ["بوهودة", "Bouhouda"], ["الزريزر", "Zrizer"], ["الخلالفة", "Khlalfa"], ["ارغيوة", "Rghioua"], ["مزراوة", "Mezraoua"], ["تمضيت", "Tamedit"], ["بني ونجل تافراوت", "Bni Ounjel Tafraout"], ["فناسة باب الحيط", "Fennassa Bab El Hit"], ["البسابسا", "Bsabsa"], ["واد جمعة", "Oued Jemaa"], ["راس الواد", "Ras El Oued"], ["سيدي امحمد بن لحسن", "Sidi M'hamed Ben Lahcen"], ["عين معطوف", "Ain Maatouf"], ["عين عائشة", "Ain Aicha"], ["اولاد داود", "Ouled Daoud"], ["بوعروس", "Bouarous"], ["عين لكدح", "Ain Legdah"], ["اولاد عياد", "Ouled Ayad"], ["مساسة", "Messassa"], ["اوطا بوعبان", "Outa Bouabane"]];
   var CYC={p:['ابتدائي','Primaire'],c:['إعدادي','Collège'],l:['تأهيلي','Lycée']};
@@ -1909,7 +1989,7 @@ dialog.srch::backdrop{background:rgb(20 5 12 / .5);backdrop-filter:blur(3px)}
   schPg.addEventListener('click',function(e){var b=e.target.closest('[data-pg]');if(!b||b.disabled)return;var d=+b.dataset.pg;spage+=d;swapAnim(sEl,d,renderSch);var t=scount.getBoundingClientRect().top;if(t<0||t>innerHeight)scount.scrollIntoView({behavior:'smooth',block:'start'})});
   window.matchMedia('(max-width:640px)').addEventListener('change',renderSch);
 
-  function renderGuide(){fillCommunes();renderDocs();renderSch()}
+  function renderGuide(){fillCommunes();renderDocs();renderSch();renderLinks()}
   document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',renderGuide)});
   renderGuide();
 
@@ -2104,7 +2184,7 @@ dialog.srch::backdrop{background:rgb(20 5 12 / .5);backdrop-filter:blur(3px)}
   /* generic tabs */
   function tabset(pairs){pairs.forEach(function(p){var b=document.getElementById(p[0]);if(!b)return;b.addEventListener('click',function(){pairs.forEach(function(x){var on=x===p;var bx=document.getElementById(x[0]);if(!bx)return;bx.setAttribute('aria-selected',String(on));document.getElementById(x[1]).hidden=!on})})})}
   tabset([['tabJoin','pJoin'],['tabGriev','pGriev'],['tabLegal','pLegal'],['tabContact','pContact']]);
-  tabset([['tabDocs','pDocs'],['tabCur','pCur'],['tabSch','pSch'],['tabExam','pExam']]);
+  tabset([['tabDocs','pDocs'],['tabCur','pCur'],['tabSch','pSch'],['tabExam','pExam'],['tabLinks','pLinks']]);
   tabset([['tabStm','pStm'],['tabRep','pRep']]);
   /* links that open a specific services tab and jump to its form */
   (function(){var SL={adhesion:'tabJoin',chikaya:'tabGriev',istichara:'tabLegal',contact:'tabContact'};
@@ -2285,7 +2365,7 @@ dialog.srch::backdrop{background:rgb(20 5 12 / .5);backdrop-filter:blur(3px)}
   window.addEventListener('scroll',function(){if(Date.now()-navLock<1200)return;var y=window.scrollY+140,cur=null;allSecs.forEach(function(s){if(s.offsetTop<=y)cur=s});var cid=cur?(ALIAS[cur.id]||cur.id):'top';var idx=-1;links.forEach(function(a,i){if(a.getAttribute('href')==='#'+cid)idx=i});
     if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4)idx=links.length-1;
     links.forEach(function(a,i){a.classList.toggle('on',i===idx)})},{passive:true});
-  window.FAE_IDX={DOCSG:DOCSG,ORGS:ORGS,CUR:CUR,CURCY:CURCY,SCH:SCH,COMMUNES:COMMUNES,NOTES:NOTES,norm:norm};
+  window.FAE_IDX={ULINKS:ULINKS,ULCAT:ULCAT,DOCSG:DOCSG,ORGS:ORGS,CUR:CUR,CURCY:CURCY,SCH:SCH,COMMUNES:COMMUNES,NOTES:NOTES,norm:norm};
 })();
 </script>
 <script>
@@ -2405,9 +2485,9 @@ try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch(e
   function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   var norm=X.norm;
   /* contexts: [key, ar label, fr label] */
-  var CTX={docs:['الوثائق الإدارية','Documents administratifs'],cur:['المقررات الدراسية','Programmes scolaires'],sch:['المؤسسات التعليمية','Établissements'],exam:['الامتحان المهني','Examen professionnel'],
+  var CTX={docs:['الوثائق الإدارية','Documents administratifs'],cur:['المقررات الدراسية','Programmes scolaires'],sch:['المؤسسات التعليمية','Établissements'],exam:['الامتحان المهني','Examen professionnel'],links:['روابط مفيدة','Liens utiles'],
     stm:['البلاغات والبيانات','Communiqués'],act:['الأنشطة','Activités'],svc:['الانخراط والخدمات','Adhésion et services'],art:['المقالات','Articles'],site:['أقسام الموقع','Rubriques du site']};
-  var TABCTX={tabDocs:'docs',tabCur:'cur',tabSch:'sch',tabExam:'exam',tabStm:'stm',tabRep:'stm',tabJoin:'svc',tabGriev:'svc',tabLegal:'svc',tabContact:'svc'};
+  var TABCTX={tabDocs:'docs',tabCur:'cur',tabSch:'sch',tabExam:'exam',tabLinks:'links',tabStm:'stm',tabRep:'stm',tabJoin:'svc',tabGriev:'svc',tabLegal:'svc',tabContact:'svc'};
   var SECCTX={news:'act',statements:'stm',archive:'stm',services:'svc',articles:'art'};
   /* where the visitor is now: the section under the upper part of the screen, and its open tab */
   function here(){var secs=[].slice.call(document.querySelectorAll('main>section[id]')),cur=null,lim=innerHeight*.45;
@@ -2421,6 +2501,8 @@ try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch(e
   function build(){var I=[],on={};X.ORGS.forEach(function(o){on[o[0]]=o});
     X.DOCSG.forEach(function(d){var o=on[d.o]||['','',''];I.push({c:'docs',ar:d.ar,fr:d.fr,sar:o[1]+(d.dar?' · '+d.dar:''),sfr:o[2]+(d.dfr?' · '+d.dfr:''),k:[d.ar,d.fr,d.dar,d.dfr,o[1],o[2]].join(' '),
       file:d.file,go:d.file?null:function(){goTab('tabDocs',function(){var q=document.getElementById('dq');q.value=d.ar;q.dispatchEvent(new Event('input'))},'dq')}})});
+    var uc={};(X.ULCAT||[]).forEach(function(c){uc[c[0]]=c});
+    (X.ULINKS||[]).forEach(function(x){var c=uc[x.c]||['','',''];I.push({c:'links',ar:x.ar,fr:x.fr,sar:c[1]+' · '+x.dar,sfr:c[2]+' · '+x.dfr,k:[x.ar,x.fr,x.dar,x.dfr,x.u,c[1],c[2]].join(' '),url:x.u})});
     var cy={};X.CURCY.forEach(function(c){cy[c[0]]=c});
     X.CUR.forEach(function(d){var c=cy[d.cy]||['','',''],s=d.sub||['',''];I.push({c:'cur',ar:d.ar,fr:d.fr,sar:c[1]+(s[0]?' · '+s[0]:''),sfr:c[2]+(s[1]?' · '+s[1]:''),k:[d.ar,d.fr,d.dar,d.dfr,c[1],c[2],s[0],s[1]].join(' '),file:d.file,go:d.file?null:function(){goTab('tabCur')}})});
     var CY={p:['ابتدائي','Primaire'],c:['إعدادي','Collège'],l:['تأهيلي','Lycée']};
@@ -2440,6 +2522,7 @@ try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch(e
     S('svc','استشارة قانونية','Consultation juridique','عرض ملفك الإداري على المكتب','Votre dossier administratif','استشارة قانون قانونية محامي ملف consultation juridique',function(){goTab('tabLegal',null,'form')});
     S('svc','تواصل مع المكتب','Contacter le bureau','واتساب، فيسبوك أو استمارة','WhatsApp, Facebook ou formulaire','تواصل اتصال واتساب فيسبوك بريد contact whatsapp facebook email',function(){goTab('tabContact',null,'form')});
     S('exam','الامتحان المهني','Examen professionnel','التحضير والتسجيل','Préparation et inscription','امتحان الكفاءة المهنية ترقية examen professionnel promotion',function(){goTab('tabExam')});
+    S('links','روابط مفيدة','Liens utiles','مواقع رسمية: مسار، الحركة، الأجرة، التقاعد…','Sites officiels : Massar, mouvement, paie, retraite…','روابط مواقع منصات رسمية مسار الحركة الاجرة التقاعد liens sites officiels massar',function(){goTab('tabLinks',null,'lq')});
     S('cur','المقررات الدراسية','Programmes scolaires','حسب السلك والمادة','Par cycle et matière','مقررات دروس منهاج رياضيات فرنسية عربية programmes cours',function(){goTab('tabCur')});
     S('sch','المؤسسات التعليمية بالإقليم','Établissements de la province','بحث باسم المؤسسة أو الجماعة','Par nom ou commune','مؤسسات مدارس اعداديات ثانويات جماعة ecoles etablissements',function(){goTab('tabSch',null,'sq')});
     S('stm','أرشيف البلاغات والبيانات','Archive des communiqués','بحث بالرقم أو النوع أو السنة','Par numéro, type, année','ارشيف بلاغ بيان archive communique',function(){jump(document.getElementById('archive'))});
@@ -2463,6 +2546,7 @@ try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch(e
   function hl(s,toks){s=esc(s);toks.forEach(function(t){if(t.length<2)return;try{s=s.replace(new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'),'<mark>$1</mark>')}catch(e){}});return s}
   function row(x,i,toks){var a=L(x.ar,x.fr),s=L(x.sar,x.sfr),ic=x.file||x.arc?'📄':x.sec?'↪':x.c==='sch'?'🏫':x.c==='act'?'📷':'•';
     var attrs=x.file?' data-preview="'+esc(x.file)+'" data-title="'+esc(x.ar)+'" data-fname="'+esc(x.file.split('/').pop())+'"':x.arc?' data-arcfile="'+esc(x.arc)+'" data-title="'+esc(x.title)+'"':'';
+    if(x.url)return '<li><a class="srch-r" href="'+esc(x.url)+'" target="_blank" rel="noopener" data-i="'+i+'"><span class="srch-ic" aria-hidden="true">↗</span><span class="srch-t"><b>'+hl(a,toks)+'</b>'+(s?'<small>'+hl(s,toks)+'</small>':'')+'</span></a></li>';
     return '<li><button type="button" class="srch-r" data-i="'+i+'"'+attrs+'><span class="srch-ic" aria-hidden="true">'+ic+'</span><span class="srch-t"><b>'+hl(a,toks)+'</b>'+(s?'<small>'+hl(s,toks)+'</small>':'')+'</span></button></li>'}
   function run(){var q=norm(inp.value.trim()),toks=q.split(/\s+/).filter(Boolean),I=IDX||(IDX=build());
     var raw=inp.value.trim().split(/\s+/).filter(Boolean);
