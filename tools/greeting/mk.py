@@ -85,18 +85,18 @@ common = f'''*{{box-sizing:border-box}}html,body{{margin:0;overflow:hidden}}
 body{{width:1080px;height:1350px;font-family:Amiri,serif;color:#33262b}}
 .cf{{position:absolute;inset:0;width:1080px;height:1350px;pointer-events:none}}
 .in{{position:absolute;display:flex;flex-direction:column;align-items:center;text-align:center}}
-.rule{{display:flex;align-items:center;gap:18px;width:100%;margin:14px 0 2px;color:{main};font-family:'Aref Ruqaa';font-size:40px;font-weight:700;line-height:1.2}}
+.rule{{display:flex;align-items:center;gap:18px;width:100%;margin:14px 0 2px;color:{main};font-family:'El Messiri';font-size:40px;font-weight:700;line-height:1.2}}
 .rule::before,.rule::after{{content:"";flex:1;height:1.5px;background:linear-gradient(90deg,transparent,{acc} 18%,{acc} 82%,transparent)}}
 .bigrow{{display:flex;align-items:center;justify-content:center;gap:10px}}
-.big{{font-family:'Aref Ruqaa';font-weight:700;font-size:74px;color:{main};line-height:1.25}}
-.name{{font-family:'Aref Ruqaa';font-weight:700;font-size:56px;color:#2b1a22;line-height:1.35;margin-top:10px}}
+.big{{font-family:'El Messiri';font-weight:700;font-size:58px;white-space:nowrap;color:{main};line-height:1.25}}
+.name{{font-family:'El Messiri';font-weight:700;font-size:56px;color:#2b1a22;line-height:1.35;margin-top:10px}}
 .rel{{font-size:27px;color:{acc};font-weight:700;line-height:1.5;filter:brightness(.85)}}
 .tx{{margin-top:16px;max-width:860px}}.tx p{{margin:0 0 10px;font-size:29px;line-height:1.8}}
 b{{color:{main};font-weight:700}}
 .pr{{font-size:30px;font-weight:700;color:{main};line-height:1.7;margin-top:6px;max-width:860px}}
 .sg{{font-size:27px;font-weight:700;margin-top:12px}}.pd{{font-size:24px;color:#86707a}}
 .sp{{flex:1}}
-.ft{{font-family:'Aref Ruqaa';font-weight:700;font-size:31px;line-height:1.4}}'''
+.ft{{font-family:'El Messiri';font-weight:600;font-size:27px;line-height:1.4}}'''
 
 if style == 'a':
   css = common + f'''
@@ -133,6 +133,6 @@ else:
 <div class="fb"><div class="ft">معا من أجل مدرسة عمومية ذات جودة، ومن أجل كرامة نساء ورجال التعليم</div></div></div>'''
 
 doc = f'''<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>{e(spec["file"])}</title>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=El+Messiri:wght@600;700&display=block" rel="stylesheet">
 <style>{css}</style></head><body>{page}</body></html>'''
 open(out, 'w', encoding='utf-8').write(doc); print('ok')
