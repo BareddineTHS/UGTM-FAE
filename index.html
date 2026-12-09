@@ -2384,6 +2384,20 @@ try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch(e
   if(window.MutationObserver){var mo=new MutationObserver(sync);ovs.forEach(function(e){mo.observe(e,{attributes:true,attributeFilter:['open','hidden']})})}
   window.addEventListener('popstate',function(){if(!pushed)return;pushed=false;ovs.filter(isOpen).forEach(shut)});
 })();
+/* installed app on Android: outside links open in the phone's own browser (or the app that owns the link, e.g. WhatsApp),
+   not in the app window (user, 2026-12-09). Chrome would show them in a "custom tab" inside the app, so we hand them to Android with an intent:// URL.
+   iPhone keeps Apple's behaviour (Safari sheet): a web app can't do more there. */
+(function(){var sa=matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: minimal-ui)').matches;
+  var android=/android/i.test(navigator.userAgent);
+  function intentUrl(u){var m=/^(https?):\/\/(.*)$/i.exec(u);if(!m)return u;
+    return 'intent://'+m[2]+'#Intent;scheme='+m[1].toLowerCase()+';action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url='+encodeURIComponent(u)+';end'}
+  function isOut(u){try{var x=new URL(u,location.href);return /^https?:$/.test(x.protocol)&&x.host!==location.host}catch(e){return false}}
+  window.faeOpenOut=function(u){if(sa&&android&&isOut(u)){location.href=intentUrl(new URL(u,location.href).href);return}window.open(u,'_blank','noopener')};
+  if(!(sa&&android))return;
+  document.addEventListener('click',function(e){if(e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey)return;
+    var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.hasAttribute('download')||!isOut(a.href))return;
+    e.preventDefault();location.href=intentUrl(a.href)});
+})();
 /* install as app (PWA): button in the phone "المزيد" sheet (wanted again, user 2026-12-09) */
 (function(){if(!('serviceWorker' in navigator)||location.protocol!=='https:')return;
   var reg=null;window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').then(function(r){reg=r}).catch(function(){})});
@@ -2439,7 +2453,7 @@ try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch(e
           '<div class="ac-f"><span><b>'+esc(a.author)+'</b>'+(a.role?' · '+esc(a.role):'')+' · '+esc(fmtDate(a.date))+'</span><span class="ac-b">'+window.SHARE_HTML('').replace(/data-doc=""/g,'data-share="article-'+esc(a.id)+'" data-title="'+esc(a.title)+'"')+'<button type="button" class="btn btn-gold btn-sm" data-read="'+esc(a.id)+'">'+L('اقرأ المقال','Lire')+'</button></span></div></article>'}).join('')}
     function openArt(id){
       var a=ARTICLES.filter(function(x){return x.id===id})[0];if(!a)return;
-      if(a.link&&!(a.body&&a.body.length)){window.open(a.link,'_blank','noopener');return}
+      if(a.link&&!(a.body&&a.body.length)){(window.faeOpenOut||function(u){window.open(u,'_blank','noopener')})(a.link);return}
       var v=document.getElementById('viewer'),vb=document.getElementById('vBody'),c=CATS[a.cat]||CATS.other,dir=a.lang==='ar'?'rtl':'ltr';
       document.getElementById('vTitle').textContent=a.title;document.getElementById('vDl').hidden=true;
       vb.innerHTML='<div class="rd" dir="'+dir+'"><h2 style="margin:0 0 .3rem">'+esc(a.title)+'</h2><div class="rd-meta">'+esc(a.author)+(a.role?' · '+esc(a.role):'')+' · '+esc(fmtDate(a.date))+' · '+esc(L(c[0],c[1]))+'</div><div class="rd-body">'+(a.body||[]).map(function(p){return '<p>'+esc(p)+'</p>'}).join('')+'</div>'+(a.link?'<p><a href="'+esc(a.link)+'" target="_blank" rel="noopener">'+L('فتح الملف الأصلي','Ouvrir le fichier original')+'</a></p>':'')+'<p style="font-size:.8rem;color:#7a5566;margin-top:1.5rem">'+L('المقال يعبّر عن رأي كاتبه ولا يلزم المكتب.','Cet article n\'engage que son auteur.')+'</p></div>';
