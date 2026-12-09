@@ -55,7 +55,7 @@ b{{color:#7A1145;font-weight:900}}
 <div class="tt"><div class="tags"><span>{e(spec.get("kind","نشاط"))}</span><span>{e(spec["place_date"])}</span></div><h1>{e(spec["title"])}</h1></div></div>
 <div class="bd"><div class="top{'' if big and paras else ' solo'}">{f'<div class="big"><img src="{big}"></div>' if big else ''}{f'<div class="txt">{paras}</div>' if paras else ''}</div>
 {f'<div class="grid">{grid}</div>' if grid else ''}{f'<div class="more">{more}</div>' if more else ''}
-{f'<div class="box"><h3>{e(box["head"])}</h3><p>{rich(box["text"])}</p></div>' if box else ''}</div>
+{f'<div class="box"><h3>{e(box["head"])}</h3><p>{rich(box["text"]).replace(chr(10),"<br>")}</p></div>' if box else ''}</div>
 <div class="ft"><div class="o">الجامعة الحرة للتعليم · المكتب الإقليمي بتاونات</div><div class="s">معا من أجل مدرسة عمومية ذات جودة، ومن أجل كرامة نساء ورجال التعليم</div></div>
 </body></html>'''
 open(out,'w',encoding='utf-8').write(doc);print('ok')

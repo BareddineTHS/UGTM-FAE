@@ -110,7 +110,7 @@ pdftoppm -jpeg -jpegopt quality=82 -scale-to-x 1200 -scale-to-y -1 "docs/X.pdf" 
   python3 -I tools/activity-report/mk.py spec.json /tmp/out.html
   node tools/activity-report/shot.js /tmp/out.html "/tmp/<العنوان>.jpg" "/tmp/<العنوان>.pdf"
   ```
-  `spec.json`: `file`، `kind` (نشاط/لقاء...)، `title`، `place_date`، `photos` (الأولى كبيرة والباقي شبكة)، `paras` (بجانب الصورة)، `more`، و`box` اختياري `{head,text}`. النص من المنشور الحقيقي فقط.
+  `spec.json`: `file`، `kind` (نشاط/لقاء...)، `title`، `place_date`، `photos` (الأولى كبيرة والباقي شبكة)، `paras` (بجانب الصورة)، `more`، و`box` اختياري `{head,text}` (`\n` = سطر جديد). النص من المنشور الحقيقي فقط.
 - البلاغات الطويلة غير الموجهة للسلطات يمكن أن تأخذ تخطيط infographic بتصميمنا الخاص (أرقام بشارات نجمة ذهبية، بلا أيقونات ولا قبضات)، بنسبة قريبة من 4:5. **لا تنسخ تصميم نقابة أخرى أبدا.**
 
 ## 9. التحقق قبل الـ push
