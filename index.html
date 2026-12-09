@@ -1868,12 +1868,15 @@ dialog.srch::backdrop{background:rgb(20 5 12 / .5);backdrop-filter:blur(3px)}
   var viewer=document.getElementById('viewer'),vBody=document.getElementById('vBody'),vTitle=document.getElementById('vTitle'),vDl=document.getElementById('vDl'),vToken=0;
   /* Pre-rendered page images (docs/pages/<name> - صفحة N.jpg): pdf.js breaks Arabic text, so every PDF gets page images. Map = PDF path -> number of pages. */
   var PDF_PAGES={"docs/attestation-travail.pdf": 1, "docs/conge-administratif.pdf": 1, "docs/modele.pdf": 1, "docs/استمارة الحصول على بطائق الانخراط - مؤسسة محمد السادس.pdf": 1, "docs/استمارة طلب تغيير العنوان - CNOPS.pdf": 1, "docs/استمارة معلومات حول المؤمن وذوي حقوقه - CNOPS.pdf": 1, "docs/انخراط المتقاعدين - مؤسسة محمد السادس.pdf": 3, "docs/انخراط الملحقين - مؤسسة محمد السادس.pdf": 3, "docs/انخراط ذوي الحقوق - مؤسسة محمد السادس.pdf": 3, "docs/دروس الرياضيات مع الخرائط الذهنية - المستوى الأول.pdf": 30, "docs/دروس الرياضيات مع الخرائط الذهنية - المستوى الثالث.pdf": 32, "docs/دروس الرياضيات مع الخرائط الذهنية - المستوى الثاني.pdf": 34, "docs/دروس الرياضيات مع الخرائط الذهنية - المستوى الخامس.pdf": 32, "docs/دروس الرياضيات مع الخرائط الذهنية - المستوى الرابع.pdf": 34, "docs/دروس الرياضيات مع الخرائط الذهنية - المستوى السادس.pdf": 34, "docs/دليل الخدمات الاجتماعية لمؤسسة محمد السادس - نونبر 2026.pdf": 9, "docs/طلب الانخراط في التعاضدية العامة للتربية الوطنية - القطاع التكميلي.pdf": 3, "docs/طلب التحمل - الأدوية - CNOPS.pdf": 1, "docs/ملف طلب التحمل - الاستشفاء والعمليات بالقطاع الخاص - CNOPS.pdf": 1, "docs/ورقة العلاجات المتعلقة بالأسنان - CNOPS.pdf": 2, "docs/ورقة العلاجات المتعلقة بالمرض - CNOPS.pdf": 2, "docs/دروس اللغة العربية مع الخرائط الذهنية - المستوى الأول.pdf": 36, "docs/دروس اللغة العربية مع الخرائط الذهنية - المستوى الثاني.pdf": 26, "docs/دروس اللغة العربية مع الخرائط الذهنية - المستوى الثالث.pdf": 26, "docs/دروس اللغة العربية مع الخرائط الذهنية - المستوى الرابع.pdf": 26, "docs/دروس اللغة العربية مع الخرائط الذهنية - المستوى الخامس.pdf": 26, "docs/دروس اللغة العربية مع الخرائط الذهنية - المستوى السادس.pdf": 26, "docs/Leçons de français avec cartes mentales - Niveau 1.pdf": 31, "docs/Leçons de français avec cartes mentales - Niveau 2.pdf": 26, "docs/Leçons de français avec cartes mentales - Niveau 3.pdf": 26, "docs/Leçons de français avec cartes mentales - Niveau 4.pdf": 26, "docs/Leçons de français avec cartes mentales - Niveau 5.pdf": 26, "docs/Leçons de français avec cartes mentales - Niveau 6.pdf": 26, "docs/دروس التربية الإسلامية مع الخرائط الذهنية - المستوى الأول.pdf": 32, "docs/دروس التربية الإسلامية مع الخرائط الذهنية - المستوى الثاني.pdf": 32, "docs/دروس التربية الإسلامية مع الخرائط الذهنية - المستوى الثالث.pdf": 32, "docs/دروس التربية الإسلامية مع الخرائط الذهنية - المستوى الرابع.pdf": 32, "docs/دروس التربية الإسلامية مع الخرائط الذهنية - المستوى الخامس.pdf": 32, "docs/دروس التربية الإسلامية مع الخرائط الذهنية - المستوى السادس.pdf": 32, "docs/دروس النشاط العلمي مع الخرائط الذهنية - المستوى الأول.pdf": 28, "docs/دروس النشاط العلمي مع الخرائط الذهنية - المستوى الثاني.pdf": 26, "docs/دروس النشاط العلمي مع الخرائط الذهنية - المستوى الثالث.pdf": 32, "docs/دروس النشاط العلمي مع الخرائط الذهنية - المستوى الرابع.pdf": 31, "docs/دروس النشاط العلمي مع الخرائط الذهنية - المستوى الخامس.pdf": 25, "docs/دروس النشاط العلمي مع الخرائط الذهنية - المستوى السادس.pdf": 24, "docs/دروس الاجتماعيات مع الخرائط الذهنية - المستوى الثالث.pdf": 21, "docs/دروس الاجتماعيات مع الخرائط الذهنية - المستوى الرابع.pdf": 22, "docs/دروس الاجتماعيات مع الخرائط الذهنية - المستوى الخامس.pdf": 25, "docs/دروس الاجتماعيات مع الخرائط الذهنية - المستوى السادس.pdf": 25};
+  /* always start a newly opened document at its first page (the body keeps its scroll while the dialog is closed) */
+  function vTop(){vBody.scrollTop=0;requestAnimationFrame(function(){vBody.scrollTop=0})}
+  viewer.addEventListener('close',function(){vBody.scrollTop=0});
   function openDoc(url,title,fname){
     var tok=++vToken;vDl.hidden=false;vTitle.textContent=title;vDl.href=url;vDl.setAttribute('download',fname);
     var np=PDF_PAGES[url];
     if(np){var base='docs/pages/'+url.replace(/^docs\//,'').replace(/\.pdf$/,''),im='';
       for(var n=1;n<=np;n++)im+='<img class="v-img v-pg" loading="'+(n<3?'eager':'lazy')+'" src="'+encodeURI(base+' - صفحة '+n+'.jpg')+'" alt="'+esc(title)+' ('+n+'/'+np+')">';
-      vBody.innerHTML=im;vBody.scrollTop=0;if(viewer.showModal&&!viewer.open)viewer.showModal();else viewer.setAttribute('open','');return}
+      vBody.innerHTML=im;vBody.scrollTop=0;if(viewer.showModal&&!viewer.open)viewer.showModal();else viewer.setAttribute('open','');vTop();return}
     vBody.innerHTML='<div class="v-load">'+(root.lang==='ar'?'جارٍ فتح الوثيقة…':'Ouverture du document…')+'</div>';
     if(viewer.showModal)viewer.showModal();else viewer.setAttribute('open','');
     loadPdfJs().then(function(lib){return lib.getDocument(url).promise}).then(function(pdf){
@@ -1889,9 +1892,9 @@ dialog.srch::backdrop{background:rgb(20 5 12 / .5);backdrop-filter:blur(3px)}
   function openText(x){
     var tok=++vToken,l=root.lang;vDl.hidden=false;vTitle.textContent=x.ar;vDl.href=x.file;vDl.setAttribute('download',x.file.split('/').pop());
     var em=(document.querySelector('.brand img')||{}).src||'';
-    if(x.img){vBody.innerHTML='<img class="v-img" src="'+x.img+'" alt="'+esc(x.ar)+'">';vBody.scrollTop=0;if(viewer.showModal&&!viewer.open)viewer.showModal();else viewer.setAttribute('open','');return}
+    if(x.img){vBody.innerHTML='<img class="v-img" src="'+x.img+'" alt="'+esc(x.ar)+'">';vBody.scrollTop=0;if(viewer.showModal&&!viewer.open)viewer.showModal();else viewer.setAttribute('open','');vTop();return}
     vBody.innerHTML='<article class="rd" dir="rtl" lang="ar">'+(l==='fr'?'<div class="rd-note" dir="ltr" lang="fr">'+esc(x.fr)+'. '+esc(x.sfr)+' (Texte intégral en arabe ; PDF via « Télécharger ».)</div>':'')+'<div class="rd-org">'+(em?'<img src="'+em+'" alt="">':'')+'الجامعة الحرة للتعليم · UGTM</div><span class="rd-pl">بلاغ · '+esc(x.place||'')+'</span><h4>'+esc(x.ar)+'</h4>'+(x.intro||[]).map(function(t){return '<p>'+esc(t)+'</p>'}).join('')+'<ol>'+x.items.map(function(it,i){return '<li><b>'+(i+1)+'</b><div><h5>'+esc(it[0])+'</h5><p>'+esc(it[1])+'</p></div></li>'}).join('')+'</ol></article>';
-    vBody.scrollTop=0;if(viewer.showModal&&!viewer.open)viewer.showModal();else viewer.setAttribute('open','');
+    vBody.scrollTop=0;if(viewer.showModal&&!viewer.open)viewer.showModal();else viewer.setAttribute('open','');vTop();
   }
   document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-arcfile]');if(!b)return;var x=DOCS.filter(function(d){return d.file===b.dataset.arcfile&&(d.items||d.img)})[0];if(x){e.preventDefault();e.stopImmediatePropagation();openText(x)}},true);
   /* ===== ربورتاجات (Reportages) =====
@@ -1920,7 +1923,7 @@ dialog.srch::backdrop{background:rgb(20 5 12 / .5);backdrop-filter:blur(3px)}
       ++vToken;var l=root.lang,fr=l==='fr'&&x.fr;vTitle.textContent=fr?x.fr:x.ar;vDl.hidden=true;
       var tx=(fr&&x.txtFr&&x.txtFr.length)?x.txtFr:(x.txt||[]);
       vBody.innerHTML='<article class="rd" dir="'+(fr?'ltr':'rtl')+'" lang="'+(fr?'fr':'ar')+'"><span class="rd-pl">'+(fr?'Reportage':'ربورتاج')+' · '+e2(fr&&x.placeFr?x.placeFr:(x.place||''))+' · '+fd(x.d)+'</span><h4>'+e2(fr?x.fr:x.ar)+'</h4>'+(x.cover?'<img class="rd-cover" src="'+e2(x.cover)+'" alt="">':'')+tx.map(function(t){return '<p>'+e2(t)+'</p>'}).join('')+((x.photos||[]).length?'<div class="rd-ph">'+x.photos.map(function(p){return '<a href="'+e2(p)+'" target="_blank" rel="noopener"><img loading="lazy" src="'+e2(p)+'" alt=""></a>'}).join('')+'</div>':'')+'</article>';
-      vBody.scrollTop=0;if(viewer.showModal&&!viewer.open)viewer.showModal();else viewer.setAttribute('open','');
+      vBody.scrollTop=0;if(viewer.showModal&&!viewer.open)viewer.showModal();else viewer.setAttribute('open','');vTop();
     }
     document.addEventListener('click',function(e){
       var s=e.target.closest&&e.target.closest('a.rsh');
@@ -1933,13 +1936,13 @@ dialog.srch::backdrop{background:rgb(20 5 12 / .5);backdrop-filter:blur(3px)}
   })();
   /* ===== ألبومات الأنشطة: لإضافة نشاط جديد أضف عنصرا هنا + بطاقة في #newsGrid (data-gal="المعرّف") ===== */
   /* activity report images (designed infographic) */
-  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-repimg]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();++vToken;vTitle.textContent=b.dataset.reptitle;vDl.hidden=false;vDl.href=b.dataset.reppdf;vDl.setAttribute('download',b.dataset.reppdf.split('/').pop());vBody.innerHTML='<img class="v-img" src="'+b.dataset.repimg+'" alt="'+esc(b.dataset.reptitle)+'">';vBody.scrollTop=0;if(viewer.showModal&&!viewer.open)viewer.showModal();else viewer.setAttribute('open','')},true);
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-repimg]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();++vToken;vTitle.textContent=b.dataset.reptitle;vDl.hidden=false;vDl.href=b.dataset.reppdf;vDl.setAttribute('download',b.dataset.reppdf.split('/').pop());vBody.innerHTML='<img class="v-img" src="'+b.dataset.repimg+'" alt="'+esc(b.dataset.reptitle)+'">';vBody.scrollTop=0;if(viewer.showModal&&!viewer.open)viewer.showModal();else viewer.setAttribute('open','');vTop()},true);
   var GALLERIES={
     el261206:{ar:'انتخاب أعضاء المكتب المحلي للجامعة الحرة للتعليم · 06/12/2026',fr:'Élection des membres du bureau local de la FAE · 06/12/2026',dir:'assets/activities/انتخاب-المكتب-المحلي-2026-12-06-',n:7}
   };
   document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-gal]');if(!b)return;var g=GALLERIES[b.dataset.gal];if(!g)return;e.preventDefault();
     ++vToken;var fr=root.lang==='fr';vTitle.textContent=fr?g.fr:g.ar;vDl.hidden=true;var h='';for(var i=1;i<=g.n;i++)h+='<a href="'+g.dir+i+'.jpg" target="_blank" rel="noopener"><img loading="lazy" src="'+g.dir+i+'.jpg" alt=""></a>';
-    vBody.innerHTML='<div class="gal-grid">'+h+'</div>';vBody.scrollTop=0;if(viewer.showModal&&!viewer.open)viewer.showModal();else viewer.setAttribute('open','')});
+    vBody.innerHTML='<div class="gal-grid">'+h+'</div>';vBody.scrollTop=0;if(viewer.showModal&&!viewer.open)viewer.showModal();else viewer.setAttribute('open','');vTop()});
   function closeDoc(){vToken++;if(viewer.close)viewer.close();else viewer.removeAttribute('open')}
   document.getElementById('vClose').addEventListener('click',closeDoc);
   viewer.addEventListener('click',function(e){if(e.target===viewer)closeDoc()});
