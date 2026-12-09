@@ -323,8 +323,14 @@ footer{--fb1:#8C1652;--fb2:#5A0A32;--fb3:#3A0620;position:relative;overflow:hidd
 .fd{position:absolute;pointer-events:none;z-index:-1}
 .fd-stars{inset:0;background:var(--gold);opacity:.11;-webkit-mask:url(assets/decor/star-tile.svg) 0 0/104px 104px;mask:url(assets/decor/star-tile.svg) 0 0/104px 104px}
 .fd-arc{inset:0;width:100%;height:100%}
-/* footer: the two gold lines are spread apart (same angle) so the Facebook/WhatsApp buttons sit between them, not on them */
-@media (min-width:641px){footer .f-arc path:first-of-type{transform:translateY(-24px)}footer .f-arc path:last-of-type{transform:translateY(20px)}}
+/* footer: no long gold lines; two short gold arcs frame the Facebook/WhatsApp buttons instead (user 2026-12-09).
+   The footer svg stays in the page because it holds the #fga gradient that the hero arc uses. */
+footer .f-arc path{display:none}
+footer .fsoc{position:relative;padding:4px 6px}
+footer .fsoc::before,footer .fsoc::after{content:"";position:absolute;left:-26px;right:-26px;height:22px;border-radius:50%;pointer-events:none;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
+footer .fsoc::before{top:-14px;border-top:2.5px solid #F2C35B;transform:rotate(-4deg)}
+footer .fsoc::after{bottom:-14px;border-bottom:2px solid color-mix(in srgb,#F2C35B 80%,transparent);transform:rotate(-4deg)}
 /* footer arc stays in the strip above the content, so it never crosses the Facebook/WhatsApp buttons */
 footer .fd-laurel{inset-inline-start:2%;top:50%;transform:translateY(-55%);width:clamp(190px,24vw,330px);aspect-ratio:1;background:var(--gold);opacity:.16;-webkit-mask:url(assets/decor/laurel-star.svg) center/contain no-repeat;mask:url(assets/decor/laurel-star.svg) center/contain no-repeat}
 .fd-crowd{inset-inline:0;bottom:8px;height:clamp(110px,13vw,170px);background:#2A0417;opacity:.62;
