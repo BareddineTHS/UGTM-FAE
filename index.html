@@ -144,7 +144,7 @@ nav.main a:hover,nav.main a.on{color:var(--ink);border-color:var(--red)}
 .hero .zel{opacity:var(--zel-op)}
 .hero .fd-crowd{bottom:0;height:clamp(80px,10vw,130px);opacity:.5}
 .hero .fd-arc{opacity:.8}
-@media (max-width:640px){.hero .fd-arc{display:none}footer .fd-arc{opacity:.55}}
+@media (max-width:640px){.hero .fd-arc{display:none}footer .fd-arc{opacity:.7}}
 .hero::after{content:"";position:absolute;inset:auto 0 0;height:40%;background:linear-gradient(transparent,color-mix(in srgb,var(--green-deep) 70%,transparent));pointer-events:none}
 .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.25fr .9fr;gap:clamp(2rem,5vw,4rem);align-items:center}
 .hero .motto{font-family:var(--ff-ruqaa);color:var(--gold);font-size:clamp(1.3rem,2.5vw,1.7rem)}
@@ -323,6 +323,8 @@ footer{--fb1:#8C1652;--fb2:#5A0A32;--fb3:#3A0620;position:relative;overflow:hidd
 .fd{position:absolute;pointer-events:none;z-index:-1}
 .fd-stars{inset:0;background:var(--gold);opacity:.11;-webkit-mask:url(assets/decor/star-tile.svg) 0 0/104px 104px;mask:url(assets/decor/star-tile.svg) 0 0/104px 104px}
 .fd-arc{inset:0;width:100%;height:100%}
+/* footer arc stays in the strip above the content, so it never crosses the Facebook/WhatsApp buttons */
+footer .f-arc{inset:0 0 auto;height:36px}
 footer .fd-laurel{inset-inline-start:2%;top:50%;transform:translateY(-55%);width:clamp(190px,24vw,330px);aspect-ratio:1;background:var(--gold);opacity:.16;-webkit-mask:url(assets/decor/laurel-star.svg) center/contain no-repeat;mask:url(assets/decor/laurel-star.svg) center/contain no-repeat}
 .fd-crowd{inset-inline:0;bottom:8px;height:clamp(110px,13vw,170px);background:#2A0417;opacity:.62;
   -webkit-mask:url(assets/decor/crowd.svg) center bottom/auto 100% repeat-x;mask:url(assets/decor/crowd.svg) center bottom/auto 100% repeat-x}
@@ -332,8 +334,8 @@ footer::before{content:"";position:absolute;inset:0 0 auto;height:2px;background
 footer .wrap{position:relative;display:flex;flex-wrap:wrap;gap:1.5rem 3rem;justify-content:space-between;align-items:center;font-size:.85rem;color:#F3CFDF}
 footer .brand img{filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}
 footer .ftitle{font-weight:700;color:#fff}
-footer .fsoc a{border-color:color-mix(in srgb,var(--gold) 55%,transparent);color:#FCE9F1;background:rgba(0,0,0,.14)}
-footer .fsoc a:hover{color:#fff;border-color:var(--gold);background:rgba(0,0,0,.25)}
+footer .fsoc a{border-color:color-mix(in srgb,var(--gold) 55%,transparent);color:#FCE9F1;background:var(--fb2,#540A2F)}
+footer .fsoc a:hover{color:#fff;border-color:var(--gold);background:var(--fb3,#2A0417)}
 footer .brand img{width:52px}
 footer .fcred{flex-basis:100%;text-align:center;font-size:.8rem;line-height:1.7;padding-top:.9rem;border-top:1px solid color-mix(in srgb,var(--gold) 35%,transparent)}
 footer .fcred p{margin:0}footer .fcred .nw{white-space:nowrap}footer .fcred p:first-child{color:#fff;font-weight:600}
@@ -1561,7 +1563,7 @@ dialog.srch::backdrop{background:rgb(20 5 12 / .5);backdrop-filter:blur(3px)}
 </main>
 
 <footer>
-  <div class="fd fd-stars" aria-hidden="true"></div><svg aria-hidden="true" class="fd fd-arc" viewBox="0 0 1200 300" preserveAspectRatio="none"><defs><linearGradient id="fga" x1="0" x2="1"><stop offset="0" stop-color="#E2A72B" stop-opacity="0"/><stop offset=".45" stop-color="#F6CF6A" stop-opacity=".85"/><stop offset="1" stop-color="#E2A72B" stop-opacity="0"/></linearGradient></defs><path d="M-40 250 C 260 60, 620 10, 1240 40" fill="none" stroke="url(#fga)" stroke-width="3"/><path d="M-40 268 C 300 90, 640 40, 1240 70" fill="none" stroke="url(#fga)" stroke-width="1" opacity=".6"/></svg><div class="fd fd-laurel" aria-hidden="true"></div><div class="fd fd-crowd" aria-hidden="true"></div>
+  <div class="fd fd-stars" aria-hidden="true"></div><svg aria-hidden="true" class="fd fd-arc f-arc" viewBox="0 0 1200 60" preserveAspectRatio="none"><defs><linearGradient id="fga" x1="0" x2="1"><stop offset="0" stop-color="#E2A72B" stop-opacity="0"/><stop offset=".45" stop-color="#F6CF6A" stop-opacity=".85"/><stop offset="1" stop-color="#E2A72B" stop-opacity="0"/></linearGradient></defs><path d="M-40 58 C 300 8, 800 4, 1240 26" fill="none" stroke="url(#fga)" stroke-width="3"/><path d="M-40 60 C 320 18, 820 14, 1240 38" fill="none" stroke="url(#fga)" stroke-width="1" opacity=".6"/></svg><div class="fd fd-laurel" aria-hidden="true"></div><div class="fd fd-crowd" aria-hidden="true"></div>
   <div class="wrap">
     <div class="brand"><img src="assets/emblem.png" alt=""><div><div class="ftitle"><span class="ar">الجامعة الحرة للتعليم · تاونات</span><span class="fr">FAE · Taounate</span></div><div><span class="ar">عضو الاتحاد العام للشغالين بالمغرب</span><span class="fr">Membre de l'UGTM</span></div></div></div>
     <div class="fsoc">
