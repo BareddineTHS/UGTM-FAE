@@ -105,19 +105,60 @@ AR_DAYS = ['الإثنين', 'الثلاثاء', 'الأربعاء', 'الخمي
 AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'ماي', 'يونيو', 'يوليوز', 'غشت', 'شتنبر', 'أكتوبر', 'نونبر', 'دجنبر']
 dstr = f'{AR_DAYS[yday.weekday()]} {yday.day} {AR_MONTHS[yday.month - 1]} {yday.year}'
 LOC = {'Morocco': 'المغرب', 'France': 'فرنسا', 'Spain': 'إسبانيا', 'Belgium': 'بلجيكا', 'Netherlands': 'هولندا', 'Italy': 'إيطاليا'}
-ev = sorted(events_y.items(), key=lambda x: -x[1])[:6]
-li = ''.join(f'<li>{nice(p)}: <b>{c}</b></li>' for p, c in ev) or '<li>لا شيء</li>'
+SHORT = {'u1207': 'بلاغ اللجنة التقنية', 'y1204': 'بيان مؤسسات الريادة', 'y1203': 'بيان التضامن', 'k1115': 'تأسيس مكتب تمزكانة',
+         'act-k1115': 'تأسيس مكتب تمزكانة', 'act-el261206': 'انتخاب المكتب المحلي', 'el261206': 'انتخاب المكتب المحلي'}
+KW = [('اللجنة التقنية', 'بلاغ اللجنة التقنية'), ('الريادة', 'بيان مؤسسات الريادة'), ('الأزرق', 'بيان التضامن'), ('تمزكانة', 'تأسيس مكتب تمزكانة'), ('انتخاب', 'انتخاب المكتب المحلي')]
+def short(x):
+    x = x.replace('.pdf', '')
+    if x in SHORT: return SHORT[x]
+    for kw, n in KW:
+        if kw in x: return n
+    if 'الرياضيات' in x and 'المستوى' in x: return 'درس رياضيات · ' + x.split('المستوى')[-1].strip(' -')
+    for k, n in NAMES.items():
+        if x and x in n: return SHORT.get(k, n)
+    return x if len(x) <= 34 else x[:32] + '…'
+kind = defaultdict(int); posts = defaultdict(lambda: defaultdict(int))
+for pth, c in events_y.items():
+    parts = pth.split('/'); k = parts[0]
+    if k in ('فتح بلاغ', 'معاينة وثيقة', 'ألبوم نشاط', 'تقرير نشاط', 'قراءة مقال'): kind['open'] += c; posts[short(parts[-1])]['open'] += c
+    elif k == 'تحميل': kind['dl'] += c; posts[short(parts[-1])]['dl'] += c
+    elif k == 'مشاركة': kind['share'] += c; posts[short(parts[-1])]['share'] += c
+    elif k == 'وصول من رابط مشارك': kind['arr'] += c; posts[short(parts[-1])]['arr'] += c
+    elif k == 'نقرة': kind['wa' if 'واتساب' in pth else 'fb'] += c
+visits_m = v(yday.replace(day=1), yday)
 wdiff = wvals[-1] - wvals[-2] if len(wvals) > 1 else None
-trend = 'أول أسبوع' if wdiff is None else ('⬆️ أكثر' if wdiff > 0 else '⬇️ أقل' if wdiff < 0 else '= نفس العدد') + (f' بـ {abs(wdiff)}' if wdiff else '') + ' من الأسبوع الماضي'
-html = f'''<div dir="rtl" style="font-family:Tahoma,Arial,sans-serif;font-size:15px;line-height:1.8;color:#222;max-width:640px">
-<p style="font-size:17px"><b>إحصائيات موقع الجامعة الحرة للتعليم بتاونات</b><br><span style="color:#777">{dstr}</span></p>
-<p>👥 <b>زيارات أمس: {visits_y}</b> &nbsp;·&nbsp; آخر 7 أيام: <b>{visits_7}</b><br>
-📍 {"، ".join(LOC.get(n, n) for n, c in locs) or "—"} &nbsp;·&nbsp; 📱 {round(100*mobile/max(1,mobile+comp))}% على الهاتف · 💻 {round(100*comp/max(1,mobile+comp))}% على الحاسوب<br>
-🔗 من أين جاؤوا: {"، ".join(f"{k} ({c})" for k, c in sorted(refs.items(), key=lambda x: -x[1])) or "—"}</p>
-<p>👆 <b>ماذا فعل الزوار أمس؟</b></p><ul style="margin-top:0">{li}</ul>
-<p><b>📊 الزيارات حسب الأسبوع</b> <span style="color:#777">(هذا الأسبوع: {trend})</span><br><img src="cid:att0" width="600" alt="الزيارات الأسبوعية" style="max-width:100%;border:1px solid #eee;border-radius:8px"></p>
-<p><b>📈 الزيارات حسب الشهر</b><br><img src="cid:att1" width="600" alt="الزيارات الشهرية" style="max-width:100%;border:1px solid #eee;border-radius:8px"></p>
-<p style="color:#888;font-size:12px">العمود الداكن = الفترة الحالية. لوحة الإحصائيات الكاملة: https://ugtmfae.goatcounter.com</p></div>'''
+arrow = '' if wdiff is None else ('<span style="color:#1a7f37">▲ %d</span>' % wdiff if wdiff > 0 else '<span style="color:#b42318">▼ %d</span>' % -wdiff if wdiff < 0 else '<span style="color:#888">=</span>')
+C = '#7A1145'; G = '#B8860B'
+def tile(num, lab, color=C, sub=''):
+    return (f'<td align="center" width="{W_}%" style="padding:6px"><div style="background:#fbf3f7;border-radius:12px;padding:12px 4px">'
+            f'<div style="font-size:30px;font-weight:bold;color:{color};line-height:1.1">{num}</div>'
+            f'<div style="font-size:12px;color:#555">{lab}</div>{f"<div style=font-size:12px>{sub}</div>" if sub else ""}</div></td>')
+W_ = 33
+tiles1 = tile(visits_y, 'زيارات أمس') + tile(visits_7, 'آخر 7 أيام', C, arrow) + tile(visits_m, 'هذا الشهر')
+W_ = 25
+tiles2 = tile(kind['open'], 'فتح وثيقة', G) + tile(kind['dl'], 'تحميل', G) + tile(kind['share'], 'مشاركة', G) + tile(kind['arr'], 'دخول من رابط مشارك', G)
+th = 'style="padding:6px 8px;font-size:12px;color:#777;font-weight:normal;border-bottom:1px solid #eee"'
+td = 'style="padding:6px 8px;border-bottom:1px solid #f3e6ec;text-align:center"'
+rows = sorted(posts.items(), key=lambda x: -sum(x[1].values()))[:5]
+ptable = ''.join(f'<tr><td style="padding:6px 8px;border-bottom:1px solid #f3e6ec">{n}</td><td {td}>{d["open"] or "–"}</td><td {td}>{d["dl"] or "–"}</td><td {td}>{d["share"] or "–"}</td><td {td}>{d["arr"] or "–"}</td></tr>' for n, d in rows) \
+    or f'<tr><td colspan="5" {td}>—</td></tr>'
+tot = max(1, mobile + comp)
+srcs = sorted(refs.items(), key=lambda x: -x[1])
+src_cells = ''.join(f'<td align="center" style="padding:4px 10px"><div style="font-size:20px;font-weight:bold;color:{C}">{c}</div><div style="font-size:12px;color:#555">{k}</div></td>' for k, c in srcs[:4]) or '<td>—</td>'
+sec = lambda t: f'<div style="font-size:13px;font-weight:bold;color:{C};margin:18px 0 6px;border-right:4px solid {G};padding-right:8px">{t}</div>'
+html = f"""<div dir="rtl" style="font-family:Tahoma,Arial,sans-serif;color:#222;max-width:620px;margin:auto">
+<div style="background:{C};color:#fff;border-radius:12px;padding:12px 16px"><div style="font-size:16px;font-weight:bold">📊 إحصائيات الموقع</div><div style="font-size:13px;opacity:.85">{dstr}</div></div>
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin-top:8px"><tr>{tiles1}</tr></table>
+{sec('👆 ماذا فعل الزوار أمس')}
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr>{tiles2}</tr></table>
+{sec('📄 أكثر المنشورات تفاعلا (أمس)')}
+<table width="100%" cellspacing="0" cellpadding="0" style="font-size:14px;border-collapse:collapse"><tr><th align="right" {th}>المنشور</th><th {th}>فتح</th><th {th}>تحميل</th><th {th}>مشاركة</th><th {th}>دخول</th></tr>{ptable}</table>
+{sec('🔗 مصدر الزوار')}
+<table role="presentation" cellspacing="0" cellpadding="0"><tr>{src_cells}</tr></table>
+<div style="font-size:13px;color:#555;margin-top:6px">📱 {round(100 * mobile / tot)}% هاتف &nbsp;·&nbsp; 💻 {round(100 * comp / tot)}% حاسوب &nbsp;·&nbsp; 📍 {"، ".join(LOC.get(n, n) for n, c in locs) or "—"}</div>
+{sec('📊 الزيارات حسب الأسبوع')}<img src="cid:att0" width="600" alt="" style="max-width:100%;border:1px solid #eee;border-radius:8px">
+{sec('📈 الزيارات حسب الشهر')}<img src="cid:att1" width="600" alt="" style="max-width:100%;border:1px solid #eee;border-radius:8px">
+<div style="font-size:11px;color:#999;margin-top:12px">العمود الداكن = الفترة الحالية · ugtmfae.goatcounter.com</div></div>"""
 open(os.path.join(OUT, 'email.html'), 'w', encoding='utf-8').write(html)
 open(os.path.join(OUT, 'subject.txt'), 'w', encoding='utf-8').write(f'إحصائيات الموقع · {yday.strftime("%d/%m/%Y")}')
 print(json.dumps({'yesterday': yday.isoformat(), 'visits_y': visits_y, 'visits_7': visits_7, 'weeks': wvals, 'months': mvals, 'out': OUT}, ensure_ascii=False))
