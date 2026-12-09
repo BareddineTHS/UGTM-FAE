@@ -14,7 +14,7 @@
 <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#7A1145">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="FAE تاونات">
 <!-- Site address: change it only with tools/set-domain.py (it rewrites every copy) -->
@@ -615,6 +615,8 @@ a.dl{text-decoration:none}
   body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
   .mbar{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;left:0;right:0;bottom:0;z-index:45;background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px max(6px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px))}
   .mbar a,.mbar button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border:0;background:none;color:var(--ink-soft);font:600 .7rem var(--ff-body);text-decoration:none;border-radius:12px;cursor:pointer;min-height:52px;justify-content:center}
+  .mbar a>span,.mbar button>span{white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  @media (max-width:360px){.mbar{padding-left:max(2px,env(safe-area-inset-left,0px));padding-right:max(2px,env(safe-area-inset-right,0px))}.mbar a,.mbar button{font-size:.62rem;padding:6px 0}}
   .mbar a.on,.mbar button[aria-expanded="true"]{color:var(--green-zel);background:color-mix(in srgb,var(--green-zel) 10%,transparent)}
   .msheet:not([hidden]){display:block;position:fixed;inset:0;z-index:44}
   .msheet-bg{position:absolute;inset:0;background:rgb(20 5 12 / .45)}
@@ -757,7 +759,9 @@ dialog.cdlg::backdrop{background:rgba(20,4,12,.72);backdrop-filter:blur(3px)}
 .pl-o input{accent-color:var(--green)}
 .pl-f{display:flex;justify-content:space-between;align-items:center;gap:.8rem;margin-top:.7rem;flex-wrap:wrap}
 .pl-f small{color:var(--ink-soft);font-size:.78rem}
+.upd-bar{position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top,0px));z-index:60;max-width:calc(100% - 24px);padding:.7rem 1.1rem;border:0;border-radius:999px;background:var(--gold);color:#2a0716;font:700 .88rem var(--ff-body);box-shadow:0 8px 24px -8px rgb(0 0 0 / .45);cursor:pointer}
 .pl-msg{font-size:.88rem;font-weight:600;color:var(--green);margin-top:.6rem}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pl-msg{color:var(--gold)}}:root[data-theme="dark"] .pl-msg{color:var(--gold)}
 .pl-bar{margin-bottom:.7rem}
 .pl-bar div{display:flex;justify-content:space-between;font-size:.86rem;margin-bottom:.25rem}
 .pl-bar span.t{height:8px;border-radius:99px;background:var(--paper-2);display:block;overflow:hidden}
@@ -1304,7 +1308,7 @@ dialog.srch::backdrop{background:rgb(20 5 12 / .5);backdrop-filter:blur(3px)}
       <div class="poll" id="poll" style="margin-top:0">
         <form class="pl-c" id="pollForm">
           <span class="pl-k" id="plK"><i></i><span class="ar">استطلاع رأي المنخرطين · مفتوح</span><span class="fr">Consultation des adhérents · ouverte</span></span>
-          <div class="pl-demo" id="plDemo" hidden><b><span class="ar">نموذج للعرض فقط</span><span class="fr">Exemple d'affichage uniquement</span></b><span class="ar">هذا ليس استطلاعا حقيقيا، بل نموذج يوضح شكل الاستطلاع. حين يطلق المكتب استطلاعا جديدا سيظهر هنا بأسئلته الحقيقية، وستظهر نتائج آخر استطلاع بجانبه.</span><span class="fr">Ceci n'est pas une vraie consultation, seulement un aperçu de sa présentation. Quand le bureau lancera une consultation, elle apparaîtra ici avec ses vraies questions, et les résultats de la précédente s'afficheront à côté.</span></div>
+          <div class="pl-demo" id="plDemo" hidden><b><span class="ar">استطلاع تجريبي مؤقت</span><span class="fr">Consultation d'essai, provisoire</span></b><span class="ar">هذا استطلاع تجريبي فقط، لتتعرفوا على طريقة عمل الاستطلاعات في الموقع: يمكنكم التصويت ورؤية النتائج، لكنها لا تُعتمد. حين يطلق المكتب استطلاعا حقيقيا سيظهر هنا بأسئلته الحقيقية.</span><span class="fr">Ceci est seulement une consultation d'essai, pour découvrir comment fonctionnent les sondages du site : vous pouvez voter et voir les résultats, mais ils ne sont pas pris en compte. Quand le bureau lancera une vraie consultation, elle apparaîtra ici.</span></div>
           <h3 id="plQ"></h3>
           <div id="plOpts"></div>
           <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
@@ -2031,6 +2035,9 @@ dialog.srch::backdrop{background:rgb(20 5 12 / .5);backdrop-filter:blur(3px)}
     sheet.addEventListener('click',function(e){if(e.target.closest('a')||e.target.hasAttribute('data-close'))set(false)});
     document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
     var mb=[].slice.call(document.querySelectorAll('.mbar a'));
+    /* the bottom bar stays visible under the open sheet: tapping one of its links must close the sheet too */
+    mb.forEach(function(a){a.addEventListener('click',function(){set(false)})});
+    window.addEventListener('hashchange',function(){set(false)});
     window.addEventListener('scroll',function(){var y=scrollY+innerHeight*.35,cur=0;mb.forEach(function(a,i){var s=document.querySelector(a.getAttribute('href'));if(s&&s.offsetTop<=y)cur=i});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur=-1;mb.forEach(function(a,i){a.classList.toggle('on',i===cur)})},{passive:true});
   })();
 
@@ -2168,7 +2175,7 @@ dialog.srch::backdrop{background:rgb(20 5 12 / .5);backdrop-filter:blur(3px)}
   wire('legalForm','legal','طلب استشارة قانونية');
 
   /* ----- 6. Members' poll ----- */
-  var POLL={id:'2026-12', demo:true /* true = example only: clearly labelled, voting off. Set false for a real poll */, q:{ar:'ما هو الملف الذي تريد أن يعطيه المكتب الأولوية هذا الموسم؟',fr:'Quel dossier le bureau doit-il prioriser cette saison ?'},
+  var POLL={id:'2026-12-trial', trial:true /* true = trial poll: "تجريبي مؤقت" note shown, voting ON (user 2026-12-09). For a real poll: new id + trial:false */, q:{ar:'ما هو الملف الذي تريد أن يعطيه المكتب الأولوية هذا الموسم؟',fr:'Quel dossier le bureau doit-il prioriser cette saison ?'},
     opts:[{ar:'الحركة الانتقالية المحلية',fr:'Le mouvement local'},{ar:'السكن الوظيفي بالوسط القروي',fr:'Le logement de fonction en milieu rural'},{ar:'التعويضات المتأخرة',fr:'Les indemnités en retard'},{ar:'الاكتظاظ والخصاص في الأطر',fr:'Surcharge des classes et manque d\'effectifs'}]};
   var PREV=null;  /* previous poll results: {q:{ar,fr},res:[{ar,fr,p:%}]} — card hidden while null */
   /* Live poll via GoatCounter (no Google): each vote = event "poll/<id>/<n>"; totals read from the public counter
@@ -2187,14 +2194,14 @@ dialog.srch::backdrop{background:rgb(20 5 12 / .5);backdrop-filter:blur(3px)}
     function draw(){var l=root.lang,cur=(f.querySelector('input:checked')||{}).value;
       document.getElementById('plQ').textContent=POLL.q[l];
       if(mine>=0&&res){document.getElementById('plOpts').innerHTML=bars();btn.hidden=true;msg.hidden=false;msg.textContent=L('✓ شكرًا، تم احتساب صوتك.','✓ Merci, votre vote est enregistré.')}
-      else{btn.hidden=false;document.getElementById('plOpts').innerHTML=POLL.opts.map(function(o,i){return '<label class="pl-o"><input type="radio" name="choix" value="'+i+'"'+(cur===String(i)?' checked':'')+(POLL.demo?' disabled':'')+'> '+esc(o[l])+'</label>'}).join('')}
-      if(POLL.demo){document.getElementById('plDemo').hidden=false;var k=document.getElementById('plK');k.classList.add('demo');k.innerHTML='<i></i>'+L('استطلاع رأي المنخرطين · نموذج (غير مفعل)','Consultation des adhérents · exemple (inactif)');btn.disabled=true;btn.textContent=L('التصويت غير مفعل','Vote inactif')}
+      else{btn.hidden=false;document.getElementById('plOpts').innerHTML=POLL.opts.map(function(o,i){return '<label class="pl-o"><input type="radio" name="choix" value="'+i+'"'+(cur===String(i)?' checked':'')+'> '+esc(o[l])+'</label>'}).join('')}
+      if(POLL.trial){document.getElementById('plDemo').hidden=false;var k=document.getElementById('plK');k.classList.add('demo');k.innerHTML='<i></i>'+L('استطلاع رأي المنخرطين · تجريبي','Consultation des adhérents · essai')}
       var pc=document.getElementById('plPQ').closest('.pl-c');if(pc)pc.hidden=!PREV;if(!PREV)return;
       document.getElementById('plPQ').textContent=PREV.q[l];
       document.getElementById('plRes').innerHTML=PREV.res.map(function(r){return '<div class="pl-bar"><div><span>'+esc(r[l])+'</span><b>'+r.p+'%</b></div><span class="t"><i style="width:'+r.p+'%"></i></span></div>'}).join('')}
     draw();onLang(draw);
-    if(mine>=0&&!POLL.demo)load().then(draw).catch(function(){});
-    f.addEventListener('submit',function(e){e.preventDefault();if(POLL.demo)return;var c=f.querySelector('input[name=choix]:checked');msg.hidden=false;
+    if(mine>=0)load().then(draw).catch(function(){});
+    f.addEventListener('submit',function(e){e.preventDefault();var c=f.querySelector('input[name=choix]:checked');msg.hidden=false;
       if(!c){msg.textContent=L('اختر جوابًا أولًا.','Choisissez une réponse.');return}
       if(!(window.goatcounter&&goatcounter.count)){msg.textContent=L('تعذّر التصويت: عطّل مانع الإعلانات أو جرّب متصفحا آخر.','Vote impossible : désactivez le bloqueur de pubs ou changez de navigateur.');return}
       var i=+c.value;btn.disabled=true;msg.textContent=L('جارٍ التصويت…','Envoi…');
@@ -2253,11 +2260,28 @@ try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch(e
 })();
 </script>
 <script>
+/* Phone/app back button: closes the open window (viewer, search, card, "المزيد" sheet) instead of leaving the page or the installed app */
+(function(){var ovs=[].slice.call(document.querySelectorAll('dialog')),sh=document.getElementById('msheet');if(sh)ovs.push(sh);
+  function isOpen(e){return e.tagName==='DIALOG'?e.open:!e.hidden}
+  function shut(e){if(e.tagName==='DIALOG'){if(e.close)e.close();else e.removeAttribute('open')}else{var b=document.getElementById('mMenuBtn');if(b&&!e.hidden)b.click()}}
+  var pushed=false,t=0;
+  function sync(){clearTimeout(t);t=setTimeout(function(){var any=ovs.some(isOpen);
+    if(any&&!pushed){try{history.pushState({faeOv:1},'');pushed=true}catch(x){}}
+    else if(!any&&pushed){pushed=false;if(history.state&&history.state.faeOv)history.back()}},60)}
+  if(window.MutationObserver){var mo=new MutationObserver(sync);ovs.forEach(function(e){mo.observe(e,{attributes:true,attributeFilter:['open','hidden']})})}
+  window.addEventListener('popstate',function(){if(!pushed)return;pushed=false;ovs.filter(isOpen).forEach(shut)});
+})();
 /* install as app (PWA): button in the phone "المزيد" sheet (wanted again, user 2026-12-09) */
 (function(){if(!('serviceWorker' in navigator)||location.protocol!=='https:')return;
-  window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
-  var dp=null,btn=document.getElementById('instBtn'),ios=document.getElementById('instIos'),help=document.getElementById('instHelp');
+  var reg=null;window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').then(function(r){reg=r}).catch(function(){})});
   var standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+  /* installed app: it can stay open for days, so check for a new site version when it comes back to the screen, and offer a one-tap refresh */
+  if(standalone){var hadCtrl=!!navigator.serviceWorker.controller;
+    document.addEventListener('visibilitychange',function(){if(!document.hidden&&reg)reg.update().catch(function(){})});
+    navigator.serviceWorker.addEventListener('controllerchange',function(){if(!hadCtrl||document.getElementById('updBar'))return;
+      var u=document.createElement('button');u.type='button';u.id='updBar';u.className='upd-bar';u.innerHTML='<span class="ar">🔄 نسخة جديدة من الموقع · اضغط للتحديث</span><span class="fr">🔄 Nouvelle version · touchez pour actualiser</span>';
+      u.addEventListener('click',function(){location.reload()});document.body.appendChild(u)})}
+  var dp=null,btn=document.getElementById('instBtn'),ios=document.getElementById('instIos'),help=document.getElementById('instHelp');
   if(standalone||!btn)return;
   var isIos=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   btn.style.display='inline-flex';
