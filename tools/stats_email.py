@@ -105,6 +105,17 @@ def ref_name(n):
 refs = defaultdict(int)
 for n, c in top('toprefs', 10): refs[ref_name(n)] += c
 systems = top('systems', 5); locs = top('locations', 3)
+REG = {'Casablanca-Settat': 'الدار البيضاء-سطات', 'Fès-Meknès': 'فاس-مكناس', 'Fes-Meknes': 'فاس-مكناس', 'Rabat-Salé-Kénitra': 'الرباط-سلا-القنيطرة',
+       'Marrakech-Safi': 'مراكش-آسفي', 'Tanger-Tetouan-Al Hoceima': 'طنجة-تطوان-الحسيمة', 'Tanger-Tétouan-Al Hoceïma': 'طنجة-تطوان-الحسيمة',
+       'Oriental': 'الشرق', "L'Oriental": 'الشرق', 'Souss-Massa': 'سوس-ماسة', 'Béni Mellal-Khénifra': 'بني ملال-خنيفرة', 'Drâa-Tafilalet': 'درعة-تافيلالت',
+       'Guelmim-Oued Noun': 'كلميم-واد نون', 'Laâyoune-Sakia El Hamra': 'العيون-الساقية الحمراء', 'Dakhla-Oued Ed-Dahab': 'الداخلة-وادي الذهب'}
+regions = []
+try:
+    for cid in [x['id'] for x in get(f'/stats/locations?start={yday}&end={yday}')['stats'][:3] if x.get('id')]:
+        for r in get(f'/stats/locations/{cid}?start={yday}&end={yday}')['stats'][:6]:
+            if r.get('name'): regions.append((REG.get(r['name'], r['name']), r['count']))
+except Exception: pass
+regions.sort(key=lambda x: -x[1])
 mobile = sum(c for n, c in systems if n.lower() in ('android', 'ios')); comp = sum(c for n, c in systems) - mobile
 AR_DAYS = ['الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت', 'الأحد']
 AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'ماي', 'يونيو', 'يوليوز', 'غشت', 'شتنبر', 'أكتوبر', 'نونبر', 'دجنبر']
@@ -157,6 +168,9 @@ bar = lambda k, c: (f'<tr><td style="padding:5px 0;font-size:13px;color:{INK};wi
                     f'<div style="background:#f5edf1;border-radius:99px;height:10px"><div style="background:{C};width:{max(4, round(100 * c / stot))}%;height:10px;border-radius:99px"></div></div></td>'
                     f'<td align="left" style="font-size:13px;font-weight:700;color:{INK};width:40px">{c}</td></tr>')
 src_rows = ''.join(bar(k, c) for k, c in srcs[:4]) or f'<tr><td style="color:{MUTED}">—</td></tr>'
+rtot = max(1, sum(c for k, c in regions))
+reg_rows = ''.join(bar(k, c).replace(f'{max(4, round(100 * c / stot))}%', f'{max(4, round(100 * c / rtot))}%').replace(C + ';width', G + ';width') for k, c in regions[:5])
+reg_card = (f'<div style="{CARD}">' + head('📍', 'الزوار حسب الجهة') + f'<table role="presentation" width="100%" cellspacing="0" cellpadding="0">{reg_rows}</table></div>') if regions else ''
 html = f"""<div dir="rtl" style="background:#f6f2f4;padding:16px 10px;font-family:'Segoe UI',Tahoma,Arial,sans-serif">
 <div style="max-width:600px;margin:auto">
 <div style="background:{C};background-image:linear-gradient(135deg,#8E1652,#5A0C33);border-radius:18px;padding:20px 20px 18px;color:#fff">
@@ -169,6 +183,7 @@ html = f"""<div dir="rtl" style="background:#f6f2f4;padding:16px 10px;font-famil
 <div style="{CARD}">{head('🔥', 'أكثر المنشورات تفاعلا')}<table width="100%" cellspacing="0" cellpadding="0" style="font-size:14px;border-collapse:collapse"><tr><th align="right" {th}>المنشور</th><th {th}>فتح</th><th {th}>تحميل</th><th {th}>مشاركة</th><th {th}>دخول</th></tr>{ptable}</table></div>
 <div style="{CARD}">{head('🧭', 'من أين جاء الزوار')}<table role="presentation" width="100%" cellspacing="0" cellpadding="0">{src_rows}</table>
  <div style="margin-top:12px">{pill(f'📱 {round(100 * mobile / tot)}% هاتف', '#f5edf1', C)} {pill(f'💻 {round(100 * comp / tot)}% حاسوب', '#f5edf1', C)} {pill('📍 ' + ("، ".join(LOC.get(n, n) for n, c in locs) or "—"), '#f5edf1', C)}</div></div>
+{reg_card}
 <div style="{CARD}">{head('📊', 'الزيارات حسب الأسبوع')}<img src="cid:att0" width="564" alt="" style="width:100%;max-width:564px;display:block"></div>
 <div style="{CARD}">{head('📈', 'الزيارات حسب الشهر')}<img src="cid:att1" width="564" alt="" style="width:100%;max-width:564px;display:block"></div>
 <div style="text-align:center;font-size:11px;color:{MUTED};margin-top:14px">العمود الملوّن = الفترة الحالية · لوحة كاملة: ugtmfae.goatcounter.com</div>
