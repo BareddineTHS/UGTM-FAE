@@ -201,6 +201,8 @@ html[lang="fr"] .quote{font-family:var(--ff-fr-display)}
 .news-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.2rem}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;min-width:0}
 .card.feat{grid-row:span 2}
+/* few activities: two equal columns, no empty slot (PC/tablet) */
+@media (min-width:641px){.news-grid:not(:has(> .card:nth-child(3))){grid-template-columns:1fr 1fr}.news-grid:not(:has(> .card:nth-child(3))) .card.feat{grid-row:auto}.news-grid:not(:has(> .card:nth-child(3))) .card.feat .thumb{flex:none;aspect-ratio:16/10;min-height:0}.news-grid:not(:has(> .card:nth-child(3))) .card.feat h3{font-size:inherit}}
 .thumb{position:relative;aspect-ratio:16/10;background:var(--green-zel);overflow:hidden;max-width:100%}
 .card.feat .thumb{aspect-ratio:auto;flex:1;min-height:240px}
 .thumb .zel{opacity:.3}
@@ -220,7 +222,7 @@ html[lang="fr"] .quote{font-family:var(--ff-fr-display)}
 .gal-head h3{font-size:1.15rem}
 .arrows{display:flex;gap:.4rem}
 .arrows button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:1.1rem}
-.strip{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.6rem;scrollbar-width:thin}
+.strip{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.6rem;scrollbar-width:none}.strip::-webkit-scrollbar{display:none}
 .strip figure{flex:0 0 min(280px,78%);margin:0;scroll-snap-align:start;min-width:0}
 .strip figure:last-child{scroll-snap-align:end}
 .strip .ph{aspect-ratio:4/3;border-radius:12px;position:relative;overflow:hidden;background:var(--green)}
@@ -575,6 +577,7 @@ html[dir="ltr"] .pager .pg-b svg{transform:scaleX(-1)}
 @media (max-width:960px){#secretary .sg{grid-template-columns:96px 1fr;align-items:start;gap:1rem}#secretary .arch{max-width:96px}}
 @media (max-width:520px){#secretary .sg{grid-template-columns:72px 1fr;gap:.8rem}#secretary .arch{max-width:72px;border-radius:8px}#secretary .quote{font-size:.9rem;line-height:1.7}}
 .more-r{display:inline-block;margin-top:.5rem;font-weight:700;font-size:.9rem;color:var(--green)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .more-r{color:var(--gold)}}:root[data-theme="dark"] .more-r{color:var(--gold)}
 .v-fail{margin:auto;text-align:center;color:var(--ink-soft);display:grid;gap:.8rem;justify-items:center}.v-fail a{color:var(--green);font-weight:700}
 
 a.dl{text-decoration:none}
@@ -716,7 +719,7 @@ dialog.cdlg::backdrop{background:rgba(20,4,12,.72);backdrop-filter:blur(3px)}
 .ex-c ul{margin:0;padding-inline-start:1.1rem;display:grid;gap:.35rem;font-size:.9rem;color:var(--ink-soft)}
 .ex-c p{font-size:.9rem;color:var(--ink-soft);margin:0 0 .7rem;line-height:1.6}
 .ex-c .soonb{font-size:.68rem;font-weight:700;color:var(--ink-soft);background:var(--paper-2);border-radius:999px;padding:.05rem .45rem;margin-inline-start:.3rem}
-.poll{margin-top:2.2rem;display:grid;grid-template-columns:1.1fr 1fr;gap:1.2rem}
+.poll{margin-top:2.2rem;display:grid;grid-template-columns:1.1fr 1fr;gap:1.2rem}.poll:not(:has(> div.pl-c:not([hidden]))){grid-template-columns:minmax(0,760px)}
 .pl-c{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.2rem 1.3rem}
 .pl-k{font-size:.75rem;font-weight:700;color:var(--green-zel);display:flex;align-items:center;gap:.4rem}
 .pl-k i{width:8px;height:8px;border-radius:50%;background:#2E7D3A}
@@ -999,7 +1002,7 @@ dialog.srch::backdrop{background:rgb(20 5 12 / .5);backdrop-filter:blur(3px)}
   <section class="quick" aria-label="وصول سريع">
     <div class="wrap">
       <div class="grid">
-        <a class="qa" href="#services" data-tab="tabJoin" data-slug="adhesion"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></span><div><b><span class="ar">الانخراط</span><span class="fr">Adhésion</span></b><span><span class="ar">طلب بطاقة الانخراط لسنة 2026–2027</span><span class="fr">Demander sa carte 2026–2027</span></span></div></a>
+        <a class="qa" href="#services" data-tab="tabJoin" data-slug="adhesion"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></span><div><b><span class="ar">الانخراط</span><span class="fr">Adhésion</span></b><span><span class="ar">طلب بطاقة الانخراط لسنة <span style="white-space:nowrap">2026–2027</span></span><span class="fr">Demander sa carte <span style="white-space:nowrap">2026–2027</span></span></span></div></a>
         <a class="qa" href="#services" data-tab="tabGriev" data-slug="chikaya"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><div><b><span class="ar">استشارة أو شكاية</span><span class="fr">Conseil ou réclamation</span></b><span><span class="ar">عرض ملفك الإداري على المكتب</span><span class="fr">Soumettre un dossier au bureau</span></span></div></a>
         <a class="qa" href="#statements"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span><div><b><span class="ar">البلاغات</span><span class="fr">Communiqués</span></b><span><span class="ar">المواقف الرسمية للمكتب الإقليمي</span><span class="fr">Positions officielles du bureau</span></span></div></a>
         <a class="qa" href="#news"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></span><div><b><span class="ar">ألبوم الأنشطة</span><span class="fr">Galerie</span></b><span><span class="ar">صور اللقاءات والوقفات والتكوينات</span><span class="fr">Réunions, sit-in et formations</span></span></div></a>
@@ -1017,10 +1020,10 @@ dialog.srch::backdrop{background:rgb(20 5 12 / .5);backdrop-filter:blur(3px)}
           <p><span class="ar">نشتغل على تتبع الملفات الفردية والجماعية، والترافع لدى المديرية الإقليمية والأكاديمية الجهوية لجهة فاس مكناس، مع إيلاء عناية خاصة لظروف العمل بالوسط القروي والمناطق الجبلية.</span><span class="fr">Nous suivons les dossiers individuels et collectifs et portons les revendications auprès de la direction provinciale et de l'AREF Fès-Meknès, avec une attention particulière aux conditions de travail en milieu rural et montagnard.</span></p>
         </div>
         <div class="pillars">
-          <div class="pillar"><div class="n">١</div><h3><span class="ar">الدفاع عن الحقوق</span><span class="fr">Défendre les droits</span></h3><p><span class="ar">الترقية، التعويضات، الحركة الانتقالية والوضعيات الإدارية.</span><span class="fr">Promotion, indemnités, mutations et situations administratives.</span></p></div>
-          <div class="pillar"><div class="n">٢</div><h3><span class="ar">الإنصات والتأطير</span><span class="fr">Écouter et encadrer</span></h3><p><span class="ar">استقبال المنخرطين ومواكبتهم في ملفاتهم.</span><span class="fr">Accueil et accompagnement des adhérents.</span></p></div>
-          <div class="pillar"><div class="n">٣</div><h3><span class="ar">الحوار والترافع</span><span class="fr">Dialoguer et plaider</span></h3><p><span class="ar">تمثيل الشغيلة التعليمية لدى الإدارة.</span><span class="fr">Représenter le personnel auprès de l'administration.</span></p></div>
-          <div class="pillar"><div class="n">٤</div><h3><span class="ar">الإعلام والشفافية</span><span class="fr">Informer en transparence</span></h3><p><span class="ar">نشر البلاغات والتقارير ومستجدات القطاع.</span><span class="fr">Publier communiqués, rapports et actualités.</span></p></div>
+          <div class="pillar"><div class="n">1</div><h3><span class="ar">الدفاع عن الحقوق</span><span class="fr">Défendre les droits</span></h3><p><span class="ar">الترقية، التعويضات، الحركة الانتقالية والوضعيات الإدارية.</span><span class="fr">Promotion, indemnités, mutations et situations administratives.</span></p></div>
+          <div class="pillar"><div class="n">2</div><h3><span class="ar">الإنصات والتأطير</span><span class="fr">Écouter et encadrer</span></h3><p><span class="ar">استقبال المنخرطين ومواكبتهم في ملفاتهم.</span><span class="fr">Accueil et accompagnement des adhérents.</span></p></div>
+          <div class="pillar"><div class="n">3</div><h3><span class="ar">الحوار والترافع</span><span class="fr">Dialoguer et plaider</span></h3><p><span class="ar">تمثيل الشغيلة التعليمية لدى الإدارة.</span><span class="fr">Représenter le personnel auprès de l'administration.</span></p></div>
+          <div class="pillar"><div class="n">4</div><h3><span class="ar">الإعلام والشفافية</span><span class="fr">Informer en transparence</span></h3><p><span class="ar">نشر البلاغات والتقارير ومستجدات القطاع.</span><span class="fr">Publier communiqués, rapports et actualités.</span></p></div>
         </div>
       </div>
     </div>
@@ -1061,24 +1064,6 @@ dialog.srch::backdrop{background:rgb(20 5 12 / .5);backdrop-filter:blur(3px)}
           <h3><span class="ar">تأسيس المكتب المحلي للجامعة الحرة للتعليم بتمزكانة</span><span class="fr">Création du bureau local de la FAE à Tamazgana</span></h3>
           <p><span class="ar">جمع عام تأسيسي يوم 15 نونبر 2026 بإشراف المكتب الإقليمي، أسفر عن انتخاب المكتب المحلي بتمزكانة، والكاتب المحلي: عماد التوزاني.</span><span class="fr">Assemblée constitutive du 15/11/2026, supervisée par le bureau provincial : élection du bureau local de Tamazgana (secrétaire local : Imad Touzani).</span></p><a class="more-r" href="#" data-repimg="docs/تأسيس المكتب المحلي للجامعة الحرة للتعليم بتمزكانة.jpg" data-reppdf="docs/تأسيس المكتب المحلي للجامعة الحرة للتعليم بتمزكانة.pdf" data-reptitle="تأسيس المكتب المحلي للجامعة الحرة للتعليم بتمزكانة"><span class="ar">عرض النشاط كاملا ←</span><span class="fr">Voir l'activité →</span></a><div class="act-share"><span class="ar">شارك:</span><span class="fr">Partager :</span><span class="share"><a class="sh wa" href="#" target="_blank" rel="noopener" data-net="wa" data-share="act-k1115" data-title="تأسيس المكتب المحلي للجامعة الحرة للتعليم بتمزكانة" aria-label="قناة واتساب"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg></a><a class="sh fb" href="#" target="_blank" rel="noopener" data-net="fb" data-share="act-k1115" data-title="تأسيس المكتب المحلي للجامعة الحرة للتعليم بتمزكانة" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.2-.6.6-.6z"/></svg></a><button type="button" class="sh nshare" data-share="act-k1115" data-title="تأسيس المكتب المحلي للجامعة الحرة للتعليم بتمزكانة" aria-label="مشاركة / Partager" title="مشاركة أو نسخ الرابط"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button></span></div></div>
         </article>
-        <article class="card" data-c="meet">
-          <div class="thumb"><svg class="zel" aria-hidden="true"><rect width="100%" height="100%" fill="url(#zp)"/></svg><span class="lbl"><span class="ar">صورة النشاط</span><span class="fr">Photo de l'activité</span></span><span class="cnt">▣ 12</span></div>
-          <div class="bd"><div class="mt"><span class="k"><span class="ar">لقاء</span><span class="fr">Réunion</span></span><span>2026/11/28</span></div>
-          <h3><span class="ar">لقاء تواصلي مع المدير الإقليمي حول الحركة المحلية والخصاص بالوسط القروي</span><span class="fr">Réunion avec le directeur provincial sur le mouvement local et le déficit rural</span></h3>
-          <p><span class="ar">في إطار الحوار القطاعي الإقليمي، عقد المكتب لقاءً مطوّلا تناول معايير إسناد المناصب وظروف اشتغال الأساتذة بالفرعيات، وخلص إلى جملة من الالتزامات سيتم تتبعها.</span><span class="fr">Dans le cadre du dialogue sectoriel provincial, le bureau a tenu une longue réunion sur l'attribution des postes et les conditions de travail dans les écoles satellites. Plusieurs engagements feront l'objet d'un suivi.</span></p></div>
-        </article>
-        <article class="card" data-c="field">
-          <div class="thumb"><svg class="zel" aria-hidden="true"><rect width="100%" height="100%" fill="url(#zp)"/></svg><span class="cnt">▣ 8</span></div>
-          <div class="bd"><div class="mt"><span class="k"><span class="ar">زيارة</span><span class="fr">Terrain</span></span><span>2026/11/19</span></div>
-          <h3><span class="ar">زيارة ميدانية لمؤسسات بدائرة غفساي</span><span class="fr">Visite d'établissements dans le cercle de Ghafsai</span></h3>
-          <p><span class="ar">وقف الوفد على حالة الحجرات والسكن الوظيفي والنقل.</span><span class="fr">État des salles, logements de fonction et transport.</span></p></div>
-        </article>
-        <article class="card" data-c="train">
-          <div class="thumb"><svg class="zel" aria-hidden="true"><rect width="100%" height="100%" fill="url(#zp)"/></svg><span class="cnt">▣ 15</span></div>
-          <div class="bd"><div class="mt"><span class="k"><span class="ar">تكوين</span><span class="fr">Formation</span></span><span>2026/11/08</span></div>
-          <h3><span class="ar">يوم تكويني حول النظام الأساسي الجديد</span><span class="fr">Journée de formation sur le nouveau statut</span></h3>
-          <p><span class="ar">قراءة في مقتضيات الترقية والتعويضات لفائدة المنخرطين.</span><span class="fr">Lecture des dispositions sur la promotion et les indemnités.</span></p></div>
-        </article>
       </div>
 
       <div class="gal">
@@ -1095,16 +1080,10 @@ dialog.srch::backdrop{background:rgb(20 5 12 / .5);backdrop-filter:blur(3px)}
           <figure><div class="ph"><img class="photo" src="assets/activities/انتخاب-المكتب-المحلي-2026-12-06-4.jpg" alt="" loading="lazy"><button type="button" class="gopen" data-gal="el261206" data-i="3" aria-label="تكبير الصورة"></button></div><figcaption><span class="ar">انتخاب المكتب المحلي · 06/12/2026</span><span class="fr">Élection du bureau local · 06/12/2026</span></figcaption></figure>
           <figure><div class="ph"><img class="photo" src="assets/activities/انتخاب-المكتب-المحلي-2026-12-06-5.jpg" alt="" loading="lazy"><button type="button" class="gopen" data-gal="el261206" data-i="4" aria-label="تكبير الصورة"></button></div><figcaption><span class="ar">انتخاب المكتب المحلي · 06/12/2026</span><span class="fr">Élection du bureau local · 06/12/2026</span></figcaption></figure>
           <figure><div class="ph"><img class="photo" src="assets/activities/انتخاب-المكتب-المحلي-2026-12-06-7.jpg" alt="" loading="lazy"><button type="button" class="gopen" data-gal="el261206" data-i="6" aria-label="تكبير الصورة"></button></div><figcaption><span class="ar">انتخاب المكتب المحلي · 06/12/2026</span><span class="fr">Élection du bureau local · 06/12/2026</span></figcaption></figure>
-          <figure><div class="ph"><svg class="zel" aria-hidden="true"><rect width="100%" height="100%" fill="url(#zp)"/></svg></div><figcaption><span class="ar">اللقاء مع المديرية الإقليمية</span><span class="fr">Réunion à la direction provinciale</span></figcaption></figure>
-          <figure><div class="ph" style="background:var(--red)"><svg class="zel" aria-hidden="true"><rect width="100%" height="100%" fill="url(#zp)"/></svg></div><figcaption><span class="ar">وقفة تضامنية أمام المديرية</span><span class="fr">Sit-in de solidarité</span></figcaption></figure>
-          <figure><div class="ph" style="background:var(--green-zel)"><svg class="zel" aria-hidden="true"><rect width="100%" height="100%" fill="url(#zp)"/></svg></div><figcaption><span class="ar">اليوم التكويني لفائدة المنخرطين</span><span class="fr">Journée de formation des adhérents</span></figcaption></figure>
-          <figure><div class="ph"><svg class="zel" aria-hidden="true"><rect width="100%" height="100%" fill="url(#zp)"/></svg></div><figcaption><span class="ar">زيارة فرعية بجماعة تمزكانة</span><span class="fr">Visite d'une école satellite à Tamezguana</span></figcaption></figure>
-          <figure><div class="ph" style="background:var(--green-zel)"><svg class="zel" aria-hidden="true"><rect width="100%" height="100%" fill="url(#zp)"/></svg></div><figcaption><span class="ar">الجمع العام الإقليمي</span><span class="fr">Assemblée générale provinciale</span></figcaption></figure>
-          <figure><div class="ph" style="background:var(--red)"><svg class="zel" aria-hidden="true"><rect width="100%" height="100%" fill="url(#zp)"/></svg></div><figcaption><span class="ar">تكريم المتقاعدين</span><span class="fr">Hommage aux retraités</span></figcaption></figure>
         </div>
       </div>
       <div class="notes">
-        <div class="gal-head"><h3><span class="ar">تهاني وتعازي</span><span class="fr">Félicitations et condoléances</span></h3><span class="ph-tag"><span class="ar">محتوى مؤقت</span><span class="fr">Contenu provisoire</span></span></div>
+        <div class="gal-head"><h3><span class="ar">تهاني وتعازي</span><span class="fr">Félicitations et condoléances</span></h3></div>
         <div class="nt-row" id="ntRow"></div>
       </div>
     </div>
@@ -1161,7 +1140,6 @@ dialog.srch::backdrop{background:rgb(20 5 12 / .5);backdrop-filter:blur(3px)}
         <div class="orgs" id="orgs" role="group"></div>
         <div class="docs" id="docs"></div>
         <div class="pager" id="docsPg" hidden></div>
-        <p class="g-note"><span class="ar">الوثائق التي تحمل علامة «محتوى مؤقت» نماذج للتوضيح، وستُعوَّض بالنسخ الرسمية المحيَّنة.</span><span class="fr">Les documents marqués « Contenu provisoire » sont des exemples, à remplacer par les versions officielles à jour.</span></p>
       </div>
 
       <div id="pCur" role="tabpanel" aria-labelledby="tabCur" hidden>
@@ -1194,7 +1172,7 @@ dialog.srch::backdrop{background:rgb(20 5 12 / .5);backdrop-filter:blur(3px)}
         <p class="g-note"><span class="ar">234 مؤسسة عمومية موزعة على 49 جماعة بإقليم تاونات (المصدر: دليل المؤسسات التعليمية etenma.com). رمز المؤسسة هو الرمز الرسمي لوزارة التربية الوطنية. لاحظت خطأ أو مؤسسة ناقصة؟ راسلنا.</span><span class="fr">234 établissements publics dans les 49 communes de la province (source : annuaire etenma.com). Le code est le code officiel du ministère. Une erreur ou un oubli ? Écrivez-nous.</span></p>
       </div>
       <div id="pExam" role="tabpanel" aria-labelledby="tabExam" hidden>
-        <p class="g-intro"><span class="ar">فضاء للتحضير لامتحانات الكفاءة المهنية والترقية، بتأطير من أساتذة مكوّنين.</span><span class="fr">Un espace pour préparer les examens d'aptitude professionnelle et de promotion, encadré par des formateurs.</span> <span class="ph-tag"><span class="ar">محتوى مؤقت</span><span class="fr">Contenu provisoire</span></span></p>
+        <p class="g-intro"><span class="ar">فضاء للتحضير لامتحانات الكفاءة المهنية والترقية، بتأطير من أساتذة مكوّنين.</span><span class="fr">Un espace pour préparer les examens d'aptitude professionnelle et de promotion, encadré par des formateurs.</span></p>
         <div class="ex-grid">
           <div class="ex-c"><h3><span class="ar">📝 مواضيع الدورات السابقة</span><span class="fr">📝 Sujets des sessions passées</span></h3><ul><li><span class="ar">الثقافة العامة والتشريع المدرسي</span><span class="fr">Culture générale et législation</span><span class="soonb"><span class="ar">قريبًا</span><span class="fr">bientôt</span></span></li><li><span class="ar">الديداكتيك وعلوم التربية</span><span class="fr">Didactique et sciences de l'éducation</span><span class="soonb"><span class="ar">قريبًا</span><span class="fr">bientôt</span></span></li><li><span class="ar">نماذج التصحيح وسلالم التنقيط</span><span class="fr">Corrigés et barèmes</span><span class="soonb"><span class="ar">قريبًا</span><span class="fr">bientôt</span></span></li></ul></div>
           <div class="ex-c"><h3><span class="ar">📚 لائحة المراجع</span><span class="fr">📚 Bibliographie</span></h3><ul><li><span class="ar">النظام الأساسي لموظفي قطاع التربية الوطنية</span><span class="fr">Statut des fonctionnaires de l'Éducation nationale</span></li><li><span class="ar">القانون الإطار 51.17</span><span class="fr">Loi-cadre 51.17</span></li><li><span class="ar">المذكرة المنظمة للامتحان (السنة الجارية)</span><span class="fr">Note organisant l'examen (année en cours)</span></li></ul></div>
@@ -1381,7 +1359,6 @@ dialog.srch::backdrop{background:rgb(20 5 12 / .5);backdrop-filter:blur(3px)}
         <div>
           <h3 class="p-h"><span class="ar">استشارة قانونية مجانية للمنخرطين</span><span class="fr">Conseil juridique gratuit pour les adhérents</span></h3>
           <p class="p-t"><span class="ar">مستشار قانوني يجيب عن أسئلتك ويوجّهك قبل أي إجراء. احجز موعدًا حضوريًا بالمقر أو مكالمة هاتفية.</span><span class="fr">Un conseiller juridique répond à vos questions avant toute démarche. Rendez-vous au siège ou par téléphone.</span></p>
-          <div class="lg-hours">🕒 <span class="ar">كل أربعاء، 15:00–17:00 · مقر الاتحاد، تاونات</span><span class="fr">Chaque mercredi, 15h–17h · siège de l'UGTM, Taounate</span> <span class="ph-tag"><span class="ar">محتوى مؤقت</span><span class="fr">Contenu provisoire</span></span></div>
           <ul class="ben">
             <li><span class="ar"><b>المجالس التأديبية</b> والاستفسارات الإدارية: كيف تجيب وما هي حقوقك.</span><span class="fr"><b>Conseils de discipline</b> et demandes d'explication : vos droits.</span></li>
             <li><span class="ar"><b>الاقتطاعات من الأجرة</b> والتعويضات غير المصروفة.</span><span class="fr"><b>Retenues sur salaire</b> et indemnités impayées.</span></li>
@@ -1759,21 +1736,9 @@ dialog.srch::backdrop{background:rgb(20 5 12 / .5);backdrop-filter:blur(3px)}
     {o:'fm6',f:'PDF',file:'docs/انخراط ذوي الحقوق - مؤسسة محمد السادس.pdf',kb:390,ar:'طلب الانخراط: ذوو الحقوق',fr:'Demande d’adhésion : ayants droit',dar:'لائحة الوثائق المطلوبة + استمارة الانخراط + التصريح بالشرف.',dfr:'Pièces requises, formulaire d’adhésion et déclaration sur l’honneur.'},
     {o:'fm6',f:'PDF',file:'docs/انخراط المتقاعدين - مؤسسة محمد السادس.pdf',kb:392,ar:'طلب الانخراط: المتقاعدون',fr:'Demande d’adhésion : retraités',dar:'لائحة الوثائق المطلوبة + استمارة الانخراط + التصريح بالشرف.',dfr:'Pièces requises, formulaire d’adhésion et déclaration sur l’honneur.'},
     {o:'fm6',f:'PDF',file:'docs/انخراط الملحقين - مؤسسة محمد السادس.pdf',kb:397,ar:'طلب الانخراط: الموظفون الملحقون',fr:'Demande d’adhésion : fonctionnaires détachés',dar:'لائحة الوثائق المطلوبة + استمارة الانخراط + التصريح بالشرف.',dfr:'Pièces requises, formulaire d’adhésion et déclaration sur l’honneur.'},
-    {o:'fm6',f:'PDF',ar:'طلب منحة التفوق الدراسي للأبناء',fr:"Bourse d'excellence des enfants",dar:'تُودع مع كشف النقط ونسخة من شهادة العمل.',dfr:'Avec relevé de notes et attestation de travail.'},
     {o:'mgen',f:'PDF',file:'docs/طلب الانخراط في التعاضدية العامة للتربية الوطنية - القطاع التكميلي.pdf',kb:531,ar:'طلب الانخراط في التعاضدية العامة للتربية الوطنية (القطاع التكميلي)',fr:'Adhésion à la MGEN (secteur complémentaire)',dar:'الوثائق المطلوبة للانخراط ولاستفادة الأبناء والزوج(ة) + الاستمارات. نسخة ممسوحة غير رسمية (2022).',dfr:'Pièces requises (adhérent, enfants, conjoint) et formulaires. Copie scannée non officielle (2022).'},
-    {o:'cmr',f:'PDF',ar:'طلب الإحالة على التقاعد',fr:'Demande de mise à la retraite',dar:'لائحة الوثائق اللازمة وآجال الإيداع.',dfr:'Pièces requises et délais de dépôt.'},
-    {o:'cmr',f:'PDF',ar:'شهادة الحياة (للمتقاعدين)',fr:'Certificat de vie (retraités)',dar:'تُجدد سنويا لضمان استمرار صرف المعاش.',dfr:'À renouveler chaque année.'},
     {o:'adm',f:'PDF',file:'docs/attestation-travail.pdf',kb:75,ar:'طلب شهادة العمل',fr:"Demande d'attestation de travail",dar:'نموذج طلب موجه إلى السيد المدير الإقليمي.',dfr:'Modèle adressé au directeur provincial.'},
-    {o:'adm',f:'PDF',file:'docs/conge-administratif.pdf',kb:75,ar:'طلب رخصة إدارية',fr:'Demande de congé administratif',dar:'نموذج طلب الرخصة مع الآجال القانونية.',dfr:'Modèle avec les délais réglementaires.'},
-    {o:'adm',f:'PDF',ar:'طلب رخصة مرضية (نموذج التصريح)',fr:'Déclaration de congé maladie',dar:'يُرفق بالشهادة الطبية داخل الأجل القانوني.',dfr:'Avec certificat médical, dans les délais.'},
-    {o:'adm',f:'PDF',ar:'طلب تظلم إداري',fr:'Recours gracieux',dar:'نموذج تظلم موجه إلى الإدارة قبل اللجوء إلى القضاء.',dfr:'Modèle de recours avant toute action en justice.'},
-    {o:'adm',f:'PDF',ar:'طعن في نتائج الحركة الانتقالية',fr:'Recours contre les résultats du mouvement',dar:'يُودع داخل الأجل المحدد في المذكرة المنظمة.',dfr:'À déposer dans le délai fixé par la note.'},
-    {o:'adm',f:'PDF',ar:'طلب إعادة احتساب التنقيط',fr:'Demande de révision du barème',dar:'عند وجود خطأ في الأقدمية أو الوضعية العائلية.',dfr:'En cas d\'erreur d\'ancienneté ou de situation familiale.'},
-    {o:'adm',f:'PDF',ar:'طلب تسوية وضعية مالية',fr:'Demande de régularisation financière',dar:'للتعويضات أو المستحقات المتأخرة.',dfr:'Pour indemnités ou rappels en retard.'},
-    {o:'adm',f:'PDF',ar:'طلب الالتحاق بالزوج(ة)',fr:'Demande de rapprochement de conjoint',dar:'مع عقد الزواج وشهادة عمل الزوج(ة).',dfr:'Avec acte de mariage et attestation du conjoint.'},
-    {o:'adm',f:'PDF',ar:'طلب استقالة أو انقطاع عن العمل',fr:'Demande de démission / disponibilité',dar:'نموذج مع الشروط والآجال القانونية.',dfr:'Modèle avec conditions et délais.'},
-    {o:'adm',f:'PDF',ar:'طلب نسخة من الملف الإداري',fr:'Demande de copie du dossier administratif',dar:'حق الاطلاع على الملف الإداري الشخصي.',dfr:'Droit d\'accès à votre dossier personnel.'},
-    {o:'adm',f:'PDF',ar:'طلب المشاركة في الحركة الانتقالية',fr:'Participation au mouvement',dar:'دليل مبسط لملء الطلب ومعايير التنقيط.',dfr:'Guide simplifié et critères de barème.'}
+    {o:'adm',f:'PDF',file:'docs/conge-administratif.pdf',kb:75,ar:'طلب رخصة إدارية',fr:'Demande de congé administratif',dar:'نموذج طلب الرخصة مع الآجال القانونية.',dfr:'Modèle avec les délais réglementaires.'}
   ];
   /* smooth swap of a grid's content: dir 1 = next page, -1 = previous, 0 = plain fade */
   function swapAnim(el,dir,render){var rtl=root.dir!=='ltr',x=dir?((dir>0)!==rtl?-28:28):0;
@@ -1784,7 +1749,7 @@ dialog.srch::backdrop{background:rgb(20 5 12 / .5);backdrop-filter:blur(3px)}
   var org='all',dpage=0,docsH={};
   var orgsEl=document.getElementById('orgs'),docsEl=document.getElementById('docs'),dq=document.getElementById('dq');
   function renderDocs(){var l=root.lang,q=norm(dq.value.trim());
-    orgsEl.innerHTML=ORGS.map(function(o){return '<button type="button" class="chip" data-o="'+o[0]+'" aria-pressed="'+(o[0]===org)+'">'+(l==='ar'?o[1]:o[2])+'</button>'}).join('');
+    orgsEl.innerHTML=ORGS.filter(function(o){return o[0]==='all'||DOCSG.some(function(d){return d.o===o[0]})}).map(function(o){return '<button type="button" class="chip" data-o="'+o[0]+'" aria-pressed="'+(o[0]===org)+'">'+(l==='ar'?o[1]:o[2])+'</button>'}).join('');
     var on={};ORGS.forEach(function(o){on[o[0]]=o});
     var res=DOCSG.filter(function(d){return (org==='all'||d.o===org)&&(!q||norm([d.ar,d.fr,d.dar,d.dfr,on[d.o][1],on[d.o][2]].join(' ')).indexOf(q)>=0)});
     var per=window.matchMedia('(max-width:640px)').matches?6:9,pages=Math.max(1,Math.ceil(res.length/per));if(dpage>=pages)dpage=pages-1;if(dpage<0)dpage=0;var all=res;res=res.slice(dpage*per,dpage*per+per);
@@ -2127,8 +2092,7 @@ dialog.srch::backdrop{background:rgb(20 5 12 / .5);backdrop-filter:blur(3px)}
   /* ----- 6. Members' poll ----- */
   var POLL={id:'2026-12', q:{ar:'ما هو الملف الذي تريد أن يعطيه المكتب الأولوية هذا الموسم؟',fr:'Quel dossier le bureau doit-il prioriser cette saison ?'},
     opts:[{ar:'الحركة الانتقالية المحلية',fr:'Le mouvement local'},{ar:'السكن الوظيفي بالوسط القروي',fr:'Le logement de fonction en milieu rural'},{ar:'التعويضات المتأخرة',fr:'Les indemnités en retard'},{ar:'الاكتظاظ والخصاص في الأطر',fr:'Surcharge des classes et manque d\'effectifs'}]};
-  var PREV={q:{ar:'ما هي أنسب صيغة للقاءات التواصلية مع المنخرطين؟',fr:'Quel format pour les rencontres avec les adhérents ?'},
-    res:[{ar:'لقاءات حضورية بكل دائرة',fr:'Rencontres dans chaque cercle',p:48},{ar:'لقاءات عن بعد مساءً',fr:'Visio en soirée',p:31},{ar:'يوم السبت بالمقر',fr:'Le samedi au siège',p:21}]};
+  var PREV=null;  /* previous poll results: {q:{ar,fr},res:[{ar,fr,p:%}]} — card hidden while null */
   /* Live poll via GoatCounter (no Google): each vote = event "poll/<id>/<n>"; totals read from the public counter
      (GoatCounter Settings > "Allow adding visitor counts on your website" must be ticked). */
   var GC_HOST='https://ugtmfae.goatcounter.com';
@@ -2146,6 +2110,7 @@ dialog.srch::backdrop{background:rgb(20 5 12 / .5);backdrop-filter:blur(3px)}
       document.getElementById('plQ').textContent=POLL.q[l];
       if(mine>=0&&res){document.getElementById('plOpts').innerHTML=bars();btn.hidden=true;msg.hidden=false;msg.textContent=L('✓ شكرًا، تم احتساب صوتك.','✓ Merci, votre vote est enregistré.')}
       else{btn.hidden=false;document.getElementById('plOpts').innerHTML=POLL.opts.map(function(o,i){return '<label class="pl-o"><input type="radio" name="choix" value="'+i+'"'+(cur===String(i)?' checked':'')+'> '+esc(o[l])+'</label>'}).join('')}
+      var pc=document.getElementById('plPQ').closest('.pl-c');if(pc)pc.hidden=!PREV;if(!PREV)return;
       document.getElementById('plPQ').textContent=PREV.q[l];
       document.getElementById('plRes').innerHTML=PREV.res.map(function(r){return '<div class="pl-bar"><div><span>'+esc(r[l])+'</span><b>'+r.p+'%</b></div><span class="t"><i style="width:'+r.p+'%"></i></span></div>'}).join('')}
     draw();onLang(draw);
@@ -2179,12 +2144,10 @@ dialog.srch::backdrop{background:rgb(20 5 12 / .5);backdrop-filter:blur(3px)}
 
   /* ----- 8. Congratulations & condolences ----- */
   var NOTES=[
-    {t:'tahni',d:'2026-12-04',ar:'تهنئة خالصة للأستاذة (الاسم) بمناسبة ازدياد مولودتها. ألف مبروك.',fr:'Félicitations à Mme (nom) pour la naissance de sa fille.'},
-    {t:'promo',d:'2026-11-28',ar:'تهانينا للأستاذ (الاسم) بمناسبة نجاحه في امتحان الكفاءة المهنية.',fr:'Félicitations à M. (nom) pour sa réussite à l\'examen professionnel.'},
-    {t:'ret',d:'2026-11-20',ar:'تحية تقدير للأستاذ (الاسم) بمناسبة إحالته على التقاعد بعد 34 سنة من العطاء.',fr:'Hommage à M. (nom), parti à la retraite après 34 ans de service.'},
-    {t:'taazi',d:'2026-11-15',ar:'ببالغ الحزن، يتقدم المكتب الإقليمي بأحر التعازي إلى الأستاذ (الاسم) في وفاة والدته. إنا لله وإنا إليه راجعون.',fr:'Le bureau présente ses sincères condoléances à M. (nom) suite au décès de sa mère.'}];
+    /* {t:'tahni'|'promo'|'ret'|'taazi', d:'YYYY-MM-DD', ar:'…', fr:'…'} — the section stays hidden while this list is empty */
+  ];
   var NK={tahni:['🎉 تهنئة','🎉 Félicitations'],promo:['🎓 تهنئة بالنجاح','🎓 Réussite'],ret:['🌿 تقاعد','🌿 Retraite'],taazi:['تعزية','Condoléances']};
-  function notes(){var l=root.lang;document.getElementById('ntRow').innerHTML=NOTES.map(function(n){var k=NK[n.t]||NK.tahni;
+  function notes(){var l=root.lang;var box=document.getElementById('ntRow').closest('.notes');if(box)box.hidden=!NOTES.length;document.getElementById('ntRow').innerHTML=NOTES.map(function(n){var k=NK[n.t]||NK.tahni;
     var dt=new Date(n.d+'T12:00:00').toLocaleDateString(l==='ar'?'ar-MA-u-nu-latn':'fr-FR',{day:'numeric',month:'long',year:'numeric'});
     return '<article class="nt '+n.t+'"><span class="nt-k">'+(l==='ar'?k[0]:k[1])+'</span><p style="margin:0">'+esc(n[l])+'</p><time datetime="'+n.d+'">'+dt+'</time></article>'}).join('')}
   notes();onLang(notes);
@@ -2442,6 +2405,10 @@ try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch(e
   if(from)view(from.replace(/^s-/,'').replace(/^doc-/,''));
   else{var h=location.hash.match(/^#(doc-|act-|article-)(.+)$/);if(h)view(h[1]==='doc-'?h[2]:h[1]+h[2])}
 })();
+</script>
+<script>/* activity filters: show only categories that have activities */
+(function(){var g=document.getElementById('newsGrid');if(!g)return;var cs={};[].forEach.call(g.querySelectorAll('.card'),function(c){cs[c.dataset.c]=1});
+var bar=document.querySelector('#news .filters');if(!bar)return;var shown=0;[].forEach.call(bar.querySelectorAll('[data-f]'),function(b){if(b.dataset.f!=='all'){b.hidden=!cs[b.dataset.f];if(!b.hidden)shown++}});bar.hidden=shown<2})();
 </script>
 </body>
 </html>
