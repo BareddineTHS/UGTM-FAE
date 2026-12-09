@@ -858,6 +858,14 @@ form.f.art-f .or::before,form.f.art-f .or::after{content:"";flex:1;height:1px;ba
 }
 
 .v-pg{display:block;margin:0 auto 14px;box-shadow:0 2px 10px rgba(0,0,0,.12);background:#fff}
+.subj{display:flex;flex-wrap:wrap;gap:.45rem;margin:-.4rem 0 1.2rem;padding:.55rem;border-radius:14px;background:rgb(122 17 69 / .05)}
+.subj .chip{padding:.32rem .9rem;font-size:.8rem;background:transparent;border-color:transparent}
+.subj .chip[aria-pressed="true"]{background:var(--card);color:var(--green);border-color:var(--green);box-shadow:0 1px 3px rgb(0 0 0 / .08)}
+.subj .chip.soon{opacity:.6}
+@keyframes pgOut{to{opacity:0;transform:translateX(var(--pgx,0))}}
+@keyframes pgIn{from{opacity:0;transform:translateX(var(--pgx,0))}to{opacity:1;transform:none}}
+.pg-out{animation:pgOut .16s ease-in forwards}.pg-in{animation:pgIn .28s cubic-bezier(.2,.7,.2,1)}
+@media (prefers-reduced-motion:reduce){.pg-out,.pg-in{animation:none}}
 .cur-grid .dc .thumb{display:block;width:100%;aspect-ratio:1200/849;object-fit:cover;border-radius:8px;margin:-.2rem 0 .6rem;border:1px solid rgb(0 0 0 / .08);cursor:pointer;background:#f6eef2}
 .cur-soon{grid-column:1/-1;text-align:center;padding:2.2rem 1rem;border:1.5px dashed rgb(122 17 69 / .3);border-radius:14px;color:var(--ink-soft)}.cur-soon b{display:block;color:#7A1145;font-size:1.15rem;margin-bottom:.3rem}
 </style>
@@ -1109,6 +1117,7 @@ form.f.art-f .or::before,form.f.art-f .or::after{content:"";flex:1;height:1px;ba
       <div id="pCur" role="tabpanel" aria-labelledby="tabCur" hidden>
         <p class="g-intro"><span class="ar">دروس ووثائق المقررات الدراسية حسب السلك، للمعاينة والتحميل المباشر.</span><span class="fr">Cours et supports des programmes par cycle, à consulter et télécharger.</span></p>
         <div class="orgs" id="curCy" role="group" aria-label="cycle"></div>
+        <div class="subj" id="curSub" role="group" aria-label="المادة"></div>
         <div class="docs cur-grid" id="curList"></div>
       </div>
 
@@ -1139,7 +1148,7 @@ form.f.art-f .or::before,form.f.art-f .or::after{content:"";flex:1;height:1px;ba
         <div class="ex-grid">
           <div class="ex-c"><h3><span class="ar">📝 مواضيع الدورات السابقة</span><span class="fr">📝 Sujets des sessions passées</span></h3><ul><li><span class="ar">الثقافة العامة والتشريع المدرسي</span><span class="fr">Culture générale et législation</span><span class="soonb"><span class="ar">قريبًا</span><span class="fr">bientôt</span></span></li><li><span class="ar">الديداكتيك وعلوم التربية</span><span class="fr">Didactique et sciences de l'éducation</span><span class="soonb"><span class="ar">قريبًا</span><span class="fr">bientôt</span></span></li><li><span class="ar">نماذج التصحيح وسلالم التنقيط</span><span class="fr">Corrigés et barèmes</span><span class="soonb"><span class="ar">قريبًا</span><span class="fr">bientôt</span></span></li></ul></div>
           <div class="ex-c"><h3><span class="ar">📚 لائحة المراجع</span><span class="fr">📚 Bibliographie</span></h3><ul><li><span class="ar">النظام الأساسي لموظفي قطاع التربية الوطنية</span><span class="fr">Statut des fonctionnaires de l'Éducation nationale</span></li><li><span class="ar">القانون الإطار 51.17</span><span class="fr">Loi-cadre 51.17</span></li><li><span class="ar">المذكرة المنظمة للامتحان (السنة الجارية)</span><span class="fr">Note organisant l'examen (année en cours)</span></li></ul></div>
-          <div class="ex-c"><h3><span class="ar">🎓 حصص تحضيرية</span><span class="fr">🎓 Séances de préparation</span></h3><p><span class="ar">حصص جماعية لفائدة المنخرطين قبل كل دورة. سجّل اسمك لتتوصل بالبرنامج.</span><span class="fr">Séances collectives pour les adhérents avant chaque session. Inscrivez-vous pour recevoir le programme.</span></p><a class="btn btn-ink btn-sm" id="examWa" href="#contact" data-tab="tabContact" data-slug="contact"><span class="ar">التسجيل عبر نموذج التواصل</span><span class="fr">S'inscrire via le formulaire</span></a></div>
+          <div class="ex-c"><h3><span class="ar">🎓 حصص تحضيرية</span><span class="fr">🎓 Séances de préparation</span></h3><p><span class="ar">حصص جماعية لفائدة المنخرطين قبل كل دورة. سجّل اسمك لتتوصل بالبرنامج.</span><span class="fr">Séances collectives pour les adhérents avant chaque session. Inscrivez-vous pour recevoir le programme.</span></p><a class="btn btn-ink btn-sm" id="examWa" href="https://wa.me/212657446478" target="_blank" rel="noopener"><span class="ar">التسجيل عبر واتساب</span><span class="fr">S'inscrire via WhatsApp</span></a></div>
         </div>
       </div>
     </div>
@@ -1188,9 +1197,9 @@ form.f.art-f .or::before,form.f.art-f .or::after{content:"";flex:1;height:1px;ba
             <ol>
               <li><span><b><span class="ar">صوّر بهاتفك</span><span class="fr">Filmez avec votre téléphone</span></b> <span class="ar">فيديو قصيرا (أقل من دقيقة ونصف)، بشكل عمودي وفي مكان هادئ.</span><span class="fr">une courte vidéo (moins d'1 min 30), à la verticale, dans un endroit calme.</span></span></li>
               <li><span><b><span class="ar">عرّف بنفسك</span><span class="fr">Présentez-vous</span></b> <span class="ar">الاسم، الإطار، والمؤسسة أو الجماعة، ثم احكِ تجربتك مع النقابة.</span><span class="fr">nom, cadre, établissement ou commune, puis votre expérience avec le syndicat.</span></span></li>
-              <li><span><b><span class="ar">أرسله عبر البريد الإلكتروني</span><span class="fr">Envoyez-la par e-mail</span></b> <span class="ar">يراجعه المكتب ثم ينشره هنا وعلى صفحتنا.</span><span class="fr">le bureau la vérifie puis la publie ici et sur notre page.</span></span></li>
+              <li><span><b><span class="ar">أرسله عبر واتساب</span><span class="fr">Envoyez-la par WhatsApp</span></b> <span class="ar">يراجعه المكتب ثم ينشره هنا وعلى صفحتنا.</span><span class="fr">le bureau la vérifie puis la publie ici et sur notre page.</span></span></li>
             </ol>
-            <a class="vt-send" id="vtSend" href="mailto:ugtm.fae.taounate@outlook.com"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span><span class="ar">إرسال الفيديو عبر البريد الإلكتروني</span><span class="fr">Envoyer la vidéo par e-mail</span></span></a>
+            <a class="vt-send" id="vtSend" href="https://wa.me/212657446478" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg><span><span class="ar">إرسال الفيديو عبر واتساب</span><span class="fr">Envoyer la vidéo sur WhatsApp</span></span></a>
             <small><span class="ar">بإرسالك الفيديو توافق على نشره في موقع الجامعة وصفحاتها. لا يُنشر أي فيديو قبل مراجعته، ويمكنك طلب حذفه في أي وقت.</span><span class="fr">En envoyant votre vidéo, vous acceptez sa publication sur le site et les pages de la FAE. Aucune vidéo n'est publiée sans vérification ; vous pouvez demander son retrait à tout moment.</span></small>
           </div>
           <div class="vt-grid" id="vtGrid"></div>
@@ -1592,7 +1601,7 @@ form.f.art-f .or::before,form.f.art-f .or::after{content:"";flex:1;height:1px;ba
   document.querySelectorAll('[data-link]').forEach(function(a){var v=LINKS[a.dataset.link];if(v)a.href=v});
 
   /* ===== Video testimonials (صوت المنخرطين) =====
-     Members send videos by e-mail; the office checks them, then adds a line here (newest first).
+     Members send videos on WhatsApp (office number, only used by this button and exam signup); the office checks them, then adds a line here (newest first).
      One of: file:'assets/videos/name.mp4' (+ poster:'assets/videos/name.jpg'; keep files small, ~10 MB max),
              yt:'YouTube video id' (e.g. the part after watch?v= or shorts/),
              fb:'full Facebook video/reel URL'.
@@ -1602,13 +1611,13 @@ form.f.art-f .or::before,form.f.art-f .or::after{content:"";flex:1;height:1px;ba
   ];
   (function(){
     var send=document.getElementById('vtSend');
-    if(send){var msg='السلام عليكم، أرسل لكم شهادتي بالفيديو لموقع الجامعة الحرة للتعليم بتاونات.\nالاسم: \nالإطار والمؤسسة: \n(أرفق الفيديو بهذه الرسالة، أو ضع رابط Google Drive إن كان كبيرا)';
-      send.href='mailto:ugtm.fae.taounate@outlook.com?subject='+encodeURIComponent('شهادة بالفيديو للموقع')+'&body='+encodeURIComponent(msg)}
+    if(send){var msg='السلام عليكم، أرسل لكم شهادتي بالفيديو لموقع الجامعة الحرة للتعليم بتاونات.\nالاسم: \nالإطار والمؤسسة: \n(أرفق الفيديو بعد هذه الرسالة)';
+      send.href='https://wa.me/212657446478?text='+encodeURIComponent(msg)}
     var g=document.getElementById('vtGrid'); if(!g)return;
     function esc(t){return String(t||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
     function bi(a,f){return '<span class="ar">'+esc(a)+'</span><span class="fr">'+esc(f||a)+'</span>'}
     if(!VIDEOS.length){
-      g.innerHTML='<div class="vt-empty" style="grid-column:1/-1"><span class="ic" aria-hidden="true">🎬</span><b>'+bi('كن أول من يشارك شهادته','Soyez le premier à témoigner')+'</b><p>'+bi('لا توجد شهادات منشورة بعد. سجّل فيديو قصيرا وأرسله لنا عبر البريد الإلكتروني، وسيظهر هنا بعد مراجعته.','Aucun témoignage publié pour le moment. Enregistrez une courte vidéo et envoyez-la par e-mail : elle apparaîtra ici après vérification.')+'</p></div>';
+      g.innerHTML='<div class="vt-empty" style="grid-column:1/-1"><span class="ic" aria-hidden="true">🎬</span><b>'+bi('كن أول من يشارك شهادته','Soyez le premier à témoigner')+'</b><p>'+bi('لا توجد شهادات منشورة بعد. سجّل فيديو قصيرا وأرسله لنا عبر واتساب، وسيظهر هنا بعد مراجعته.','Aucun témoignage publié pour le moment. Enregistrez une courte vidéo et envoyez-la sur WhatsApp : elle apparaîtra ici après vérification.')+'</p></div>';
       return}
     g.innerHTML=VIDEOS.map(function(v,i){
       var poster=v.poster||(v.yt?'https://i.ytimg.com/vi/'+encodeURIComponent(v.yt)+'/hqdefault.jpg':'');
@@ -1707,6 +1716,12 @@ form.f.art-f .or::before,form.f.art-f .or::after{content:"";flex:1;height:1px;ba
     {o:'adm',f:'PDF',ar:'طلب نسخة من الملف الإداري',fr:'Demande de copie du dossier administratif',dar:'حق الاطلاع على الملف الإداري الشخصي.',dfr:'Droit d\'accès à votre dossier personnel.'},
     {o:'adm',f:'PDF',ar:'طلب المشاركة في الحركة الانتقالية',fr:'Participation au mouvement',dar:'دليل مبسط لملء الطلب ومعايير التنقيط.',dfr:'Guide simplifié et critères de barème.'}
   ];
+  /* smooth swap of a grid's content: dir 1 = next page, -1 = previous, 0 = plain fade */
+  function swapAnim(el,dir,render){var rtl=root.dir!=='ltr',x=dir?((dir>0)!==rtl?-28:28):0;
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){render();return}
+    el.style.setProperty('--pgx',x+'px');el.classList.remove('pg-in');el.classList.add('pg-out');
+    setTimeout(function(){render();el.classList.remove('pg-out');el.style.setProperty('--pgx',(-x)+'px');void el.offsetWidth;el.classList.add('pg-in');
+      setTimeout(function(){el.classList.remove('pg-in')},320)},160)}
   var org='all',dpage=0;
   var orgsEl=document.getElementById('orgs'),docsEl=document.getElementById('docs'),dq=document.getElementById('dq');
   function renderDocs(){var l=root.lang,q=norm(dq.value.trim());
@@ -1720,9 +1735,9 @@ form.f.art-f .or::before,form.f.art-f .or::after{content:"";flex:1;height:1px;ba
         '<span class="pg-n">'+(l==='ar'?'صفحة ':'Page ')+(dpage+1)+' / '+pages+'<small>'+all.length+(l==='ar'?' وثيقة':' documents')+'</small></span>'+
         '<button type="button" class="pg-b" data-pg="1"'+(dpage>=pages-1?' disabled':'')+' aria-label="'+(l==='ar'?'التالي':'Suivant')+'"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>'}
   }
-  orgsEl.addEventListener('click',function(e){var b=e.target.closest('[data-o]');if(b){org=b.dataset.o;dpage=0;renderDocs()}});
+  orgsEl.addEventListener('click',function(e){var b=e.target.closest('[data-o]');if(b&&b.dataset.o!==org){org=b.dataset.o;dpage=0;swapAnim(docsEl,0,renderDocs)}});
   dq.addEventListener('input',function(){dpage=0;renderDocs()});
-  document.getElementById('docsPg').addEventListener('click',function(e){var b=e.target.closest('[data-pg]');if(!b||b.disabled)return;dpage+=+b.dataset.pg;renderDocs();var t=document.getElementById('orgs').getBoundingClientRect().top;if(t<0||t>innerHeight)document.getElementById('orgs').scrollIntoView({behavior:'smooth',block:'start'})});
+  document.getElementById('docsPg').addEventListener('click',function(e){var b=e.target.closest('[data-pg]');if(!b||b.disabled)return;var d=+b.dataset.pg;dpage+=d;swapAnim(docsEl,d,renderDocs);var t=document.getElementById('orgs').getBoundingClientRect().top;if(t<0||t>innerHeight)document.getElementById('orgs').scrollIntoView({behavior:'smooth',block:'start'})});
   window.matchMedia('(max-width:640px)').addEventListener('change',renderDocs);
 
   /* ===== Teacher guide: schools (real data; source: etenma.com directory of MEN codes, Facebook pages found online) ===== */
@@ -1769,15 +1784,25 @@ form.f.art-f .or::before,form.f.art-f .or::after{content:"";flex:1;height:1px;ba
     {cy:'p',file:'docs/دروس الرياضيات مع الخرائط الذهنية - المستوى الخامس.pdf',kb:4520,sub:['الرياضيات','Mathématiques'],ar:'المستوى الخامس: دروس الرياضيات مع الخرائط الذهنية',fr:'5e année : cours de mathématiques avec cartes mentales',dar:'منهاج الرياضيات المنقح، كل الوحدات والدروس مع خريطة ذهنية لكل درس.',dfr:'Programme révisé : toutes les unités et leçons, une carte mentale par leçon.'},
     {cy:'p',file:'docs/دروس الرياضيات مع الخرائط الذهنية - المستوى السادس.pdf',kb:4832,sub:['الرياضيات','Mathématiques'],ar:'المستوى السادس: دروس الرياضيات مع الخرائط الذهنية',fr:'6e année : cours de mathématiques avec cartes mentales',dar:'منهاج الرياضيات المنقح، كل الوحدات والدروس مع خريطة ذهنية لكل درس.',dfr:'Programme révisé : toutes les unités et leçons, une carte mentale par leçon.'}
   ];
-  var curCy='p',curCyEl=document.getElementById('curCy'),curList=document.getElementById('curList');
+  /* subjects (sub-tabs inside each cycle): a subject appears as soon as one item uses it (sub:['اسم المادة','Nom']); ones listed in CURSUB show first, in this order, even before they have lessons ("قريبًا") */
+  var CURSUB={p:[['الرياضيات','Mathématiques'],['اللغة الفرنسية','Français'],['اللغة العربية','Arabe'],['النشاط العلمي','Éveil scientifique']],c:[],l:[]};
+  var curCy='p',curSub={},curCyEl=document.getElementById('curCy'),curSubEl=document.getElementById('curSub'),curList=document.getElementById('curList');
+  function subsOf(cy){var out=(CURSUB[cy]||[]).slice(),seen={};out.forEach(function(s){seen[s[0]]=1});
+    CUR.forEach(function(x){if(x.cy===cy&&x.sub&&!seen[x.sub[0]]){seen[x.sub[0]]=1;out.push(x.sub)}});return out}
   function renderCur(){if(!curList)return;var l=root.lang,ar=l==='ar';
     curCyEl.innerHTML=CURCY.map(function(c){var n=CUR.filter(function(x){return x.cy===c[0]}).length;return '<button type="button" class="chip" data-cy="'+c[0]+'" aria-pressed="'+(c[0]===curCy)+'">'+(ar?c[1]:c[2])+(n?' ('+n+')':'')+'</button>'}).join('');
-    var res=CUR.filter(function(x){return x.cy===curCy});
+    var subs=subsOf(curCy);
+    if(!curSub[curCy]){var f=subs.filter(function(s){return CUR.some(function(x){return x.cy===curCy&&x.sub&&x.sub[0]===s[0]})})[0]||subs[0];curSub[curCy]=f?f[0]:''}
+    curSubEl.hidden=!subs.length;
+    curSubEl.innerHTML=subs.map(function(s){var n=CUR.filter(function(x){return x.cy===curCy&&x.sub&&x.sub[0]===s[0]}).length;
+      return '<button type="button" class="chip'+(n?'':' soon')+'" data-sub="'+esc(s[0])+'" aria-pressed="'+(s[0]===curSub[curCy])+'">'+esc(ar?s[0]:s[1])+(n?' ('+n+')':' · '+(ar?'قريبًا':'bientôt'))+'</button>'}).join('');
+    var res=CUR.filter(function(x){return x.cy===curCy&&(!subs.length||(x.sub&&x.sub[0]===curSub[curCy]))});
     curList.innerHTML=res.length?res.map(function(d){var fn=d.file.split('/').pop(),th='docs/pages/'+fn.replace(/\.pdf$/,'')+' - صفحة 1.jpg',sz=d.kb>=1024?(d.kb/1024).toFixed(1)+' MB':d.kb+' KB';
       return '<article class="dc"><img class="thumb" loading="lazy" src="'+encodeURI(th)+'" alt="" data-preview="'+d.file+'" data-title="'+esc(d[l])+'" data-fname="'+fn+'"><div class="top"><span class="org">'+(ar?d.sub[0]:d.sub[1])+'</span><span class="fmt">PDF</span></div><h3>'+esc(d[l])+'</h3><p>'+esc(ar?d.dar:d.dfr)+'</p><div class="ft"><span class="size">PDF · '+sz+'</span><span class="btns"><button class="pv" type="button" data-preview="'+d.file+'" data-title="'+esc(d[l])+'" data-fname="'+fn+'"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>'+(ar?'معاينة':'Aperçu')+'</button><a class="dl" href="'+d.file+'" download><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>'+(ar?'تحميل':'Télécharger')+'</a></span></div></article>'}).join('')
-      :'<div class="cur-soon"><b>'+(ar?'قريبًا':'Bientôt')+'</b>'+(ar?'ستُضاف مقررات هذا السلك قريبًا.':'Les programmes de ce cycle seront ajoutés prochainement.')+'</div>';
+      :'<div class="cur-soon"><b>'+(ar?'قريبًا':'Bientôt')+'</b>'+(subs.length?(ar?'ستُضاف دروس هذه المادة قريبًا.':'Les cours de cette matière seront ajoutés prochainement.'):(ar?'ستُضاف مقررات هذا السلك قريبًا.':'Les programmes de ce cycle seront ajoutés prochainement.'))+'</div>';
   }
-  if(curCyEl){curCyEl.addEventListener('click',function(e){var b=e.target.closest('[data-cy]');if(b){curCy=b.dataset.cy;renderCur()}});
+  if(curCyEl){curCyEl.addEventListener('click',function(e){var b=e.target.closest('[data-cy]');if(b&&b.dataset.cy!==curCy){curCy=b.dataset.cy;swapAnim(curList,0,renderCur)}});
+    curSubEl.addEventListener('click',function(e){var b=e.target.closest('[data-sub]');if(b&&b.dataset.sub!==curSub[curCy]){curSub[curCy]=b.dataset.sub;swapAnim(curList,0,renderCur)}});
     document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',renderCur)});renderCur()}
 
   /* ===== Document viewer (in-page) + direct download ===== */
