@@ -124,7 +124,7 @@ pdftoppm -jpeg -jpegopt quality=82 -scale-to-x 1200 -scale-to-y -1 "docs/X.pdf" 
   node tools/condolence/shot.js /tmp/out.html "/tmp/<العنوان>.jpg"
   ```
   `spec.json` على نمط `tools/condolence/example.json` (نموذج للأداة فقط، لا يُنشر): `file`، `name` (الفقيد)، `relation` اختياري، `text` (فقرات، `**x**` = تمييز)، `place_date`، واختياريا `verse` و`prayer` و`sign` (لها قيم افتراضية). إن ظهر تحذير "text is too long" فاختصر النص.
-- **التهاني** (تهنئة `tahni` · نجاح `promo` · تقاعد `ret`) = نفس عائلة التعزية، لون لكل نوع (عنابي مع نجوم ونثار · أخضر الشعار مع غصني غار ذهبيين · بني دافئ مع غصني زيتون)، وشكلان: `style:"a"` إطار المخطوطة، `style:"b"` شريط علوي وسفلي بنقش النجمة. صورة 4:5.
+- **التهاني** (تهنئة `tahni` · نجاح `promo` · تقاعد `ret`) = نفس عائلة التعزية، لون لكل نوع (عنابي مع نجوم ونثار · أخضر الشعار مع غصني غار ذهبيين · بني دافئ مع غصني زيتون)، وشكلان: `style:"a"` إطار المخطوطة (**المعتمد**، اختاره المستخدم 2026-12-09، وهو الافتراضي)، `style:"b"` شريط علوي وسفلي بنقش النجمة (بديل لا يُستعمل إلا بطلب). صورة 4:5.
   ```bash
   python3 -I tools/greeting/mk.py spec.json /tmp/out.html
   node tools/greeting/shot.js /tmp/out.html "/tmp/<العنوان>.jpg"
