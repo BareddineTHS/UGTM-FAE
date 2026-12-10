@@ -33,8 +33,9 @@ def hits(start, end):
 
 # daily visits (page views only, not events) for the last ~6 months
 start = (today.replace(day=1) - dt.timedelta(days=160)).replace(day=1)
-daily = defaultdict(int); events_y = defaultdict(int)
+daily = defaultdict(int); events_y = defaultdict(int); page_ids = set()
 for h in hits(start.isoformat(), yday.isoformat()):
+    if not h['event']: page_ids.add(str(h['path_id']))
     for d in h.get('stats', []):
         if h['event']:
             if d['day'] == yday.isoformat(): events_y[h['path']] += d['daily']
@@ -83,8 +84,10 @@ chart(wvals, wlabels, os.path.join(OUT, 'weekly.png'), '#7A1145')
 chart(mvals, mlabels, os.path.join(OUT, 'monthly.png'), '#B8860B')
 
 # referrers / devices / locations for yesterday
+# sources / devices / places count page visits only (clicks, downloads... are events and would inflate them)
+PG = '&include_paths=' + ','.join(sorted(page_ids)) if page_ids else ''
 def top(kind, n=3):
-    try: return [(x.get('name') or '', x['count']) for x in get(f'/stats/{kind}?start={yday}&end={yday}')['stats'][:n]]
+    try: return [(x.get('name') or '', x['count']) for x in get(f'/stats/{kind}?start={yday}&end={yday}{PG}')['stats'][:n]]
     except Exception: return []
 NAMES = {'u1207': 'بلاغ «حول مستجدات اجتماع اللجنة التقنية»', 'y1204': 'بيان ونداء حول مؤسسات الريادة',
          'y1203': 'بيان تضامني مع الأستاذ م. الأزرق', 'k1115': 'تأسيس المكتب المحلي بتمزكانة',
@@ -100,32 +103,38 @@ def nice(p):
 def ref_name(n):
     n = (n or '').lower()
     if not n: return 'دخول مباشر'
-    if 'github.io' in n: return 'روابط قديمة (تُحوَّل للعنوان الجديد)'   # old github.io links: the redirect repo sends them on
+    if 'github.io' in n: return 'روابط قديمة'   # old github.io links: the redirect repo sends them on
     if 'facebook' in n or 'fb.' in n: return 'فيسبوك'
     if 'whatsapp' in n or 'wa.me' in n: return 'واتساب'
     if '/s/' in n: return 'روابط مشاركة'
     if 'google' in n: return 'غوغل'
+    if n == 'app': return 'تطبيقات الهاتف'
     if 'ugtm-fae-taounate.org' in n: return 'من داخل الموقع'
     return n
 refs = defaultdict(int)
-for n, c in top('toprefs', 10): refs[ref_name(n)] += c
+for n, c in top('toprefs', 100): refs[ref_name(n)] += c
 systems = top('systems', 5); locs = top('locations', 3)
 REG = {'Casablanca-Settat': 'الدار البيضاء-سطات', 'Fès-Meknès': 'فاس-مكناس', 'Fes-Meknes': 'فاس-مكناس', 'Rabat-Salé-Kénitra': 'الرباط-سلا-القنيطرة',
-       'Marrakech-Safi': 'مراكش-آسفي', 'Tanger-Tetouan-Al Hoceima': 'طنجة-تطوان-الحسيمة', 'Tanger-Tétouan-Al Hoceïma': 'طنجة-تطوان-الحسيمة',
+       'Marrakech-Safi': 'مراكش-آسفي', 'Marrakesh-Safi': 'مراكش-آسفي', 'Rabat-Sale-Kenitra': 'الرباط-سلا-القنيطرة', 'Tanger-Tetouan-Al Hoceima': 'طنجة-تطوان-الحسيمة', 'Tanger-Tétouan-Al Hoceïma': 'طنجة-تطوان-الحسيمة',
        'Oriental': 'الشرق', "L'Oriental": 'الشرق', 'Souss-Massa': 'سوس-ماسة', 'Béni Mellal-Khénifra': 'بني ملال-خنيفرة', 'Drâa-Tafilalet': 'درعة-تافيلالت',
        'Guelmim-Oued Noun': 'كلميم-واد نون', 'Laâyoune-Sakia El Hamra': 'العيون-الساقية الحمراء', 'Dakhla-Oued Ed-Dahab': 'الداخلة-وادي الذهب'}
-regions = []
+LOC = {'Morocco': 'المغرب', 'France': 'فرنسا', 'Spain': 'إسبانيا', 'Belgium': 'بلجيكا', 'Netherlands': 'هولندا', 'Italy': 'إيطاليا',
+       'United States': 'أمريكا', 'Brazil': 'البرازيل', 'Germany': 'ألمانيا', 'Canada': 'كندا', 'United Arab Emirates': 'الإمارات',
+       'Saudi Arabia': 'السعودية', 'Algeria': 'الجزائر', 'Tunisia': 'تونس', 'United Kingdom': 'بريطانيا', 'Poland': 'بولندا'}
+regions = []   # regions of every country (user turned on regions for all countries 2026-12-10)
 try:
-    for cid in [x['id'] for x in get(f'/stats/locations?start={yday}&end={yday}')['stats'][:3] if x.get('id')]:
-        for r in get(f'/stats/locations/{cid}?start={yday}&end={yday}')['stats'][:6]:
-            if r.get('name'): regions.append((REG.get(r['name'], r['name']), r['count']))
+    for x in get(f'/stats/locations?start={yday}&end={yday}{PG}')['stats'][:8]:
+        if not x.get('id'): continue
+        for r in get(f'/stats/locations/{x["id"]}?start={yday}&end={yday}{PG}')['stats'][:6]:
+            if r.get('name'):
+                rn = REG.get(r['name'], r['name'])
+                regions.append((rn if x['id'] == 'MA' else f'{rn} ({LOC.get(x["name"], x["name"])})', r['count']))
 except Exception: pass
 regions.sort(key=lambda x: -x[1])
 mobile = sum(c for n, c in systems if n.lower() in ('android', 'ios')); comp = sum(c for n, c in systems) - mobile
 AR_DAYS = ['الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت', 'الأحد']
 AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'ماي', 'يونيو', 'يوليوز', 'غشت', 'شتنبر', 'أكتوبر', 'نونبر', 'دجنبر']
 dstr = f'{AR_DAYS[yday.weekday()]} {yday.day} {AR_MONTHS[yday.month - 1]} {yday.year}'
-LOC = {'Morocco': 'المغرب', 'France': 'فرنسا', 'Spain': 'إسبانيا', 'Belgium': 'بلجيكا', 'Netherlands': 'هولندا', 'Italy': 'إيطاليا'}
 SHORT = {'u1207': 'بلاغ اللجنة التقنية', 'y1204': 'بيان مؤسسات الريادة', 'y1203': 'بيان التضامن', 'k1115': 'تأسيس مكتب تمزكانة',
          'act-k1115': 'تأسيس مكتب تمزكانة', 'act-r1209': 'لقاء اللجنة الجهوية', 'act-el261206': 'انتخاب المكتب المحلي', 'el261206': 'انتخاب المكتب المحلي'}
 KW = [('اللجنة التقنية', 'بلاغ اللجنة التقنية'), ('الريادة', 'بيان مؤسسات الريادة'), ('الأزرق', 'بيان التضامن'), ('تمزكانة', 'تأسيس مكتب تمزكانة'), ('انتخاب', 'انتخاب المكتب المحلي')]
@@ -172,7 +181,8 @@ tot = max(1, mobile + comp); srcs = sorted(refs.items(), key=lambda x: -x[1]); s
 bar = lambda k, c: (f'<tr><td style="padding:5px 0;font-size:13px;color:{INK};width:110px">{k}</td><td style="padding:5px 8px">'
                     f'<div style="background:#f5edf1;border-radius:99px;height:10px"><div style="background:{C};width:{max(4, round(100 * c / stot))}%;height:10px;border-radius:99px"></div></div></td>'
                     f'<td align="left" style="font-size:13px;font-weight:700;color:{INK};width:40px">{c}</td></tr>')
-src_rows = ''.join(bar(k, c) for k, c in srcs[:4]) or f'<tr><td style="color:{MUTED}">—</td></tr>'
+srcs = srcs[:4] + ([('مصادر أخرى', sum(c for k, c in srcs[4:]))] if len(srcs) > 4 else [])
+src_rows = ''.join(bar(k, c) for k, c in srcs) or f'<tr><td style="color:{MUTED}">—</td></tr>'
 rtot = max(1, sum(c for k, c in regions))
 reg_rows = ''.join(bar(k, c).replace(f'{max(4, round(100 * c / stot))}%', f'{max(4, round(100 * c / rtot))}%').replace(C + ';width', G + ';width') for k, c in regions[:5])
 reg_card = (f'<div style="{CARD}">' + head('📍', 'الزوار حسب الجهة') + f'<table role="presentation" width="100%" cellspacing="0" cellpadding="0">{reg_rows}</table></div>') if regions else ''
