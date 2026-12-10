@@ -715,7 +715,7 @@ main>section{scroll-margin-top:52px}
 .al-dot{width:9px;height:9px;border-radius:50%;background:#B3261E;flex:none;animation:alp 1.4s ease-in-out infinite}
 @keyframes alp{50%{opacity:.25}}
 .al-k{flex:none;background:#1B1406;color:var(--gold);border-radius:999px;padding:.05rem .55rem;font-size:.72rem}
-.al-t{flex:1;min-width:0;color:inherit;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.al-t{flex:1;min-width:0;color:inherit;text-decoration:none;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-height:1.5}
 .al-t:hover{text-decoration:underline}
 .al-x{border:0;background:transparent;font-size:1.3rem;cursor:pointer;color:inherit;line-height:1;padding:0 .3rem;min-height:0!important}
 .mcard-box{margin-top:1.2rem;display:flex;gap:1rem;align-items:center;padding:1rem 1.1rem;border-radius:14px;border:1px solid color-mix(in srgb,currentColor 18%,transparent);background:color-mix(in srgb,currentColor 5%,transparent)}
@@ -2242,12 +2242,12 @@ dialog.srch::backdrop{background:rgb(20 5 12 / .5);backdrop-filter:blur(3px)}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 
   /* ----- 1. Urgent banner: switch on/off here ----- */
-  var ALERT={on:false, until:'2026-12-18', link:'#statements',
-    ar:'مثال: إضراب إقليمي ووقفة احتجاجية أمام المديرية الإقليمية يوم 17 دجنبر. التفاصيل في البلاغات.',
-    fr:'Exemple : grève provinciale et sit-in devant la direction le 17 décembre. Détails dans les communiqués.'};
+  var ALERT={on:true, until:'2026-12-23', link:'https://www.men.gov.ma/Liste_Or_AREFFM',
+    ar:'صدرت لوائح المدعوين للشفوي (تأهيل أطر التدريس، دورة نونبر 2026): اضغط هنا للائحة فاس مكناس. مبروك للناجحين، وحظا أوفر للآخرين.',
+    fr:'Listes des convoqués à l\'oral (qualification des enseignants, nov. 2026) : cliquez ici pour Fès-Meknès. Félicitations aux admis, bonne chance aux autres.'};
   (function(){var el=document.getElementById('alert'),t=document.getElementById('alertT'),key='fae-alert-'+ALERT.until+ALERT.ar.length;
     var today=new Date().toISOString().slice(0,10),hid=false;try{hid=sessionStorage.getItem(key)==='1'}catch(e){}
-    function draw(){t.textContent=L(ALERT.ar,ALERT.fr);t.href=ALERT.link||'#'}
+    function draw(){t.textContent=L(ALERT.ar,ALERT.fr);t.href=ALERT.link||'#';if(/^https?:/.test(ALERT.link||'')){t.target='_blank';t.rel='noopener'}else{t.removeAttribute('target');t.removeAttribute('rel')}}
     if(ALERT.on&&today<=ALERT.until&&!hid){draw();el.hidden=false}
     onLang(draw);
     document.getElementById('alertX').addEventListener('click',function(){el.hidden=true;try{sessionStorage.setItem(key,'1')}catch(e){}});
@@ -2376,6 +2376,9 @@ dialog.srch::backdrop{background:rgb(20 5 12 / .5);backdrop-filter:blur(3px)}
   var NOTES=[
     /* {t:'tahni'|'promo'|'ret'|'taazi', d:'YYYY-MM-DD', ar:'…', fr:'…', img:'docs/<العنوان>.jpg' (optional)} — the section stays hidden while this list is empty.
        Condolences (taazi): make the image with tools/condolence/ (manuscript frame), put it in docs/ and set img; the card shows it and opens it full size. */
+    {t:'promo', d:'2026-12-10', img:'docs/تهنئة الناجحين في الاختبارات الكتابية لمباريات ولوج سلك تأهيل أطر التدريس - دورة نونبر 2026.jpg',
+     ar:'تهنئ الجامعة الحرة للتعليم بتاونات الناجحات والناجحين في الاختبارات الكتابية لمباريات ولوج سلك تأهيل أطر التدريس (دورة نونبر 2026)، وتتمنى لهم التوفيق في الاختبارات الشفوية، وحظا أوفر لكل من لم يحالفهم الحظ هذه المرة.',
+     fr:'La FAE Taounate félicite les admis à l\'écrit des concours d\'accès au cycle de qualification des enseignants (session novembre 2026), leur souhaite plein succès à l\'oral, et bonne chance pour la prochaine fois à ceux qui n\'ont pas été retenus.'},
   ];
   var NK={tahni:['🎉 تهنئة','🎉 Félicitations'],promo:['🎓 تهنئة بالنجاح','🎓 Réussite'],ret:['🌿 تقاعد','🌿 Retraite'],taazi:['تعزية','Condoléances']};
   function notes(){var l=root.lang;var box=document.getElementById('ntRow').closest('.notes');if(box)box.hidden=!NOTES.length;document.getElementById('ntRow').innerHTML=NOTES.map(function(n){var k=NK[n.t]||NK.tahni;
