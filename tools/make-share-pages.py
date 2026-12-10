@@ -47,8 +47,9 @@ for m in re.finditer(r'<article class="card[^"]*" data-c="[^"]*" id="act-([\w-]+
                       kind='نشاط', date='-'.join(dt.groups()) if dt else '', group='act'))
 for a in js_array('ARTICLES'):
     posts.append(dict(id='article-' + a['id'], hash='article-' + a['id'], title=a.get('title', ''),
-                      desc=a.get('excerpt', ''), img=a.get('og') or a.get('cover'), kind='مقال', date=a.get('date', ''),
-                      group='article', author=a.get('author', ''), role=a.get('role', '')))
+                      desc=a.get('excerpt', ''), img=a.get('og') or a.get('cover'), kind='مقال رأي' if a.get('cat') == 'opinion' else 'مقال',
+                      date=a.get('date', ''), group='article', author=a.get('author', ''), role=a.get('role', ''),
+                      pull=a.get('pull', '')))
 
 os.makedirs(os.path.join(ROOT, 's', 'img'), exist_ok=True)
 def thumb(path, pid):
@@ -89,7 +90,7 @@ CHANNEL = 'https://whatsapp.com/channel/0029Vb9TmzhLNSa5LWgemf2R'
 FB_PAGE = 'https://www.facebook.com/profile.php?id=61590404788743'
 SIGN = 'الجامعة الحرة للتعليم – المكتب الإقليمي بتاونات'
 MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'ماي', 'يونيو', 'يوليوز', 'غشت', 'شتنبر', 'أكتوبر', 'نونبر', 'دجنبر']
-EMOJI = {'بلاغ': '📢', 'بيان': '📣', 'إخبار': '📰', 'مراسلة': '✉️', 'تقرير': '📋', 'موجز': '📝', 'نشاط': '📸', 'مقال': '✍️'}
+EMOJI = {'مقال رأي': '🖋️', 'بلاغ': '📢', 'بيان': '📣', 'إخبار': '📰', 'مراسلة': '✉️', 'تقرير': '📋', 'موجز': '📝', 'نشاط': '📸', 'مقال': '✍️'}
 TAGS = {'doc': '#بلاغات', 'act': '#أنشطة_المكتب', 'article': '#مقالات'}
 def ar_date(d):
     m = re.match(r'(\d{4})-(\d{2})-(\d{2})', d or '')
@@ -97,6 +98,7 @@ def ar_date(d):
 def texts(p):
     link = SITE + 's/' + p['id'] + '.html'; k = p['kind']; em = EMOJI.get(k, '📢'); date = ar_date(p['date'])
     desc = (p['desc'] or '').strip(); by = ''
+    if p.get('pull'): desc = '❝ ' + p['pull'] + ' ❞' + ('\n\n' + desc if desc else '')
     if p['group'] == 'article' and p.get('author'):
         by = '✍️ بقلم: ' + p['author'] + ('، ' + p['role'] if p.get('role') else '')
     if p['group'] == 'doc':     more_wa, more_fb = f'📄 النص الكامل لل{k} (PDF) على موقعنا:', f'📄 النص الكامل لل{k} على موقع المكتب الإقليمي:'
