@@ -1,5 +1,5 @@
 /* FAE Taounate: offline support. Bump VERSION after each site update. */
-const VERSION='fae-v83';
+const VERSION='fae-v84';
 const SHELL=['./','index.html','assets/emblem.png','assets/secretary-portrait.jpg','icon-192.png','favicon-48.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSION).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==VERSION).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
