@@ -100,10 +100,12 @@ def nice(p):
 def ref_name(n):
     n = (n or '').lower()
     if not n: return 'دخول مباشر'
+    if 'github.io' in n: return 'روابط قديمة (تُحوَّل للعنوان الجديد)'   # old github.io links: the redirect repo sends them on
     if 'facebook' in n or 'fb.' in n: return 'فيسبوك'
     if 'whatsapp' in n or 'wa.me' in n: return 'واتساب'
     if '/s/' in n: return 'روابط مشاركة'
     if 'google' in n: return 'غوغل'
+    if 'ugtm-fae-taounate.org' in n: return 'من داخل الموقع'
     return n
 refs = defaultdict(int)
 for n, c in top('toprefs', 10): refs[ref_name(n)] += c
