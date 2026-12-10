@@ -47,7 +47,7 @@ for m in re.finditer(r'<article class="card[^"]*" data-c="[^"]*" id="act-([\w-]+
                       kind='نشاط', date='-'.join(dt.groups()) if dt else '', group='act'))
 for a in js_array('ARTICLES'):
     posts.append(dict(id='article-' + a['id'], hash='article-' + a['id'], title=a.get('title', ''),
-                      desc=a.get('excerpt', ''), img=a.get('cover'), kind='مقال', date=a.get('date', ''),
+                      desc=a.get('excerpt', ''), img=a.get('og') or a.get('cover'), kind='مقال', date=a.get('date', ''),
                       group='article', author=a.get('author', ''), role=a.get('role', '')))
 
 os.makedirs(os.path.join(ROOT, 's', 'img'), exist_ok=True)

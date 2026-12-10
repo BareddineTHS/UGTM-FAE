@@ -866,6 +866,7 @@ html.big{font-size:18px}html.big body{font-size:18px}
 .wa-ch span{flex:1;font-size:.86rem;color:#2E5B43}.wa-ch b{display:block;font-size:1rem;color:#0B3B22}
 .wa-ch i{font-style:normal;background:#1FA855;color:#fff;padding:.5rem 1.1rem;border-radius:999px;font-weight:700;font-size:.88rem}
 .art-w{display:grid;grid-template-columns:1.55fr 1fr;gap:2rem;align-items:start}
+.art-w>*{min-width:0}
 .art-tools{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
 .art-tools input{flex:1 1 220px;font:inherit;font-size:.95rem;padding:.65rem .9rem;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .art-chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1.2rem}
@@ -877,6 +878,29 @@ html.big{font-size:18px}html.big body{font-size:18px}
 .art-c .ac-f{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem;margin-top:.9rem;font-size:.82rem;color:var(--ink-soft)}
 .art-c .ac-f b{color:var(--ink)}
 .art-c .ac-b{display:flex;gap:.5rem;align-items:center}
+.art-c.op{padding:0;overflow:hidden;border:1px solid var(--line);border-top:0}
+.op-hd{position:relative;isolation:isolate;background:linear-gradient(150deg,#7A1145,#540A2F);color:#fff;padding:1rem 1.3rem 1.05rem;border-bottom:4px solid var(--gold)}
+.op-hd::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--gold);opacity:.13;-webkit-mask:url(assets/decor/star-tile.svg) 0 0/84px 84px;mask:url(assets/decor/star-tile.svg) 0 0/84px 84px}
+.op-k{display:inline-block;background:var(--gold);color:#3a0a20;font-size:.75rem;font-weight:800;padding:.15rem .8rem;border-radius:999px;line-height:1.6}
+.op-hd h3{color:#fff;font-size:1.2rem;margin:.45rem 0 0;line-height:1.5}
+.op-q{position:relative;margin:1.1rem 1.3rem .5rem;padding:.2rem 0;padding-inline-start:3.1rem;font-family:var(--ff-ar-display);font-size:1.08rem;font-weight:600;line-height:1.95;color:var(--ink)}
+.op-q::before{content:"”";position:absolute;inset-inline-start:0;top:-.15rem;width:2.3rem;height:2.3rem;border-radius:50%;background:#7A1145;color:var(--gold);box-shadow:0 0 0 2px var(--gold);display:grid;place-items:center;font:700 2.4rem/1 Georgia,serif;padding-top:1.05rem;box-sizing:border-box}
+.op-x{margin:0 1.3rem;font-size:.9rem;color:var(--ink-soft);line-height:1.75}
+.op-f{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.7rem;margin-top:1rem;padding:.85rem 1.3rem 1rem;border-top:1px dashed color-mix(in srgb,var(--gold) 50%,var(--line))}
+.op-by{display:flex;align-items:center;gap:.7rem;min-width:0}.op-by b{display:block;color:var(--ink);font-size:.95rem;line-height:1.4}.op-by small{display:block;color:var(--ink-soft);font-size:.78rem;line-height:1.5}
+.op-av{flex:none;width:2.6rem;height:2.6rem;border-radius:50%;background:#7A1145;color:#fff;display:grid;place-items:center;font-family:var(--ff-ar-display);font-weight:800;font-size:1.1rem;box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--gold)}
+.v-body .rd.op{padding:0;overflow:hidden}
+.rd.op .rdo-hd{position:relative;isolation:isolate;background:linear-gradient(150deg,#7A1145,#540A2F);color:#fff;padding:clamp(1.1rem,4vw,2rem) clamp(1rem,4vw,2.2rem);border-bottom:5px solid #E2A72B}
+.rd.op .rdo-hd::before{content:"";position:absolute;inset:0;z-index:-1;background:#E2A72B;opacity:.13;-webkit-mask:url(assets/decor/star-tile.svg) 0 0/96px 96px;mask:url(assets/decor/star-tile.svg) 0 0/96px 96px}
+.rd.op .rdo-hd h2{color:#fff;font-size:clamp(1.3rem,4vw,1.8rem);margin:.5rem 0 .9rem}
+.rd.op .rdo-hd .op-by b{color:#fff}.rd.op .rdo-hd .op-by small{color:#F2C14E}.rd.op .op-av{box-shadow:0 0 0 2px #fff,0 0 0 4px #E2A72B}
+.rd.op .rdo-in{padding:clamp(1rem,4vw,2.2rem)}
+.rd.op .op-q{margin:0 0 1.4rem;padding:1rem 1.2rem;padding-inline-start:4rem;background:#FCF1F6;border-radius:14px;border-inline-start:4px solid #7A1145;color:#3b2430;font-size:clamp(1.05rem,3vw,1.25rem)}
+.rd.op .op-q::before{inset-inline-start:.9rem;top:1rem}
+.rd.op .rd-body p{font-size:1.04rem;line-height:2.05;margin:0 0 1.05rem}
+.rd.op .rdo-sig{display:flex;align-items:center;gap:.7rem;margin-top:1.4rem;padding-top:1rem;border-top:1px solid #f0dbe5}.rd.op .rdo-sig b{display:block;color:#7A1145}.rd.op .rdo-sig small{display:block;color:#9a6a12;font-size:.82rem}
+.rd.op .rdo-img{margin:1rem 0 0;font-size:.88rem}.rd.op .rdo-img a{color:#7A1145;font-weight:700}
+.rd.op .rdo-dis{font-size:.8rem;color:#7a5566;margin:1rem 0 0}
 .art-empty{background:var(--card);border:2px dashed color-mix(in srgb,var(--gold) 55%,var(--line));border-radius:var(--r);padding:2rem 1.4rem;text-align:center}
 .art-empty .ae-i{width:58px;height:58px;margin:0 auto .8rem;border-radius:50%;display:grid;place-items:center;background:var(--gold-soft);color:var(--green)}
 .art-empty h3{font-size:1.2rem;margin-bottom:.4rem}
@@ -2425,9 +2449,24 @@ try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch(e
      Approved articles go in ARTICLES (newest first). Fields:
      {id:'slug', title:'…', cat:'union|pedago|rights|field|opinion|other', author:'…', role:'…', date:'YYYY-MM-DD',
       lang:'ar|fr|en', excerpt:'…', body:['paragraph 1','paragraph 2'], link:'optional Drive/PDF link'}
+     Opinion pieces (cat:'opinion') get their own look; add pull:'one sentence taken verbatim from the text',
+     cover:'assets/articles/<name>.jpg' (4:5 share image) and og:'…- معاينة.jpg' (1200x630), both made with tools/opinion/.
      Submissions go to Formspree: ARTICLE_FORM, or FORMSPREE_ID if left empty. */
   (function(){
-    var ARTICLES=[];window.FAE_ARTICLES=ARTICLES;
+    var ARTICLES=[
+      {id:'ousfouri-taounate',title:'الجامعة الحرة بتاونات',cat:'opinion',author:'يوسف عصفوري',role:'أستاذ التعليم الابتدائي',date:'2026-12-10',lang:'ar',
+       excerpt:'عملت مع السيد الكاتب الإقليمي لأكثر من عشر سنوات و بعد أن خرج هذا الموقع للوجود أود أن أكون أول من يبدي رأيه في العمل و في الشخص بكل تجرد و موضوعية.',
+       pull:'تغير المدير و الوفاء واحد، تغير الزمن و المبدأ راسخ، مرت السنون و الهم واحد، تغير الأب و خلفه باق.',
+       cover:'assets/articles/رأي - الجامعة الحرة بتاونات - يوسف عصفوري.jpg',og:'assets/articles/رأي - الجامعة الحرة بتاونات - يوسف عصفوري - معاينة.jpg',
+       body:['عملت مع السيد الكاتب الإقليمي لأكثر من عشر سنوات و بعد أن خرج هذا الموقع للوجود أود أن أكون أول من يبدي رأيه في العمل و في الشخص بكل تجرد و موضوعية، السي محمد الكنوني هو من علمني أبجديات العمل النقابي و جعلني أواجه كل الصعاب و التعسفات الإدارية بحكمة الفلاسفة و قوة المحاربين و هو من لقنني خوض دروب النضال.',
+        'الكنوني علم ارتبطت اسمه بالجامعة الحرة بتاونات كيف لا و هو من ضحى من أجل التنظيم و أرسى هياكله... كنت كاتبا محليا بالولجة التابعة لمديرية تاونات لسنوات و لا أنسى الصديق علي أكليد المناضل الشرس.',
+        'سي الكنوني كأني بالزمن يعود الهنيهة بين عبارتين أو مسميين... محمد كنوني رئيس التحرير و يوسف عصفوري مدير النشر.',
+        'اليوم محمد كنوني رئيس التحرير و بدر الدين عصفوري (الابن) مدير النشر.',
+        'تغير المدير و الوفاء واحد، تغير الزمن و المبدأ راسخ، مرت السنون و الهم واحد، تغير الأب و خلفه باق.',
+        'كنت و مازلت أعتبرك أسدا من ليوث الجامعة الحرة و بك و معك جابهنا الصعاب و صار المستحيل ممكنا.',
+        'الأخ الكنوني أنجب ما صنعت الجامعة الحرة و أكفأ كاتب إقليمي عرفته تاونات قوي في الترافع صادق و خدوم...',
+        'وددت أن أكون أول من يعبر من خلال منبركم و كل التوفيق سأتمناه لكم دام لكم التألق و التميز...']}
+    ];window.FAE_ARTICLES=ARTICLES;
     var ARTICLE_FORM='xoewvgkl';  // مقالات
     var CATS={union:['شؤون نقابية','Affaires syndicales'],pedago:['تربية وبيداغوجيا','Pédagogie'],rights:['حقوق ومسار مهني','Droits et carrière'],field:['تجارب من الميدان','Expériences de terrain'],opinion:['رأي','Opinion'],other:['أخرى','Autre']};
     var root=document.documentElement;
@@ -2449,6 +2488,10 @@ try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch(e
       var rows=ARTICLES.filter(function(a){return (cur==='all'||a.cat===cur)&&(!s||(a.title+' '+a.author+' '+(a.role||'')+' '+(a.excerpt||'')).toLowerCase().indexOf(s)>-1)});
       if(!rows.length){list.innerHTML='<p style="color:var(--ink-soft)">'+L('لا توجد نتائج.','Aucun résultat.')+'</p>';return}
       list.innerHTML=rows.map(function(a){var c=CATS[a.cat]||CATS.other,dir=a.lang==='ar'?'rtl':'ltr';
+        var acts='<span class="ac-b">'+window.SHARE_HTML('').replace(/data-doc=""/g,'data-share="article-'+esc(a.id)+'" data-title="'+esc(a.title)+'"')+'<button type="button" class="btn btn-gold btn-sm" data-read="'+esc(a.id)+'">'+L('اقرأ المقال','Lire')+'</button></span>';
+        if(a.cat==='opinion')return '<article class="art-c op" id="article-'+esc(a.id)+'"><div class="op-hd"><span class="op-k">'+esc(L(c[0],c[1]))+'</span><h3 dir="'+dir+'">'+esc(a.title)+'</h3></div>'+
+          (a.pull?'<blockquote class="op-q" dir="'+dir+'">'+esc(a.pull)+'</blockquote>':'')+(a.excerpt?'<p class="op-x" dir="'+dir+'">'+esc(a.excerpt)+'</p>':'')+
+          '<div class="op-f"><span class="op-by"><span class="op-av" aria-hidden="true">'+esc((a.author||'?').trim().charAt(0))+'</span><span><b>'+esc(a.author)+'</b><small>'+(a.role?esc(a.role)+' · ':'')+esc(fmtDate(a.date))+'</small></span></span>'+acts+'</div></article>';
         return '<article class="art-c" id="article-'+esc(a.id)+'"><span class="ac-k">'+esc(L(c[0],c[1]))+'</span><h3 dir="'+dir+'">'+esc(a.title)+'</h3>'+(a.excerpt?'<p dir="'+dir+'">'+esc(a.excerpt)+'</p>':'')+
           '<div class="ac-f"><span><b>'+esc(a.author)+'</b>'+(a.role?' · '+esc(a.role):'')+' · '+esc(fmtDate(a.date))+'</span><span class="ac-b">'+window.SHARE_HTML('').replace(/data-doc=""/g,'data-share="article-'+esc(a.id)+'" data-title="'+esc(a.title)+'"')+'<button type="button" class="btn btn-gold btn-sm" data-read="'+esc(a.id)+'">'+L('اقرأ المقال','Lire')+'</button></span></div></article>'}).join('')}
     function openArt(id){
@@ -2456,6 +2499,13 @@ try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch(e
       if(a.link&&!(a.body&&a.body.length)){(window.faeOpenOut||function(u){window.open(u,'_blank','noopener')})(a.link);return}
       var v=document.getElementById('viewer'),vb=document.getElementById('vBody'),c=CATS[a.cat]||CATS.other,dir=a.lang==='ar'?'rtl':'ltr';
       document.getElementById('vTitle').textContent=a.title;document.getElementById('vDl').hidden=true;
+      if(a.cat==='opinion'){var av='<span class="op-av" aria-hidden="true">'+esc((a.author||'?').trim().charAt(0))+'</span>';
+        vb.innerHTML='<div class="rd op" dir="'+dir+'"><div class="rdo-hd"><span class="op-k">'+esc(L(c[0],c[1]))+'</span><h2>'+esc(a.title)+'</h2><div class="op-by">'+av+'<span><b>'+esc(a.author)+'</b><small>'+(a.role?esc(a.role)+' · ':'')+esc(fmtDate(a.date))+'</small></span></div></div>'+
+          '<div class="rdo-in">'+(a.pull?'<blockquote class="op-q">'+esc(a.pull)+'</blockquote>':'')+'<div class="rd-body">'+(a.body||[]).map(function(p){return '<p>'+esc(p)+'</p>'}).join('')+'</div>'+
+          '<div class="rdo-sig">'+av+'<span><b>'+esc(a.author)+'</b>'+(a.role?'<small>'+esc(a.role)+'</small>':'')+'</span></div>'+
+          (a.cover?'<p class="rdo-img"><a href="'+encodeURI(a.cover)+'" download>'+L('⬇️ تحميل صورة المقال للمشاركة','⬇️ Télécharger l\'image à partager')+'</a></p>':'')+
+          '<p class="rdo-dis">'+L('مقال رأي يعبّر عن وجهة نظر كاتبه ولا يلزم المكتب.','Tribune : elle n\'engage que son auteur.')+'</p></div></div>';
+        vb.scrollTop=0;if(v.showModal&&!v.open)v.showModal();else v.setAttribute('open','');return}
       vb.innerHTML='<div class="rd" dir="'+dir+'"><h2 style="margin:0 0 .3rem">'+esc(a.title)+'</h2><div class="rd-meta">'+esc(a.author)+(a.role?' · '+esc(a.role):'')+' · '+esc(fmtDate(a.date))+' · '+esc(L(c[0],c[1]))+'</div><div class="rd-body">'+(a.body||[]).map(function(p){return '<p>'+esc(p)+'</p>'}).join('')+'</div>'+(a.link?'<p><a href="'+esc(a.link)+'" target="_blank" rel="noopener">'+L('فتح الملف الأصلي','Ouvrir le fichier original')+'</a></p>':'')+'<p style="font-size:.8rem;color:#7a5566;margin-top:1.5rem">'+L('المقال يعبّر عن رأي كاتبه ولا يلزم المكتب.','Cet article n\'engage que son auteur.')+'</p></div>';
       vb.scrollTop=0;if(v.showModal&&!v.open)v.showModal();else v.setAttribute('open','')}
     chips.addEventListener('click',function(e){var b=e.target.closest('[data-c]');if(!b)return;cur=b.dataset.c;draw()});
