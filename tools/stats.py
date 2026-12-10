@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """Short GoatCounter report. Usage: GC_TOKEN=... python3 tools/stats.py [start-date YYYY-MM-DD] [end-date]
 The token is read-only (Read statistics) and is NOT stored in the repo."""
-import json, os, sys, urllib.request, datetime
+import json, os, re, sys, urllib.request, datetime
 T = os.environ['GC_TOKEN']; B = 'https://ugtmfae.goatcounter.com/api/v0'
 start = sys.argv[1] if len(sys.argv) > 1 else (datetime.date.today() - datetime.timedelta(days=7)).isoformat()
 end = sys.argv[2] if len(sys.argv) > 2 else datetime.date.today().isoformat()
 def get(p):
+    # GoatCounter reads a bare end=YYYY-MM-DD as midnight, i.e. only the first hour of that day: ask for whole days.
+    p = re.sub(r'start=(\d{4}-\d\d-\d\d)(?=&|$)', r'start=\1T00:00:00Z', p)
+    p = re.sub(r'end=(\d{4}-\d\d-\d\d)(?=&|$)', r'end=\1T23:59:59Z', p)
     r = urllib.request.Request(B + p, headers={'Authorization': 'Bearer ' + T, 'Content-Type': 'application/json'})
     return json.load(urllib.request.urlopen(r, timeout=20))
 q = f'?start={start}&end={end}'

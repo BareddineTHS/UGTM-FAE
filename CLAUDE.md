@@ -169,3 +169,4 @@ pdftoppm -jpeg -jpegopt quality=82 -scale-to-x 1200 -scale-to-y -1 "docs/X.pdf" 
 - لوحة GoatCounter: `https://ugtmfae.goatcounter.com`. التقرير يكون دائما **مختصرا جدا وسهل القراءة**: كلمات بسيطة، أرقام قليلة، بلا مصطلحات.
 - `GC_TOKEN=<token> python3 tools/stats.py [start] [end]` (التوكن يعطيه المالك، لا يُحفظ في الـ repo).
 - GoatCounter يعطي الدولة والجهة فقط، لا المدن.
+- واجهة GoatCounter API تقرأ `end=YYYY-MM-DD` كمنتصف الليل (أول ساعة فقط من ذلك اليوم). السكربتان يحوّلان التواريخ تلقائيا إلى `T00:00:00Z`…`T23:59:59Z`؛ أي طلب جديد للـ API يجب أن يمر عبر `get()` نفسها.

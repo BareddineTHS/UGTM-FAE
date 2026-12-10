@@ -4,7 +4,7 @@ Usage: GC_TOKEN=... python3 tools/stats_email.py [OUT_DIR]   (default /tmp/fae-s
 Writes OUT_DIR/email.html, OUT_DIR/weekly.png, OUT_DIR/monthly.png, OUT_DIR/subject.txt.
 In email.html the charts are referenced as cid:att0 (weekly) and cid:att1 (monthly):
 send weekly.png then monthly.png as inline attachments in that order."""
-import json, os, sys, urllib.request, datetime as dt
+import json, os, re, sys, urllib.request, datetime as dt
 from collections import defaultdict
 from PIL import Image, ImageDraw, ImageFont
 
@@ -17,6 +17,9 @@ except Exception:
 yday = dt.date.fromisoformat(os.environ['FAE_DAY']) if os.environ.get('FAE_DAY') else today - dt.timedelta(days=1)
 
 def get(p):
+    # GoatCounter reads a bare end=YYYY-MM-DD as midnight, i.e. only the first hour of that day: ask for whole days.
+    p = re.sub(r'start=(\d{4}-\d\d-\d\d)(?=&|$)', r'start=\1T00:00:00Z', p)
+    p = re.sub(r'end=(\d{4}-\d\d-\d\d)(?=&|$)', r'end=\1T23:59:59Z', p)
     r = urllib.request.Request(B + p, headers={'Authorization': 'Bearer ' + T, 'Content-Type': 'application/json'})
     return json.load(urllib.request.urlopen(r, timeout=30))
 
