@@ -87,7 +87,7 @@ print(len(posts), 'share pages:', ', '.join(p['id'] for p in posts))
 
 # ---------- ready-to-paste share texts ----------
 CHANNEL = 'https://whatsapp.com/channel/0029Vb9TmzhLNSa5LWgemf2R'
-FB_PAGE = 'https://www.facebook.com/profile.php?id=61590404788743'
+FB_PAGE = 'https://www.facebook.com/share/17mMh5FZfk/'
 SIGN = 'الجامعة الحرة للتعليم – المكتب الإقليمي بتاونات'
 MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'ماي', 'يونيو', 'يوليوز', 'غشت', 'شتنبر', 'أكتوبر', 'نونبر', 'دجنبر']
 EMOJI = {'مقال رأي': '🖋️', 'بلاغ': '📢', 'بيان': '📣', 'إخبار': '📰', 'مراسلة': '✉️', 'تقرير': '📋', 'موجز': '📝', 'نشاط': '📸', 'مقال': '✍️'}
