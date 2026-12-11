@@ -12,9 +12,12 @@ num=''.join(f'<div class="row"><span class="n">{i}</span><p>{rich(x)}</p></div>'
 SG=spec.get('sign',['عن المكتب الإقليمي','بتاونات'])
 note=f'<div class="note">{e(spec["note"])}</div>' if spec.get('note') else ''
 sub=f'<div class="sub">{e(spec["subtitle"])}</div>' if spec.get('subtitle') else ''
-seal='''<svg viewBox="0 0 200 200" class="seal"><defs><path id="c" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs>
+seal='''<svg viewBox="0 0 200 200" class="seal"><defs><path id="ct" d="M28,100 a72,72 0 1,1 144,0"/><path id="cb" d="M16,100 a84,84 0 1,0 168,0"/></defs>
 <circle cx="100" cy="100" r="94" fill="none" stroke="#B0306A" stroke-width="3"/><circle cx="100" cy="100" r="56" fill="none" stroke="#B0306A" stroke-width="2"/>
-<text direction="rtl" text-anchor="middle" font-family="Cairo" font-weight="700" font-size="15" fill="#B0306A" letter-spacing=".5"><textPath href="#c" startOffset="50%">الجامعة الحرة للتعليم ★ المكتب الإقليمي بتاونات ★</textPath></text>
+<g font-family="Cairo" font-weight="700" font-size="15" fill="#B0306A" text-anchor="middle">
+<text direction="rtl"><textPath href="#ct" startOffset="50%">الجامعة الحرة للتعليم</textPath></text>
+<text direction="rtl"><textPath href="#cb" startOffset="50%">المكتب الإقليمي بتاونات</textPath></text>
+<text x="17" y="105">★</text><text x="183" y="105">★</text></g>
 <image href="EMB" x="62" y="62" width="76" height="76" opacity=".55"/></svg>'''.replace('EMB',emb)
 doc=f'''<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>{e(spec["file"])}</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Noto+Kufi+Arabic:wght@800;900&display=block" rel="stylesheet">
