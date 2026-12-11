@@ -605,17 +605,17 @@ html[dir="ltr"] .pager .pg-b svg{transform:scaleX(-1)}
 /* ===== أخبار التعليم (#akhbar) ===== */
 .nw-band{background:var(--paper-2)}
 .nw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:1rem}
-.nw{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.1rem 1.2rem 1rem;display:flex;flex-direction:column;gap:.55rem;scroll-margin-top:110px;position:relative;overflow:hidden;border-top:4px solid var(--green)}
-.nw.nw-lead{grid-column:1/-1;border-top-color:var(--gold)}
+.nwc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.1rem 1.2rem 1rem;display:flex;flex-direction:column;gap:.55rem;scroll-margin-top:110px;position:relative;overflow:hidden;border-top:4px solid var(--green)}
+.nwc.nw-lead{grid-column:1/-1;border-top-color:var(--gold)}
 .nw-img{padding:0;border:0;background:none;cursor:pointer;margin:-1.1rem -1.2rem .3rem;display:block}.nw-img img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
 .nw-top{display:flex;align-items:center;justify-content:space-between;gap:.6rem;font-size:.8rem}
 .nw-tag{background:var(--gold-soft);color:var(--green-deep);font-weight:700;border-radius:999px;padding:.1rem .7rem}
 html[data-theme="dark"] .nw-tag{color:var(--gold)}
 .nw-d{color:var(--ink-soft)}
-.nw h3{font-family:var(--ff-ar-display);font-size:1.05rem;line-height:1.6;color:var(--green);margin:0}
-html[data-theme="dark"] .nw h3{color:var(--ink)}
-.nw.nw-lead h3{font-size:clamp(1.1rem,2.2vw,1.35rem)}
-.nw p{margin:0;color:var(--ink-soft);font-size:.92rem;line-height:1.8;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.nwc h3{font-family:var(--ff-ar-display);font-size:1.05rem;line-height:1.6;color:var(--green);margin:0}
+html[data-theme="dark"] .nwc h3{color:var(--ink)}
+.nwc.nw-lead h3{font-size:clamp(1.1rem,2.2vw,1.35rem)}
+.nwc p{margin:0;color:var(--ink-soft);font-size:.92rem;line-height:1.8;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .nw-pts{list-style:none;margin:.1rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.35rem}
 .nw-pts li{font-size:.78rem;border:1px solid var(--line);border-radius:999px;padding:.08rem .6rem;color:var(--ink)}
 .nw-pts li.nw-more{color:var(--ink-soft)}
@@ -2295,7 +2295,7 @@ dialog.srch::backdrop{background:rgb(20 5 12 / .5);backdrop-filter:blur(3px)}
     var shown=4;
     function render(){var f=fr();
       box.innerHTML=NEWS.slice(0,shown).map(function(x,i){var pts=T(x,'pts')||[];
-        return '<article class="nw'+(i===0?' nw-lead':'')+'" id="akh-'+e2(x.id)+'">'+(x.img?'<button type="button" class="nw-img" data-akh="'+e2(x.id)+'"><img loading="lazy" src="'+e2(x.img)+'" alt=""></button>':'')
+        return '<article class="nwc'+(i===0?' nw-lead':'')+'" id="akh-'+e2(x.id)+'">'+(x.img?'<button type="button" class="nw-img" data-akh="'+e2(x.id)+'"><img loading="lazy" src="'+e2(x.img)+'" alt=""></button>':'')
           +'<div class="nw-top"><span class="nw-tag">'+e2(x.tag[f?1:0])+'</span><span class="nw-d">'+fd(x.d)+'</span></div>'
           +'<h3>'+e2(f?x.fr:x.ar)+'</h3><p>'+e2(f?x.sfr:x.sar)+'</p>'
           +(pts.length?'<ul class="nw-pts">'+pts.slice(0,i===0?4:3).map(function(p){return '<li>'+e2(p[0])+'</li>'}).join('')+(pts.length>(i===0?4:3)?'<li class="nw-more">+'+(pts.length-(i===0?4:3))+'</li>':'')+'</ul>':'')
