@@ -1065,7 +1065,9 @@ dialog.srch::backdrop{background:rgb(20 5 12 / .5);backdrop-filter:blur(3px)}
 .srch-hit{outline:3px solid var(--gold);outline-offset:4px;border-radius:12px;transition:outline-color 1.5s}
 @media (max-width:640px){dialog.srch{width:100vw;height:100%;max-height:100%;margin:0;border-radius:0}.srch-top{padding-top:calc(.8rem + env(safe-area-inset-top,0px))}}
 </style>
-<script data-goatcounter="https://ugtmfae.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<!-- GoatCounter is added only after the page has finished loading (2026-12-11): an async script still holds Chrome's reload spinner until it arrives
+     (Brave blocks it, which is why Brave felt faster). Visits are still counted: count.js counts as soon as it runs. -->
+<script>window.addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://ugtmfae.goatcounter.com/count');document.head.appendChild(s)},300)})</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -2929,7 +2931,10 @@ try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch(e
   function paint(){var ar=document.documentElement.lang!=='fr';
     document.querySelectorAll('.vw[data-views]').forEach(function(b){var n=cnt[b.dataset.views];
       if(!n){b.hidden=true;return}b.hidden=false;b.title=ar?'عدد المشاهدات':'Nombre de vues';b.innerHTML=EYE+'<span>'+word(n,ar)+'</span>'})}
-  function load(id){if(asked[id])return;asked[id]=1;
+  /* the ~20 view-count requests wait until the page has loaded (they used to start during loading and slowed Chrome's refresh) */
+  var gcReady=document.readyState==='complete',gcQ=[];
+  if(!gcReady)window.addEventListener('load',function(){setTimeout(function(){gcReady=true;gcQ.splice(0).forEach(function(f){f()})},1200)});
+  function load(id){if(asked[id])return;if(!gcReady){gcQ.push(function(){load(id)});return}asked[id]=1;
     fetch(GC+encodeURIComponent('مشاهدة/'+id)+'.json').then(function(r){return r.ok?r.json():{count:'0'}}).then(function(j){
       var n=parseInt(String(j.count||'0').replace(/\D/g,''),10)||0;if(fresh[id])n++;else if(seen[id]&&n<1)n=1;cnt[id]=n;paint()}).catch(function(){})}
   function decorate(){document.querySelectorAll(SEL).forEach(function(a){if(a.querySelector('.vw'))return;var id=pid(a);
