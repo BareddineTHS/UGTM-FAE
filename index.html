@@ -602,6 +602,28 @@ html[dir="ltr"] .pager .pg-b svg{transform:scaleX(-1)}
 @media (max-width:960px){.docs,.schools{grid-template-columns:1fr 1fr}}
 @media (max-width:760px){.g-tools{grid-template-columns:1fr 1fr}.g-tools .arc-search{grid-column:1/-1}}
 @media (max-width:640px){.docs,.schools{grid-template-columns:1fr}}
+/* ===== أخبار التعليم (#akhbar) ===== */
+.nw-band{background:var(--paper-2)}
+.nw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:1rem}
+.nw{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.1rem 1.2rem 1rem;display:flex;flex-direction:column;gap:.55rem;scroll-margin-top:110px;position:relative;overflow:hidden;border-top:4px solid var(--green)}
+.nw.nw-lead{grid-column:1/-1;border-top-color:var(--gold)}
+.nw-img{padding:0;border:0;background:none;cursor:pointer;margin:-1.1rem -1.2rem .3rem;display:block}.nw-img img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.nw-top{display:flex;align-items:center;justify-content:space-between;gap:.6rem;font-size:.8rem}
+.nw-tag{background:var(--gold-soft);color:var(--green-deep);font-weight:700;border-radius:999px;padding:.1rem .7rem}
+html[data-theme="dark"] .nw-tag{color:var(--gold)}
+.nw-d{color:var(--ink-soft)}
+.nw h3{font-family:var(--ff-ar-display);font-size:1.05rem;line-height:1.6;color:var(--green);margin:0}
+html[data-theme="dark"] .nw h3{color:var(--ink)}
+.nw.nw-lead h3{font-size:clamp(1.1rem,2.2vw,1.35rem)}
+.nw p{margin:0;color:var(--ink-soft);font-size:.92rem;line-height:1.8;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.nw-pts{list-style:none;margin:.1rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.35rem}
+.nw-pts li{font-size:.78rem;border:1px solid var(--line);border-radius:999px;padding:.08rem .6rem;color:var(--ink)}
+.nw-pts li.nw-more{color:var(--ink-soft)}
+.nw-f{margin-top:auto;padding-top:.4rem;display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+.nw-more-w{text-align:center;margin-top:1.2rem}.nw-more-w .btn[hidden]{display:none}
+.rd.nw-rd .nw-end{margin-top:.8rem;font-weight:600;color:#540A2F}
+.rd.nw-rd .nw-src{margin:.6rem 0 0;font-size:.8rem}
+.rd.nw-rd .nw-cap{font-size:.85rem;color:#7a5a68;text-align:center}
 /* ===== document viewer ===== */
 .viewer{border:0;padding:0;width:min(920px,100vw);height:min(92vh,100%);max-width:100vw;max-height:100vh;border-radius:18px;background:var(--paper-2);color:var(--ink);overflow:hidden}
 .viewer[open]{display:flex;flex-direction:column}
@@ -616,6 +638,11 @@ html:has(dialog[open]){overflow:hidden}
 dialog{overscroll-behavior:contain}
 /* pinch-zoomed (html.pz, set from visualViewport): let one-finger drags reach the zoomed page in every direction; contain blocks the sideways pan */
 html.pz dialog,html.pz .v-body,html.pz .srch-out{overscroll-behavior:auto}
+/* in-viewer zoom (2026-12-11): the browser's own pinch is kept off the document body, the script zooms the pages instead (CSS zoom = real layout, so one-finger scroll works both ways) */
+html.vzok .v-body{touch-action:pan-x pan-y}
+.v-body>*{zoom:var(--vz,1)}
+.v-body.zm{align-items:flex-start;direction:ltr}
+.v-body.zm>*{flex:none}
 .v-body canvas{width:100%;max-width:820px;height:auto;background:#fff;box-shadow:0 6px 20px -10px rgb(0 0 0 / .35);border-radius:4px}
 .v-body iframe{width:100%;height:100%;border:0;background:#fff;border-radius:6px}
 .v-load{margin:auto;color:var(--ink-soft)}
@@ -1082,6 +1109,7 @@ dialog.srch::backdrop{background:rgb(20 5 12 / .5);backdrop-filter:blur(3px)}
       <li><a href="#about"><span class="ar">من نحن</span><span class="fr">Qui sommes-nous</span></a></li>
       <li><a href="#news"><span class="ar">الأنشطة</span><span class="fr">Activités</span></a></li>
       <li><a href="#statements"><span class="ar">البلاغات</span><span class="fr">Communiqués</span></a></li>
+      <li><a href="#akhbar"><span class="ar">أخبار التعليم</span><span class="fr">Actualités</span></a></li>
       <li><a href="#guide"><span class="ar">دليل الأستاذ</span><span class="fr">Guide</span></a></li>
       <li><a href="#voices"><span class="ar">صوت المنخرطين</span><span class="fr">Voix des adhérents</span></a></li>
       <li><a href="#services" data-tab="tabJoin" data-slug="adhesion"><span class="ar">الانخراط والشكايات</span><span class="fr">Adhésion & réclamations</span></a></li>
@@ -1278,6 +1306,17 @@ dialog.srch::backdrop{background:rgb(20 5 12 / .5);backdrop-filter:blur(3px)}
           <a class="btn btn-ink btn-sm" data-link="channel" href="https://whatsapp.com/channel/0029Vb9TmzhLNSa5LWgemf2R" target="_blank" rel="noopener"><span class="ar">تابع قناتنا ليصلك أول ربورتاج</span><span class="fr">Suivez notre chaîne pour le premier reportage</span></a>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="nw-band" id="akhbar">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><div class="eyebrow"><span class="ar">مستجدات القطاع</span><span class="fr">L’actualité du secteur</span></div><h2><span class="ar">أخبار التعليم</span><span class="fr">Actualités de l’éducation</span></h2></div>
+        <p><span class="ar">أبرز ما يهم نساء ورجال التعليم: الأجور والترقيات، التغطية الصحية والأعمال الاجتماعية، المناهج والمباريات، وكل جديد في القطاع، بصياغة المكتب الإقليمي.</span><span class="fr">L’essentiel pour les enseignantes et enseignants : salaires et promotions, couverture santé et œuvres sociales, programmes et concours, et toute l’actualité du secteur, rédigé par le bureau provincial.</span></p>
+      </div>
+      <div class="nw-grid" id="nwGrid"></div>
+      <div class="nw-more-w"><button type="button" class="btn btn-ink btn-sm" id="nwMore" hidden><span class="ar">أخبار أخرى</span><span class="fr">Plus d’actualités</span></button></div>
     </div>
   </section>
 
@@ -2193,6 +2232,90 @@ dialog.srch::backdrop{background:rgb(20 5 12 / .5);backdrop-filter:blur(3px)}
     document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',render)});
     render();setTimeout(fromHash,30);window.addEventListener('hashchange',fromHash);
   })();
+  /* ===== أخبار التعليم (NEWS, section #akhbar) — 2026-12-11, طلب المستخدم =====
+     Trending news for teachers and the sector (health cover, pay, curriculum, incidents...). Newest first.
+     Rules: news taken from other sources is reworded fully in our own words (never copied), typo-checked, and published ONLY after the user's yes.
+     {id:'n<MMDD><letter>', d:'YYYY-MM-DD', tag:['وسم','Tag'], ar:'العنوان', fr:'Titre', sar:'فقرة تمهيدية', sfr:'Chapeau',
+      pts:[['عنوان النقطة','النص'],...], ptsFr:[[...]], end:'سطر ختامي اختياري', endFr:'', src:['المصدر','Source'],
+      img:'assets/news/<اسم عربي>.jpg' (اختياري، مع cap:['تعليق','Légende'])}
+     Link: #akh-<id> · share page s/akh-<id>.html (tools/make-share-pages.py). */
+  var NEWS=[
+    {id:'n1211a',d:'2026-12-11',tag:['التغطية الصحية','Couverture santé'],
+     ar:'انتقال تدبير التأمين الإجباري عن المرض للموظفين من CNOPS إلى CNSS ابتداءً من فاتح فبراير 2027',
+     fr:'L’AMO des fonctionnaires passe de la CNOPS à la CNSS à partir du 1er février 2027',
+     sar:'ينتقل تدبير التأمين الإجباري الأساسي عن المرض الخاص بموظفي القطاع العام من الصندوق الوطني لمنظمات الاحتياط الاجتماعي (CNOPS) إلى الصندوق الوطني للضمان الاجتماعي (CNSS) ابتداءً من فاتح فبراير 2027، تطبيقًا للقانون رقم 54.23 المنشور بالجريدة الرسمية عدد 7478 بتاريخ 29 يناير 2026.',
+     sfr:'La gestion de l’assurance maladie obligatoire de base des agents publics passe de la CNOPS à la CNSS à partir du 1er février 2027, en application de la loi n° 54.23 publiée au Bulletin officiel n° 7478 du 29 janvier 2026.',
+     pts:[
+      ['المعنيون','موظفو القطاع العام والمتقاعدون وذوو حقوقهم، أي حوالي 4 ملايين مستفيد.'],
+      ['الحقوق','تبقى الحقوق والتعويضات المكتسبة محفوظة، وتستمر التغطية الصحية وفق المقتضيات القانونية.'],
+      ['الملفات','تُنقل قاعدة المعطيات وملفات المرض إلكترونيًا وتلقائيًا إلى CNSS، دون إجراءات معقدة على الموظفين والمتقاعدين. يكفي تحيين المعطيات الإدارية عند الحاجة، كتسجيل الأبناء أو تغيير المعلومات.'],
+      ['الملفات الجارية','كل ملف أُودع لدى CNOPS قبل تاريخ الانتقال يُعالَج خلال الفترة الانتقالية دون تأخير في صرف التعويضات.'],
+      ['سن الأبناء','يرتفع إلى 30 سنة للأبناء غير المتزوجين الذين يتابعون دراستهم العليا أو تكوينًا مهنيًا، وفق الشروط القانونية، وتستمر تغطية الأبناء في وضعية إعاقة دون تحديد للسن.'],
+      ['التعاضديات','تبقى قائمة وتواصل تدبير التغطية التكميلية، وتستمر الاقتطاعات لفائدتها، على أن تُبرم اتفاقيات جديدة مع CNSS لتنسيق الخدمات، ومنها MGPAP وOMFAM.'],
+      ['نسب التعويض','يحافظ القانون على سلة العلاجات ونظام التعويض الخاص بالقطاع العام، وتُحدَّد تفاصيل النسب والتعريفات بنصوص تنظيمية واتفاقيات لاحقة.'],
+      ['مستخدمو CNOPS','يُنقَلون جميعًا إلى CNSS، رسميين ومتدربين ومتقاعدين، مع الحفاظ على حقوقهم ومكتسباتهم وأنظمة تقاعدهم.']],
+     ptsFr:[
+      ['Personnes concernées','Agents publics, retraités et leurs ayants droit : environ 4 millions de bénéficiaires.'],
+      ['Droits','Les droits et remboursements acquis sont maintenus et la couverture continue selon la loi.'],
+      ['Dossiers','La base de données et les dossiers maladie sont transférés automatiquement à la CNSS, sans démarche compliquée. Il suffit de mettre à jour ses informations administratives si besoin (enfants, changements).'],
+      ['Dossiers en cours','Tout dossier déposé à la CNOPS avant le transfert est traité pendant la période transitoire, sans retard de remboursement.'],
+      ['Âge des enfants','Relevé à 30 ans pour les enfants non mariés poursuivant des études supérieures ou une formation professionnelle, selon les conditions légales ; les enfants en situation de handicap restent couverts sans limite d’âge.'],
+      ['Mutuelles','Elles restent en place et continuent de gérer la couverture complémentaire, avec maintien des cotisations ; de nouvelles conventions seront signées avec la CNSS (dont MGPAP et OMFAM).'],
+      ['Taux de remboursement','La loi maintient le panier de soins et le régime de remboursement du secteur public ; taux et tarifs seront fixés par des textes réglementaires et des conventions.'],
+      ['Personnel de la CNOPS','Transféré en totalité à la CNSS (titulaires, stagiaires, retraités), avec maintien de leurs droits et régimes de retraite.']],
+     end:'للتفاصيل، يُرجى الرجوع إلى نص القانون 54.23 والنصوص التنظيمية الرسمية.',endFr:'Pour le détail, se référer au texte de la loi 54.23 et aux textes réglementaires officiels.',
+     src:['القانون رقم 54.23 (الجريدة الرسمية عدد 7478)','Loi n° 54.23 (BO n° 7478)']},
+    {id:'n1211b',d:'2026-12-11',tag:['الأعمال الاجتماعية','Œuvres sociales'],
+     ar:'وفا للتأمين تخلف سانلام في تدبير التغطية الصحية التكميلية لمنخرطي مؤسسة محمد السادس ابتداءً من فاتح يناير 2027',
+     fr:'Wafa Assurance remplace Sanlam pour la couverture complémentaire des adhérents de la Fondation Mohammed VI dès le 1er janvier 2027',
+     sar:'أعلنت مؤسسة محمد السادس للنهوض بالأعمال الاجتماعية للتربية والتكوين أن شركة وفا للتأمين (Wafa Assurance) ستتولى تدبير خدمة التغطية الصحية التكميلية (AMC+) لفائدة منخرطيها ابتداءً من فاتح يناير 2027، بدل شركة سانلام (Sanlam).',
+     sfr:'La Fondation Mohammed VI de promotion des œuvres sociales de l’éducation-formation annonce que Wafa Assurance gérera la couverture médicale complémentaire (AMC+) de ses adhérents à partir du 1er janvier 2027, à la place de Sanlam.',
+     pts:[
+      ['التعويضات والخدمات','حسب بلاغ المؤسسة، لا يترتب عن تغيير الشركة أي تغيير في التعويضات والخدمات الصحية.'],
+      ['المطلوب من المنخرطين','تحيين معطياتهم لدى الشركة الجديدة، وفق الكيفية التي ستعلن عنها المؤسسة لاحقًا.'],
+      ['المعنيون','كل منخرطي المؤسسة، ومنهم، إلى جانب نساء ورجال التعليم بالقطاع العمومي، فئات أخرى مؤهلة للانخراط، كالعاملين بمؤسسات التعليم الخصوصي وفق شروط الانخراط.']],
+     ptsFr:[
+      ['Remboursements et services','Selon le communiqué de la Fondation, le changement d’assureur ne modifie ni les remboursements ni les prestations.'],
+      ['Ce que doivent faire les adhérents','Mettre à jour leurs informations auprès du nouvel assureur, selon les modalités que la Fondation annoncera.'],
+      ['Personnes concernées','Tous les adhérents de la Fondation, y compris, outre les enseignants du public, d’autres catégories éligibles comme les personnels de l’enseignement privé, selon les conditions d’adhésion.']],
+     end:'في انتظار إعلان المؤسسة عن تفاصيل تحيين المعطيات.',endFr:'Les modalités de mise à jour seront annoncées par la Fondation.',
+     src:['بلاغ مؤسسة محمد السادس للنهوض بالأعمال الاجتماعية للتربية والتكوين','Communiqué de la Fondation Mohammed VI']}
+  ];
+  window.FAE_NEWS=NEWS;
+  (function(){
+    var box=document.getElementById('nwGrid'),sec=document.getElementById('akhbar');if(!box||!sec)return;
+    if(!NEWS.length){sec.hidden=true;return}
+    function e2(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+    function fd(d){var p=(d||'').split('-');return p.length===3?p[2]+'.'+p[1]+'.'+p[0]:''}
+    function fr(){return root.lang==='fr'}
+    function T(x,k){return fr()&&x[k+'Fr']!=null?x[k+'Fr']:x[k]}
+    function byN(id){return NEWS.filter(function(x){return x.id===id})[0]}
+    var shown=4;
+    function render(){var f=fr();
+      box.innerHTML=NEWS.slice(0,shown).map(function(x,i){var pts=T(x,'pts')||[];
+        return '<article class="nw'+(i===0?' nw-lead':'')+'" id="akh-'+e2(x.id)+'">'+(x.img?'<button type="button" class="nw-img" data-akh="'+e2(x.id)+'"><img loading="lazy" src="'+e2(x.img)+'" alt=""></button>':'')
+          +'<div class="nw-top"><span class="nw-tag">'+e2(x.tag[f?1:0])+'</span><span class="nw-d">'+fd(x.d)+'</span></div>'
+          +'<h3>'+e2(f?x.fr:x.ar)+'</h3><p>'+e2(f?x.sfr:x.sar)+'</p>'
+          +(pts.length?'<ul class="nw-pts">'+pts.slice(0,i===0?4:3).map(function(p){return '<li>'+e2(p[0])+'</li>'}).join('')+(pts.length>(i===0?4:3)?'<li class="nw-more">+'+(pts.length-(i===0?4:3))+'</li>':'')+'</ul>':'')
+          +'<div class="act nw-f"><button type="button" class="btn btn-ink btn-sm" data-akh="'+e2(x.id)+'">'+(f?'Lire l’info':'اقرأ الخبر كاملا')+'</button>'
+          +window.SHARE_HTML(x.id).replace(/data-doc="[^"]*"/g,'data-share="akh-'+e2(x.id)+'" data-title="'+e2(f?x.fr:x.ar)+'"')+'</div></article>'}).join('');
+      var mb=document.getElementById('nwMore');if(mb)mb.hidden=NEWS.length<=shown}
+    function openN(x){++vToken;var f=fr();vTitle.textContent=f?x.fr:x.ar;vDl.hidden=true;
+      var em=(document.querySelector('.brand img')||{}).src||'',pts=T(x,'pts')||[];
+      vBody.innerHTML='<article class="rd nw-rd" dir="'+(f?'ltr':'rtl')+'" lang="'+(f?'fr':'ar')+'"><div class="rd-org">'+(em?'<img src="'+em+'" alt="">':'')+(f?'FAE · Taounate':'الجامعة الحرة للتعليم · تاونات')+'</div>'
+        +'<span class="rd-pl">'+(f?'Actualités de l’éducation':'أخبار التعليم')+' · '+e2(x.tag[f?1:0])+' · '+fd(x.d)+'</span><h4>'+e2(f?x.fr:x.ar)+'</h4>'
+        +(x.img?'<img class="rd-cover" src="'+e2(x.img)+'" alt="">'+(x.cap?'<p class="nw-cap">'+e2(x.cap[f?1:0])+'</p>':''):'')
+        +'<p>'+e2(f?x.sfr:x.sar)+'</p>'+(pts.length?'<ol>'+pts.map(function(p,i){return '<li><b>'+(i+1)+'</b><div><h5>'+e2(p[0])+'</h5><p>'+e2(p[1])+'</p></div></li>'}).join('')+'</ol>':'')
+        +(T(x,'end')?'<p class="nw-end">'+e2(T(x,'end'))+'</p>':'')+(x.src?'<p class="rd-note nw-src">'+(f?'Source : ':'المصدر: ')+e2(x.src[f?1:0])+(f?' (reformulé par la FAE Taounate)':' (بتصرف من المكتب الإقليمي)')+'</p>':'')+'</article>';
+      vBody.scrollTop=0;if(viewer.showModal&&!viewer.open)viewer.showModal();else viewer.setAttribute('open','');vTop();
+      if(window.faeEv)faeEv('قراءة خبر/'+x.id)}
+    document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-akh]');if(!b)return;var x=byN(b.dataset.akh);if(x){e.preventDefault();openN(x)}});
+    var mb=document.getElementById('nwMore');if(mb)mb.addEventListener('click',function(){shown+=6;render()});
+    function fromHash(){var h=location.hash.slice(1);if(h.indexOf('akh-')!==0)return;var x=byN(h.slice(4));if(!x)return;
+      setTimeout(function(){var el=document.getElementById(h);if(!el&&NEWS.indexOf(x)>=shown){shown=NEWS.indexOf(x)+1;render();el=document.getElementById(h)}if(el)el.scrollIntoView({block:'start'});openN(x)},80)}
+    document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setTimeout(render,0)})});
+    render();setTimeout(fromHash,40);window.addEventListener('hashchange',fromHash);
+  })();
   /* ===== ألبومات الأنشطة: لإضافة نشاط جديد أضف عنصرا هنا + بطاقة في #newsGrid (data-gal="المعرّف") ===== */
   /* activity report images (designed infographic) */
   document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-repimg]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();++vToken;vTitle.textContent=b.dataset.reptitle;vDl.hidden=false;var dlf=b.dataset.reppdf||b.dataset.repimg;vDl.href=dlf;vDl.setAttribute('download',dlf.split('/').pop());vBody.innerHTML='<img class="v-img" src="'+b.dataset.repimg+'" alt="'+esc(b.dataset.reptitle)+'">';vBody.scrollTop=0;if(viewer.showModal&&!viewer.open)viewer.showModal();else viewer.setAttribute('open','');vTop()},true);
@@ -2206,6 +2329,47 @@ dialog.srch::backdrop{background:rgb(20 5 12 / .5);backdrop-filter:blur(3px)}
     vBody.innerHTML='<div class="gal-grid">'+h+'</div>';vBody.scrollTop=0;if(viewer.showModal&&!viewer.open)viewer.showModal();else viewer.setAttribute('open','');vTop()});
   function closeDoc(){vToken++;if(viewer.close)viewer.close();else viewer.removeAttribute('open')}
   document.getElementById('vClose').addEventListener('click',closeDoc);
+  /* ===== Pinch-zoom inside the viewer (طلب المستخدم 2026-12-11): two fingers zoom the document itself, not the whole page/tab.
+     The zoom is CSS zoom on the viewer's children (--vz), so the zoomed pages scroll natively in every direction with one finger.
+     Double tap toggles 1x / 2.5x; Ctrl + wheel (computer) zooms too. Reset whenever the viewer closes or shows other content. */
+  (function(){
+    if(!(window.CSS&&CSS.supports&&CSS.supports('zoom','2')))return;
+    root.classList.add('vzok');
+    var z=1,MIN=1,MAX=5,pinch=null,raf=0,lastTap=0,tx=0,ty=0;
+    function apply(nz,cx,cy){ /* cx,cy = point in vBody's client box that should stay under the fingers */
+      nz=Math.max(MIN,Math.min(MAX,nz));if(Math.abs(nz-z)<.001)return;
+      var r=vBody.getBoundingClientRect();cx=cx==null?r.width/2:cx;cy=cy==null?r.height/2:cy;
+      var px=(vBody.scrollLeft+cx)/z,py=(vBody.scrollTop+cy)/z;
+      z=nz;vBody.style.setProperty('--vz',String(z));vBody.classList.toggle('zm',z>1.001);
+      vBody.scrollLeft=px*z-cx;vBody.scrollTop=py*z-cy}
+    function reset(){z=1;pinch=null;vBody.style.removeProperty('--vz');vBody.classList.remove('zm');vBody.scrollLeft=0}
+    function d2(t){var a=t[0],b=t[1];return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)}
+    function mid(t){var r=vBody.getBoundingClientRect();return{x:(t[0].clientX+t[1].clientX)/2-r.left,y:(t[0].clientY+t[1].clientY)/2-r.top}}
+    vBody.addEventListener('touchstart',function(e){
+      if(e.touches.length===2){pinch={d:d2(e.touches),z:z};e.preventDefault();return}
+      if(e.touches.length===1){tx=e.touches[0].clientX;ty=e.touches[0].clientY}
+    },{passive:false});
+    vBody.addEventListener('touchmove',function(e){
+      if(!pinch||e.touches.length!==2)return;e.preventDefault();
+      var t=e.touches,nz=pinch.z*d2(t)/pinch.d,m=mid(t);
+      if(raf)cancelAnimationFrame(raf);raf=requestAnimationFrame(function(){raf=0;apply(nz,m.x,m.y)});
+    },{passive:false});
+    vBody.addEventListener('touchend',function(e){
+      if(pinch){if(e.touches.length<2)pinch=null;lastTap=0;return}
+      if(e.touches.length||e.changedTouches.length!==1)return;
+      var c=e.changedTouches[0];if(Math.hypot(c.clientX-tx,c.clientY-ty)>12){lastTap=0;return}
+      var now=Date.now();
+      if(now-lastTap<300){lastTap=0;e.preventDefault();var r=vBody.getBoundingClientRect();apply(z>1.05?1:2.5,c.clientX-r.left,c.clientY-r.top)}
+      else lastTap=now;
+    },{passive:false});
+    /* iOS Safari: its own page pinch fires gesture events; keep it inside the viewer */
+    ['gesturestart','gesturechange'].forEach(function(n){vBody.addEventListener(n,function(e){e.preventDefault()},{passive:false})});
+    vBody.addEventListener('wheel',function(e){
+      if(!e.ctrlKey)return;e.preventDefault();var r=vBody.getBoundingClientRect();
+      apply(z*Math.exp(-e.deltaY/300),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+    viewer.addEventListener('close',reset);
+    new MutationObserver(reset).observe(vBody,{childList:true});
+  })();
   viewer.addEventListener('click',function(e){if(e.target===viewer)closeDoc()});
   document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-preview]');if(b){e.preventDefault();openDoc(b.dataset.preview,b.dataset.title,b.dataset.fname)}});
 
@@ -2659,6 +2823,7 @@ try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch(e
     [].slice.call(document.querySelectorAll('#news article.card')).forEach(function(a){var h=a.querySelector('h3'),p=a.querySelector('p');
       I.push({c:'act',ar:txt(h&&h.querySelector('.ar'))||txt(h),fr:txt(h&&h.querySelector('.fr'))||txt(h),sar:txt(p&&p.querySelector('.ar')).slice(0,110),sfr:txt(p&&p.querySelector('.fr')).slice(0,110),k:txt(a),go:function(){jump(a)}})});
     (X.NOTES||[]).forEach(function(n){I.push({c:'act',ar:n.ar,fr:n.fr,sar:'تهاني وتعازي',sfr:'Félicitations et condoléances',k:n.ar+' '+n.fr+' تهنئة تعزية',go:function(){jump(document.getElementById('ntRow'))}})});
+    (window.FAE_NEWS||[]).forEach(function(n){I.push({c:'stm',ar:n.ar,fr:n.fr,sar:'أخبار التعليم · '+n.d.split('-').reverse().join('/'),sfr:'Actualités · '+n.d.split('-').reverse().join('/'),k:[n.ar,n.fr,n.sar,n.sfr,n.tag.join(' '),(n.pts||[]).map(function(p){return p.join(' ')}).join(' ')].join(' '),go:function(){var el=document.getElementById('akh-'+n.id);jump(el||document.getElementById('akhbar'));var r=el&&el.querySelector('[data-akh]');if(r)setTimeout(function(){r.click()},450)}})});
     (window.FAE_ARTICLES||[]).forEach(function(a){I.push({c:'art',ar:a.title,fr:a.title,sar:a.author||'',sfr:a.author||'',k:[a.title,a.author,a.role,a.excerpt,(a.body||[]).join(' ')].join(' '),go:function(){var el=document.getElementById('article-'+a.id);jump(el);var r=el&&el.querySelector('[data-read]');if(r)setTimeout(function(){r.click()},450)}})});
     /* site sections and services */
     var S=function(c,ar,fr,sar,sfr,kw,fn){I.push({c:c,ar:ar,fr:fr,sar:sar,sfr:sfr,k:ar+' '+fr+' '+kw,go:fn,sec:1})};
@@ -2753,7 +2918,7 @@ try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch(e
 
   /* Live view counts on every post: a view = opening/clicking a post, or arriving on the site from its share link (s/<id>.html → ?from=s-<id>) or a #doc-/#act-/#article- link, even if the visitor never opens the post
      (once per post per visit), stored as event "مشاهدة/<id>" and read back from GoatCounter's public counter. */
-  var GC='https://ugtmfae.goatcounter.com/counter/',SEL='article[id^="doc-"],article[id^="act-"],article[id^="article-"]',cnt={},asked={};
+  var GC='https://ugtmfae.goatcounter.com/counter/',SEL='article[id^="doc-"],article[id^="act-"],article[id^="article-"],article[id^="akh-"]',cnt={},asked={};
   var fresh={};/* views sent from this page load: GoatCounter stores hits a few seconds late, so add them to the count it returns */
   var seen={};try{seen=JSON.parse(sessionStorage.getItem('fae-seen')||'{}')}catch(e){}
   function pid(el){return el.id.replace(/^doc-/,'')}
@@ -2779,11 +2944,12 @@ try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch(e
     var box=t.closest(SEL);if(box)return view(pid(box));
     if(t.dataset.gal)return view('act-'+t.dataset.gal);
     if(t.dataset.read)return view('article-'+t.dataset.read);
+    if(t.dataset.akh)return view('akh-'+t.dataset.akh);
     if(t.dataset.repimg){var c=document.querySelector('article[id^="act-"] [data-repimg="'+t.dataset.repimg.replace(/"/g,'\\"')+'"]');if(c)return view(pid(c.closest(SEL)))}
     if(t.dataset.arcfile&&window.FAE_DOCS){var d=FAE_DOCS.filter(function(x){return x.file===t.dataset.arcfile})[0];if(d)return view(d.id)}
   },true);
   if(from)view(from.replace(/^s-/,'').replace(/^doc-/,''));
-  else{var h=location.hash.match(/^#(doc-|act-|article-)(.+)$/);if(h)view(h[1]==='doc-'?h[2]:h[1]+h[2])}
+  else{var h=location.hash.match(/^#(doc-|act-|article-|akh-)(.+)$/);if(h)view(h[1]==='doc-'?h[2]:h[1]+h[2])}
 })();
 </script>
 <script>/* pinch-zoom flag for the CSS rule html.pz (viewer pages can be dragged sideways once zoomed) */

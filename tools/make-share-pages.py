@@ -51,6 +51,10 @@ for a in js_array('ARTICLES'):
                       date=a.get('date', ''), group='article', author=a.get('author', ''), role=a.get('role', ''),
                       pull=a.get('pull', '')))
 
+for n in js_array('NEWS'):  # أخبار التعليم (#akhbar)
+    posts.append(dict(id='akh-' + n['id'], hash='akh-' + n['id'], title=n.get('ar', ''), desc=n.get('sar', ''),
+                      img=n.get('img'), kind='خبر', date=n.get('d', ''), group='news'))
+
 os.makedirs(os.path.join(ROOT, 's', 'img'), exist_ok=True)
 def thumb(path, pid):
     """1200x630 JPEG under ~200 KB with an ASCII name (WhatsApp is picky)."""
@@ -90,8 +94,8 @@ CHANNEL = 'https://whatsapp.com/channel/0029Vb9TmzhLNSa5LWgemf2R'
 FB_PAGE = 'https://www.facebook.com/share/17mMh5FZfk/'
 SIGN = 'الجامعة الحرة للتعليم – المكتب الإقليمي بتاونات'
 MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'ماي', 'يونيو', 'يوليوز', 'غشت', 'شتنبر', 'أكتوبر', 'نونبر', 'دجنبر']
-EMOJI = {'مقال رأي': '🖋️', 'بلاغ': '📢', 'بيان': '📣', 'إخبار': '📰', 'مراسلة': '✉️', 'تقرير': '📋', 'موجز': '📝', 'نشاط': '📸', 'مقال': '✍️'}
-TAGS = {'doc': '#بلاغات', 'act': '#أنشطة_المكتب', 'article': '#مقالات'}
+EMOJI = {'مقال رأي': '🖋️', 'بلاغ': '📢', 'بيان': '📣', 'إخبار': '📰', 'مراسلة': '✉️', 'تقرير': '📋', 'موجز': '📝', 'نشاط': '📸', 'مقال': '✍️', 'خبر': '📰'}
+TAGS = {'doc': '#بلاغات', 'act': '#أنشطة_المكتب', 'article': '#مقالات', 'news': '#أخبار_التعليم'}
 def ar_date(d):
     m = re.match(r'(\d{4})-(\d{2})-(\d{2})', d or '')
     return f'{m.group(3)} {MONTHS[int(m.group(2)) - 1]} {m.group(1)}' if m else ''
@@ -103,6 +107,7 @@ def texts(p):
         by = '✍️ بقلم: ' + p['author'] + ('، ' + p['role'] if p.get('role') else '')
     if p['group'] == 'doc':     more_wa, more_fb = f'📄 النص الكامل لل{k} (PDF) على موقعنا:', f'📄 النص الكامل لل{k} على موقع المكتب الإقليمي:'
     elif p['group'] == 'act':   more_wa, more_fb = '📸 الصور والتقرير الكامل على موقعنا:', '📸 الصور والتقرير الكامل على موقع المكتب الإقليمي:'
+    elif p['group'] == 'news':  more_wa, more_fb = '📰 الخبر كاملا على موقعنا:', '📰 الخبر كاملا على موقع المكتب الإقليمي:'
     else:                       more_wa, more_fb = '📖 اقرأ المقال كاملا على موقعنا:', '📖 اقرأ المقال كاملا على موقع المكتب الإقليمي:'
     head = p['title'] if p['title'].startswith(k + ' ') else f'{k} | {p["title"]}'  # no "بلاغ | بلاغ حول ..."
     wa = [f'{em} *{head}*'] + ([f'🗓️ {date}'] if date else []) + ([by] if by else []) + \
