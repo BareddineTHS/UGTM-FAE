@@ -631,6 +631,7 @@ html[dir="ltr"] .pager .pg-b svg{transform:scaleX(-1)}
 .sld{display:flex;flex-direction:column;gap:.7rem;align-items:center;width:100%;max-width:100%;min-width:0}
 .sld-st{position:relative;width:100%;min-width:0;display:flex;justify-content:center}
 .sld-img{width:auto!important;max-width:100%;max-height:calc(100vh - 260px);min-height:200px;object-fit:contain;margin:0 auto;border-radius:8px;box-shadow:0 6px 20px rgb(0 0 0 / .18);background:#fff}
+.v-body .v-img.sld-img{max-width:100%} /* .v-body .v-img (max-width:900px) was beating .sld-img's max-width: the full page overflowed and got cut on phones (2026-12-12) */
 .sld-img{transition:opacity .22s ease,transform .22s ease}.sld-img.sld-out{opacity:0;transform:scale(.97)}
 .sld-nv{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:2px solid #E2A72B;background:rgb(84 10 47 / .88);color:#fff;font-size:1.8rem;line-height:1;cursor:pointer;display:grid;place-items:center;padding-bottom:4px;box-shadow:0 4px 14px rgb(0 0 0 / .3);z-index:2}
 .sld-p{right:6px}.sld-n{left:6px}
@@ -717,6 +718,7 @@ html.pz dialog,html.pz .v-body,html.pz .srch-out,html.pz .sld-th,html.pz .rq-bd,
 html.vzok .v-body{touch-action:pan-x pan-y;padding-bottom:calc(1rem + 62px)}
 .v-body>*{zoom:var(--vz,1)}
 .v-body.zm{align-items:flex-start;direction:ltr}
+.v-body.zm>*{width:var(--w0,auto)!important;max-width:none!important;flex-shrink:0}
 /* zoom buttons (2026-12-11, طلب المستخدم): visible − / 100% / + at the bottom of the viewer, phone and computer */
 .v-zoom{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:2px;direction:ltr;padding:4px;border-radius:999px;background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 8px 24px -10px rgb(0 0 0 / .45)}
 .v-zoom[hidden]{display:none}
@@ -2615,11 +2617,15 @@ dialog.srch::backdrop{background:rgb(20 5 12 / .5);backdrop-filter:blur(3px)}
     var z=1,MIN=1,MAX=5,pinch=null,raf=0,lastTap=0,tx=0,ty=0;
     function apply(nz,cx,cy){ /* cx,cy = point in vBody's client box that should stay under the fingers */
       nz=Math.max(MIN,Math.min(MAX,nz));if(Math.abs(nz-z)<.001)return;
+      if(z<=1.001&&nz>1.001)fix(true);else if(nz<=1.001)fix(false);
       var r=vBody.getBoundingClientRect();cx=cx==null?r.width/2:cx;cy=cy==null?r.height/2:cy;
       var px=(vBody.scrollLeft+cx)/z,py=(vBody.scrollTop+cy)/z;
       z=nz;vBody.style.setProperty('--vz',String(z));vBody.classList.toggle('zm',z>1.001);
       vBody.scrollLeft=px*z-cx;vBody.scrollTop=py*z-cy}
-    function reset(){z=1;pinch=null;vBody.style.removeProperty('--vz');vBody.classList.remove('zm');vBody.scrollLeft=0}
+    /* children sized in % (news/article reader, slides carousel) would stay as wide as the viewer when zoomed, so only their text grew and the
+       attached pages even shrank: freeze each child's 1x width in px first, then CSS zoom scales the whole thing like a page image (2026-12-12) */
+    function fix(on){[].forEach.call(vBody.children,function(c){if(on){c.style.setProperty('--w0',c.getBoundingClientRect().width+'px')}else c.style.removeProperty('--w0')})}
+    function reset(){fix(false);z=1;pinch=null;vBody.style.removeProperty('--vz');vBody.classList.remove('zm');vBody.scrollLeft=0}
     function d2(t){var a=t[0],b=t[1];return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)}
     function mid(t){var r=vBody.getBoundingClientRect();return{x:(t[0].clientX+t[1].clientX)/2-r.left,y:(t[0].clientY+t[1].clientY)/2-r.top}}
     vBody.addEventListener('touchstart',function(e){
