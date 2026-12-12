@@ -603,6 +603,23 @@ html[dir="ltr"] .pager .pg-b svg{transform:scaleX(-1)}
 @media (max-width:760px){.g-tools{grid-template-columns:1fr 1fr}.g-tools .arc-search{grid-column:1/-1}}
 @media (max-width:640px){.docs,.schools{grid-template-columns:1fr}}
 /* ===== أخبار التعليم (#akhbar) ===== */
+/* «الأكثر قراءة»: trending sector news strip (TREND), 2026-12-12 */
+.nwt{background:linear-gradient(160deg,#7A1145,#540A2F);color:#FFEAF3;border-radius:var(--r);padding:.9rem 1rem 1rem;margin:0 0 1.1rem;box-shadow:inset 0 0 0 2px rgb(226 167 43 / .55)}
+.nwt[hidden]{display:none}
+.nwt-h{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap;margin-bottom:.7rem}
+.nwt-h b{font-family:var(--ff-ar-display);font-size:1.15rem;color:#F6CF6A}
+.nwt-h small{font-size:.8rem;opacity:.85}
+.nwt-ic{width:11px;height:11px;background:#F6CF6A;transform:rotate(45deg);align-self:center;box-shadow:0 0 0 4px rgb(246 207 106 / .25)}
+.nwt-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.6rem}
+.nwt-l li{display:flex}
+.nwt-l a{flex:1;display:flex;gap:.6rem;align-items:flex-start;text-decoration:none;color:inherit;background:rgb(255 255 255 / .08);border:1px solid rgb(246 207 106 / .3);border-radius:12px;padding:.6rem .7rem;transition:background .2s}
+.nwt-l a:hover,.nwt-l a:focus-visible{background:rgb(255 255 255 / .16)}
+.nwt-n{font-family:'Playfair Display',Georgia,serif;font-weight:800;font-size:1.7rem;line-height:1;color:#F6CF6A;min-width:1.2em;text-align:center}
+.nwt-t{display:flex;flex-direction:column;gap:.25rem;min-width:0}
+.nwt-t b{font-size:.9rem;line-height:1.55;font-weight:700;color:#fff;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.nwt-t small{font-size:.72rem;opacity:.8}
+@media (max-width:640px){.nwt-l{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.3rem;overscroll-behavior-x:contain}.nwt-l li{flex:0 0 78%;scroll-snap-align:start}}
+
 .nw-band{background:var(--paper-2)}
 .nw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:1rem}
 .nwc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.1rem 1.2rem 1rem;display:flex;flex-direction:column;gap:.55rem;scroll-margin-top:110px;position:relative;overflow:hidden;border-top:4px solid var(--green)}
@@ -1330,6 +1347,7 @@ dialog.srch::backdrop{background:rgb(20 5 12 / .5);backdrop-filter:blur(3px)}
         <div><div class="eyebrow"><span class="ar">مستجدات القطاع</span><span class="fr">L’actualité du secteur</span></div><h2><span class="ar">أخبار التعليم</span><span class="fr">Actualités de l’éducation</span></h2></div>
         <p><span class="ar">أبرز ما يهم نساء ورجال التعليم: الأجور والترقيات، التغطية الصحية والأعمال الاجتماعية، المناهج والمباريات، وكل جديد في القطاع، بصياغة المكتب الإقليمي.</span><span class="fr">L’essentiel pour les enseignantes et enseignants : salaires et promotions, couverture santé et œuvres sociales, programmes et concours, et toute l’actualité du secteur, rédigé par le bureau provincial.</span></p>
       </div>
+      <div class="nwt" id="nwTrend" hidden><div class="nwt-h"><span class="nwt-ic" aria-hidden="true"></span><b><span class="ar">الأكثر قراءة</span><span class="fr">Les plus lus</span></b><small><span class="ar">ما يتداوله نساء ورجال التعليم هذه الأيام</span><span class="fr">Ce dont parlent les enseignants ces jours-ci</span></small></div><ol class="nwt-l" id="nwtList"></ol></div>
       <div class="nw-grid" id="nwGrid"></div>
       <div class="nw-more-w"><button type="button" class="btn btn-ink btn-sm" id="nwMore" hidden><span class="ar">أخبار أخرى</span><span class="fr">Plus d’actualités</span></button></div>
     </div>
@@ -2324,8 +2342,8 @@ dialog.srch::backdrop{background:rgb(20 5 12 / .5);backdrop-filter:blur(3px)}
      img:'assets/news/يوسف علاكوش - لقاء 11 دجنبر لتنفيذ الالتزامات.jpg',
      cap:['شاهدوا التصريح كاملا (دقيقة و40 ثانية)','Regardez la déclaration (1 min 40)']},
     {id:'n1211a',d:'2026-12-11',tag:['التغطية الصحية','Couverture santé'],
-     ar:'انتقال تدبير التأمين الإجباري عن المرض للموظفين من CNOPS إلى CNSS ابتداءً من فاتح فبراير 2027',
-     fr:'L’AMO des fonctionnaires passe de la CNOPS à la CNSS à partir du 1er février 2027',
+     ar:'تأمينكم الصحي ينتقل إلى CNSS في فبراير 2027: ما الذي يتغير وما الذي يبقى؟',
+     fr:'Votre assurance maladie passe à la CNSS en février 2027 : ce qui change et ce qui reste',
      sar:'ينتقل تدبير التأمين الإجباري الأساسي عن المرض الخاص بموظفي القطاع العام من الصندوق الوطني لمنظمات الاحتياط الاجتماعي (CNOPS) إلى الصندوق الوطني للضمان الاجتماعي (CNSS) ابتداءً من فاتح فبراير 2027، تطبيقًا للقانون رقم 54.23 المنشور بالجريدة الرسمية عدد 7478 بتاريخ 29 يناير 2026.',
      sfr:'La gestion de l’assurance maladie obligatoire de base des agents publics passe de la CNOPS à la CNSS à partir du 1er février 2027, en application de la loi n° 54.23 publiée au Bulletin officiel n° 7478 du 29 janvier 2026.',
      pts:[
@@ -2351,8 +2369,8 @@ dialog.srch::backdrop{background:rgb(20 5 12 / .5);backdrop-filter:blur(3px)}
      img:'assets/news/انتقال التأمين الإجباري عن المرض للموظفين من CNOPS إلى CNSS.jpg',
      cap:['من CNOPS إلى CNSS: حقوقكم محفوظة والملفات تنتقل تلقائيا','De la CNOPS à la CNSS : droits maintenus, dossiers transférés automatiquement']},
     {id:'n1211b',d:'2026-12-11',tag:['الأعمال الاجتماعية','Œuvres sociales'],
-     ar:'وفا للتأمين تخلف سانلام في تدبير التغطية الصحية التكميلية لمنخرطي مؤسسة محمد السادس ابتداءً من فاتح يناير 2027',
-     fr:'Wafa Assurance remplace Sanlam pour la couverture complémentaire des adhérents de la Fondation Mohammed VI dès le 1er janvier 2027',
+     ar:'سانلام تغادر ووفا للتأمين تتسلم التغطية التكميلية لمنخرطي مؤسسة محمد السادس في يناير 2027: ماذا عليكم أن تفعلوا؟',
+     fr:'Sanlam s’en va, Wafa Assurance reprend la couverture complémentaire de la Fondation Mohammed VI en janvier 2027 : que faire ?',
      sar:'أعلنت مؤسسة محمد السادس للنهوض بالأعمال الاجتماعية للتربية والتكوين أن شركة وفا للتأمين (Wafa Assurance) ستتولى تدبير خدمة التغطية الصحية التكميلية (AMC+) لفائدة منخرطيها ابتداءً من فاتح يناير 2027، بدل شركة سانلام (Sanlam).',
      sfr:'La Fondation Mohammed VI de promotion des œuvres sociales de l’éducation-formation annonce que Wafa Assurance gérera la couverture médicale complémentaire (AMC+) de ses adhérents à partir du 1er janvier 2027, à la place de Sanlam.',
      pts:[
@@ -2405,6 +2423,31 @@ dialog.srch::backdrop{background:rgb(20 5 12 / .5);backdrop-filter:blur(3px)}
       setTimeout(function(){var el=document.getElementById(h);if(!el&&NEWS.indexOf(x)>=shown){shown=NEWS.indexOf(x)+1;render();el=document.getElementById(h)}if(el)el.scrollIntoView({block:'start'});openN(x)},80)}
     document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setTimeout(render,0)})});
     render();setTimeout(fromHash,40);window.addEventListener('hashchange',fromHash);
+  })();
+  /* ===== «الأكثر قراءة» (TREND), داخل قسم أخبار التعليم — 2026-12-12، طلب المستخدم =====
+     ما يتداوله نساء ورجال التعليم من أخبار القطاع (من خارج الموقع)، لا المنشورات الأكثر نقرا في الموقع.
+     {d:'YYYY-MM-DD', t:['عنوان قصير جذاب','Titre'], src:['المصدر','Source'], و واحد من: akh:'<id خبر في NEWS>' | h:'#قسم' | u:'https://رابط رسمي أو صحفي موثوق'}
+     until:'YYYY-MM-DD' اختياري. كل عنصر يختفي وحده بعد 10 أيام من d (أو بعد until)، والشريط يختفي إن لم يبق شيء. 5 عناصر كحد أقصى، الأهم أولا.
+     لا يُضاف عنصر إلا بموافقة المستخدم (يقترحه رصد الأخبار مرتين يوميا). */
+  var TREND=[
+    {d:'2026-12-12',akh:'n1212b',t:['زيادات 500 و5000 درهم: ما أعلنته الوزارة بعد لقاء 11 دجنبر','Hausses de 500 et 5000 DH : ce qu’annonce le ministère'],src:['بلاغ الوزارة','Communiqué du ministère']},
+    {d:'2026-12-12',akh:'n1212a',t:['علاكوش: لقاء 11 دجنبر لتنفيذ الالتزامات لا لتفاوض جديد','Alakouch : le 11 décembre, tenir les engagements'],src:['تصريح مصور','Déclaration filmée']},
+    {d:'2026-12-11',h:'#oral',until:'2026-12-23',t:['لوائح ومواعيد الشفوي لمباريات تأهيل أطر التدريس','Listes et horaires des oraux des concours'],src:['الوزارة والأكاديميات','Ministère et académies']},
+    {d:'2026-12-11',akh:'n1211a',t:['التأمين الصحي للموظفين ينتقل إلى CNSS في فبراير 2027','L’AMO des fonctionnaires passe à la CNSS en février 2027'],src:['القانون 54.23','Loi 54.23']},
+    {d:'2026-12-11',akh:'n1211b',t:['وفا للتأمين تخلف سانلام في التغطية الصحية التكميلية','Wafa Assurance remplace Sanlam (AMC+)'],src:['مؤسسة محمد السادس','Fondation Mohammed VI']}
+  ];
+  (function(){
+    var box=document.getElementById('nwTrend'),ol=document.getElementById('nwtList');if(!box||!ol)return;
+    function e2(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+    function day(d){return new Date(d+'T23:59:59')}
+    function render(){var f=root.lang==='fr',now=new Date();
+      var L=TREND.filter(function(x){var end=x.until?day(x.until):new Date(day(x.d).getTime()+10*864e5);return now<=end&&(!x.akh||(window.FAE_NEWS||[]).some(function(n){return n.id===x.akh}))}).slice(0,5);
+      box.hidden=!L.length;if(!L.length)return;
+      ol.innerHTML=L.map(function(x,i){var href=x.akh?'#akh-'+x.akh:(x.h||x.u),ext=!x.akh&&!x.h,p=x.d.split('-');
+        return '<li><a href="'+e2(href)+'"'+(x.akh?' data-akh="'+e2(x.akh)+'"':'')+(ext?' target="_blank" rel="noopener"':'')+'><span class="nwt-n">'+(i+1)+'</span><span class="nwt-t"><b>'+e2(x.t[f?1:0])+'</b><small>'+e2(x.src[f?1:0])+' · '+p[2]+'.'+p[1]+'</small></span></a></li>'}).join('')}
+    document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setTimeout(render,0)})});
+    ol.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&window.faeEv)faeEv('الأكثر قراءة/'+(a.dataset.akh||a.getAttribute('href')))});
+    render();
   })();
   /* ===== ألبومات الأنشطة: لإضافة نشاط جديد أضف عنصرا هنا + بطاقة في #newsGrid (data-gal="المعرّف") ===== */
   /* activity report images (designed infographic) */
