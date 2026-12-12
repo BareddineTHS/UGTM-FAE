@@ -621,7 +621,7 @@ html[dir="ltr"] .pager .pg-b svg{transform:scaleX(-1)}
 .rq-act .btn-ink{flex-basis:100%}
 .rq-hint{font-size:.82rem;color:var(--ink-soft);margin:.7rem 0 0}.rq-hint:empty{display:none}
 .ml-dlg{width:min(420px,92vw)}
-.ml-to{direction:ltr;text-align:center;font-weight:700;color:var(--green);margin:0 0 .8rem;word-break:break-all}
+.ml-hi{margin:0 0 .4rem;font-size:.85rem;color:var(--ink-soft);text-align:center}.ml-to{direction:ltr;text-align:center;font-weight:700;color:var(--green);margin:0 0 .8rem;word-break:break-all}
 .ml-l{display:flex;flex-direction:column;gap:.5rem}.ml-l .btn{justify-content:center}
 #prtImg{display:none}
 @media print{html.prt body>*:not(#prtImg){display:none!important}html.prt #prtImg{display:block!important;width:100%;height:auto}html.prt,html.prt body{background:#fff!important;margin:0;padding:0}}
@@ -1844,13 +1844,12 @@ dialog.srch::backdrop{background:rgb(20 5 12 / .5);backdrop-filter:blur(3px)}
 <button type="button" class="btn btn-line" data-rq-do="pdf"><span class="ar">تحميل PDF</span><span class="fr">Télécharger le PDF</span></button>
 <button type="button" class="btn btn-line" data-rq-do="jpg"><span class="ar">تحميل صورة</span><span class="fr">Télécharger l’image</span></button>
 <button type="button" class="btn btn-line" data-rq-do="print"><span class="ar">طباعة</span><span class="fr">Imprimer</span></button>
-<button type="button" class="btn btn-line" data-rq-do="mail"><span class="ar">إرسال عبر البريد</span><span class="fr">Par e-mail</span></button>
 <button type="button" class="btn btn-line" data-rq-do="share" hidden><span class="ar">مشاركة الملف</span><span class="fr">Partager le fichier</span></button>
 </div><p class="rq-hint" id="rqHint"></p></div></dialog>
 <dialog class="rq-dlg ml-dlg" id="mailDlg" aria-labelledby="mlTitle"><div class="rq-hd"><b id="mlTitle"><span class="ar">مراسلتنا عبر البريد</span><span class="fr">Nous écrire par e-mail</span></b><button type="button" class="rq-x" data-ml-close aria-label="إغلاق / Fermer">✕</button></div>
-<div class="rq-bd"><p class="ml-to">ugtm.fae.taounate@outlook.com</p><div class="ml-l">
-<a class="btn btn-line" data-ml="gmail" href="#" target="_blank" rel="noopener">Gmail</a>
-<a class="btn btn-line" data-ml="outlook" href="#" target="_blank" rel="noopener">Outlook / Hotmail</a>
+<div class="rq-bd"><p class="ml-hi"><span class="ar">بريد المكتب:</span><span class="fr">Adresse du bureau :</span></p><p class="ml-to">ugtm.fae.taounate@outlook.com</p><p class="ml-hi"><span class="ar">اكتب لنا من بريدك أنت:</span><span class="fr">Écrivez-nous depuis votre propre messagerie :</span></p><div class="ml-l">
+<a class="btn btn-line" data-ml="gmail" href="#" target="_blank" rel="noopener"><span class="ar">من حسابي في Gmail</span><span class="fr">Depuis mon Gmail</span></a>
+<a class="btn btn-line" data-ml="outlook" href="#" target="_blank" rel="noopener"><span class="ar">من حسابي في Outlook / Hotmail</span><span class="fr">Depuis mon Outlook / Hotmail</span></a>
 <a class="btn btn-line" data-ml="app" href="#"><span class="ar">تطبيق البريد في جهازي</span><span class="fr">Application e-mail de l’appareil</span></a>
 <button type="button" class="btn btn-line" data-ml="copy"><span class="ar">نسخ العنوان</span><span class="fr">Copier l’adresse</span></button>
 </div><p class="rq-hint" id="mlHint"></p></div></dialog>
@@ -2326,7 +2325,7 @@ dialog.srch::backdrop{background:rgb(20 5 12 / .5);backdrop-filter:blur(3px)}
   function openSlides(x){++vToken;var fr=root.lang==='fr',base=x.img.replace(/\.jpg$/,''),lab=x.slideLabel||'المستجد',L=[x.img],i=0;
     for(var k=1;k<=x.slides;k++)L.push(base+' - '+lab+' '+k+'.jpg');
     vTitle.textContent=fr&&x.fr?x.fr:x.ar;vDl.hidden=false;vDl.href=x.all||x.file;vDl.setAttribute('download',(x.all||x.file).split('/').pop());
-    vBody.innerHTML='<div class="sld" dir="rtl"><div class="sld-st"><img class="v-img sld-img" alt=""><button type="button" class="sld-nv sld-p" aria-label="'+(fr?'Précédente':'السابقة')+'">›</button><button type="button" class="sld-nv sld-n" aria-label="'+(fr?'Suivante':'التالية')+'">‹</button></div>'
+    vBody.innerHTML='<div class="sld" dir="rtl"><div class="sld-st"><img class="v-img sld-img" alt=""><button type="button" dir="ltr" class="sld-nv sld-p" aria-label="'+(fr?'Précédente':'السابقة')+'">›</button><button type="button" dir="ltr" class="sld-nv sld-n" aria-label="'+(fr?'Suivante':'التالية')+'">‹</button></div>'
       +'<div class="sld-bar"><span class="sld-c"></span><a class="btn btn-line btn-sm sld-one" download>'+(fr?'Télécharger cette image':'تحميل هذه الصورة')+'</a>'+(x.all?'<a class="btn btn-ink btn-sm" href="'+encodeURI(x.all)+'" download="'+esc(x.all.split('/').pop())+'">'+(fr?'Tout télécharger (PDF)':'تحميل الكل PDF')+'</a>':'')+'</div>'
       +'<div class="sld-th">'+L.map(function(u,k){return '<button type="button" data-k="'+k+'" aria-label="'+(k+1)+'"><img loading="lazy" src="'+encodeURI(u)+'" alt=""></button>'}).join('')+'</div></div>';
     var im=vBody.querySelector('.sld-img'),c=vBody.querySelector('.sld-c'),one=vBody.querySelector('.sld-one'),th=[].slice.call(vBody.querySelectorAll('.sld-th button'));
