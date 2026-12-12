@@ -53,7 +53,7 @@ for a in js_array('ARTICLES'):
 
 for n in js_array('NEWS'):  # أخبار التعليم (#akhbar)
     posts.append(dict(id='akh-' + n['id'], hash='akh-' + n['id'], title=n.get('ar', ''), desc=n.get('sar', ''),
-                      img=n.get('img'), kind='خبر', date=n.get('d', ''), group='news'))
+                      img=n.get('img'), kind='خبر', date=n.get('d', ''), group='news', pts=n.get('pts') or []))
 
 os.makedirs(os.path.join(ROOT, 's', 'img'), exist_ok=True)
 def thumb(path, pid):
@@ -112,9 +112,11 @@ def texts(p):
     head = p['title'] if p['title'].startswith(k + ' ') else f'{k} | {p["title"]}'  # no "بلاغ | بلاغ حول ..."
     wa = [f'{em} *{head}*'] + ([f'🗓️ {date}'] if date else []) + ([by] if by else []) + \
          ([''] + [desc] if desc else []) + ['', more_wa, link, '', f'_{SIGN}_', f'👍 تابعونا على فيسبوك: {FB_PAGE}']
+    # Facebook: NO links at all (user 2026-12-12: the page can no longer post links), so the text carries the key points itself.
+    pts = [x for a, b in p.get('pts', []) for x in ('🔹 ' + a, b, '')][:-1]
     fb = [f'{em} {head}'] + ([f'🗓️ {date}'] if date else []) + ([by] if by else []) + \
-         ([''] + [desc] if desc else []) + ['', more_fb, link, '',
-         '📲 ليصلكم كل جديد أولا بأول، تابعوا قناتنا على واتساب:', CHANNEL, '',
+         ([''] + [desc] if desc else []) + ([''] + pts if pts else []) + ['',
+         '📌 التفاصيل والوثائق كاملة على موقع المكتب الإقليمي، وكل جديد يصلكم أولا بأول عبر قناتنا على واتساب «الجامعة الحرة للتعليم بتاونات».', '',
          f'#الجامعة_الحرة_للتعليم #الاتحاد_العام_للشغالين_بالمغرب #تاونات #نساء_ورجال_التعليم {TAGS[p["group"]]}']
     return '\n'.join(wa), '\n'.join(fb)
 
