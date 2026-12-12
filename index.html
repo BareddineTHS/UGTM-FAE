@@ -631,6 +631,7 @@ html[dir="ltr"] .pager .pg-b svg{transform:scaleX(-1)}
 .sld{display:flex;flex-direction:column;gap:.7rem;align-items:center;width:100%;max-width:100%;min-width:0}
 .sld-st{position:relative;width:100%;min-width:0;display:flex;justify-content:center}
 .sld-img{width:auto!important;max-width:100%;max-height:calc(100vh - 260px);min-height:200px;object-fit:contain;margin:0 auto;border-radius:8px;box-shadow:0 6px 20px rgb(0 0 0 / .18);background:#fff}
+.sld-img{transition:opacity .22s ease,transform .22s ease}.sld-img.sld-out{opacity:0;transform:scale(.97)}
 .sld-nv{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:2px solid #E2A72B;background:rgb(84 10 47 / .88);color:#fff;font-size:1.8rem;line-height:1;cursor:pointer;display:grid;place-items:center;padding-bottom:4px;box-shadow:0 4px 14px rgb(0 0 0 / .3);z-index:2}
 .sld-p{right:6px}.sld-n{left:6px}
 .sld-nv:hover{background:#7A1145}
@@ -2329,7 +2330,8 @@ dialog.srch::backdrop{background:rgb(20 5 12 / .5);backdrop-filter:blur(3px)}
       +'<div class="sld-bar"><span class="sld-c"></span><a class="btn btn-line btn-sm sld-one" download>'+(fr?'Télécharger cette image':'تحميل هذه الصورة')+'</a>'+(x.all?'<a class="btn btn-ink btn-sm" href="'+encodeURI(x.all)+'" download="'+esc(x.all.split('/').pop())+'">'+(fr?'Tout télécharger (PDF)':'تحميل الكل PDF')+'</a>':'')+'</div>'
       +'<div class="sld-th">'+L.map(function(u,k){return '<button type="button" data-k="'+k+'" aria-label="'+(k+1)+'"><img loading="lazy" src="'+encodeURI(u)+'" alt=""></button>'}).join('')+'</div></div>';
     var im=vBody.querySelector('.sld-img'),c=vBody.querySelector('.sld-c'),one=vBody.querySelector('.sld-one'),th=[].slice.call(vBody.querySelectorAll('.sld-th button'));
-    function go(n){i=(n+L.length)%L.length;im.src=encodeURI(L[i]);c.textContent=(i===0?(fr?'Version complète':'النسخة الكاملة'):(lab+' '+i))+' · '+(i+1)+' / '+L.length;
+    function go(n,first){i=(n+L.length)%L.length;if(window.faeVzReset)faeVzReset();vBody.scrollTop=0;var src=encodeURI(L[i]);
+      if(first){im.src=src}else{im.classList.add('sld-out');var nx=new Image();nx.onload=nx.onerror=function(){setTimeout(function(){im.src=src;im.classList.remove('sld-out')},first?0:140)};nx.src=src}c.textContent=(i===0?(fr?'Version complète':'النسخة الكاملة'):(lab+' '+i))+' · '+(i+1)+' / '+L.length;
       one.href=encodeURI(L[i]);one.setAttribute('download',L[i].split('/').pop());th.forEach(function(b,k){b.classList.toggle('on',k===i)});
       if(th[i]){var bar=th[i].parentNode;bar.scrollLeft+=th[i].getBoundingClientRect().left-bar.getBoundingClientRect().left-(bar.clientWidth-th[i].offsetWidth)/2}[i+1,i-1].forEach(function(k){if(k>=0&&k<L.length){var p=new Image();p.src=encodeURI(L[k])}})}
     vBody.querySelector('.sld-p').onclick=function(){go(i-1)};vBody.querySelector('.sld-n').onclick=function(){go(i+1)};
@@ -2337,7 +2339,7 @@ dialog.srch::backdrop{background:rgb(20 5 12 / .5);backdrop-filter:blur(3px)}
     var sx=null,sy=0;im.addEventListener('touchstart',function(e){if(e.touches.length!==1){sx=null;return}sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
     im.addEventListener('touchend',function(e){if(sx===null)return;var z=parseFloat(getComputedStyle(im).getPropertyValue('--vz'))||1;if(z>1.05){sx=null;return}
       var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3)go(dx>0?i+1:i-1)});
-    go(0);vBody.scrollTop=0;if(viewer.showModal&&!viewer.open)viewer.showModal();else viewer.setAttribute('open','');vTop();
+    go(0,true);vBody.scrollTop=0;if(viewer.showModal&&!viewer.open)viewer.showModal();else viewer.setAttribute('open','');vTop();
     if(window.faeEv)faeEv('صور البلاغ/'+x.id)}
   document.addEventListener('keydown',function(e){if(!viewer.open)return;var s=vBody.querySelector('.sld');if(!s||e.target.closest('input,textarea'))return;
     if(e.key==='ArrowLeft'){e.preventDefault();s.querySelector('.sld-n').click()}else if(e.key==='ArrowRight'){e.preventDefault();s.querySelector('.sld-p').click()}});
@@ -2634,6 +2636,7 @@ dialog.srch::backdrop{background:rgb(20 5 12 / .5);backdrop-filter:blur(3px)}
     bar.hidden=false;show();
     viewer.addEventListener('close',function(){reset()});
     new MutationObserver(function(){reset()}).observe(vBody,{childList:true});
+    window.faeVzReset=function(){reset()};
   })();
   viewer.addEventListener('click',function(e){if(e.target===viewer)closeDoc()});
   document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-preview]');if(b){e.preventDefault();openDoc(b.dataset.preview,b.dataset.title,b.dataset.fname)}});
