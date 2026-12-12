@@ -13,6 +13,9 @@ spec.json:
   "title": ["سطر", "سطر ثان اختياري"],
   "chips": ["...", "..."],
   "foot": "تطبيقا للقانون رقم 54.23" }
+Key-figures layout (for news without a "from → to", e.g. a ministry bulletin): give "stats" instead of from/to/arrow:
+  "stats": [["500", "درهم صافية شهريا", "التعليم الأولي"], ...]   (2 or 3 cards: number, unit, label)
+  "tag": "بلاغ الوزارة"   (optional badge text, default «أخبار التعليم»)
 """
 import base64, html, json, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'infographic'))
@@ -38,7 +41,22 @@ def box(x, cls):
 
 chips = ''.join(f'<span class="ch"><i></i>{e(c)}</span>' for c in sp.get('chips', []))
 title = '<br>'.join(e(t) for t in sp['title'])
-a1, a2 = sp['arrow']
+a1, a2 = sp.get('arrow', ['', ''])
+
+
+def stat(x):
+    return (f'<div class="bx to st"><div class="bt">{e(x[0])}</div><div class="su">{e(x[1])}</div>'
+            f'<div class="sl">{bd(x[2])}</div></div>')
+
+
+if 'stats' in sp:
+    ROW = '<div class="row">' + ''.join(stat(x) for x in sp['stats']) + '</div>'
+else:
+    ROW = None
+FT_ROW = '' if ROW else f'''<div class="row">{box(sp.get("from", ["", ""]), "from")}
+<div class="ar"><small>{bd(a1)}</small><svg viewBox="0 0 190 34"><defs><linearGradient id="ga" gradientUnits="userSpaceOnUse" x1="186" y1="0" x2="30" y2="0"><stop offset="0" stop-color="#E2A72B" stop-opacity=".3"/><stop offset="1" stop-color="#E2A72B"/></linearGradient></defs>
+<path d="M186 17H30" stroke="url(#ga)" stroke-width="7" stroke-linecap="round"/><path d="M4 17L34 2v30z" fill="#E2A72B"/></svg><b>{bd(a2)}</b></div>
+{box(sp.get("to", ["", ""]), "to")}</div>'''
 doc = f'''<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;600;700;800;900&family=El+Messiri:wght@600;700&family=Playfair+Display:wght@700;800&display=block" rel="stylesheet">
 <style>
@@ -82,14 +100,14 @@ h1{{position:absolute;top:350px;left:40px;right:40px;text-align:center;font-weig
 .ft{{position:absolute;bottom:0;left:0;right:0;height:62px;background:url("{KH}") center/72px 72px,linear-gradient(160deg,var(--b2),var(--b3));border-top:4px solid var(--g);
   display:flex;align-items:center;justify-content:space-between;padding:0 34px 6px;color:#FFEAF3;font-weight:600;font-size:18px}}
 .ft .u{{font-family:'El Messiri';font-weight:700;font-size:20px;color:var(--g2);direction:ltr}}
+.bx.st{{width:340px;height:186px;gap:2px}}.bx.st .bt{{font-family:'Playfair Display',serif;font-size:64px;line-height:1.05}}
+.su{{position:relative;font-weight:700;font-size:19px;color:#FFE3EF}}
+.sl{{position:relative;margin-top:8px;font-weight:800;font-size:18px;color:var(--b2);background:var(--g2);border-radius:99px;padding:3px 16px 5px}}
 .tri{{position:absolute;bottom:0;left:0;right:0;display:flex;height:6px}}.tri i{{flex:1}}.tri i:nth-child(1){{background:var(--b)}}.tri i:nth-child(2){{background:var(--g)}}.tri i:nth-child(3){{background:#2E7D3A}}
 </style></head><body><div class="pat"></div>
 <div class="hd"><div class="org"><div class="ring"><img src="{emb}" alt=""></div><div><div class="o1">الجامعة الحرة للتعليم</div><div class="o2">المكتب الإقليمي بتاونات</div></div></div>
-<div class="tag"><i></i>أخبار التعليم<i></i></div></div>
-<div class="row">{box(sp["from"], "from")}
-<div class="ar"><small>{bd(a1)}</small><svg viewBox="0 0 190 34"><defs><linearGradient id="ga" gradientUnits="userSpaceOnUse" x1="186" y1="0" x2="30" y2="0"><stop offset="0" stop-color="#E2A72B" stop-opacity=".3"/><stop offset="1" stop-color="#E2A72B"/></linearGradient></defs>
-<path d="M186 17H30" stroke="url(#ga)" stroke-width="7" stroke-linecap="round"/><path d="M4 17L34 2v30z" fill="#E2A72B"/></svg><b>{bd(a2)}</b></div>
-{box(sp["to"], "to")}</div>
+<div class="tag"><i></i>{e(sp.get("tag", "أخبار التعليم"))}<i></i></div></div>
+{ROW if ROW else FT_ROW}
 <h1 style="top:{372 if len(sp["title"]) == 1 else 350}px">{title}</h1>
 <div class="chips" style="top:{488 if len(sp["title"]) == 1 else 510}px">{chips}</div>
 <div class="ft"><span>{e(sp.get("foot", ""))}</span><span class="u">ugtm-fae-taounate.org</span></div><div class="tri"><i></i><i></i><i></i></div>
