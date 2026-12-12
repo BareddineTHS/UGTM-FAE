@@ -602,6 +602,30 @@ html[dir="ltr"] .pager .pg-b svg{transform:scaleX(-1)}
 @media (max-width:960px){.docs,.schools{grid-template-columns:1fr 1fr}}
 @media (max-width:760px){.g-tools{grid-template-columns:1fr 1fr}.g-tools .arc-search{grid-column:1/-1}}
 @media (max-width:640px){.docs,.schools{grid-template-columns:1fr}}
+
+/* ===== smart requests (طلب تدخل نقابي) + e-mail chooser, 2026-12-12 ===== */
+.rq-note{font-size:.85rem;border-inline-start:3px solid var(--gold);padding-inline-start:.7rem}
+.rq-conf{display:inline-block;background:var(--green);color:#fff;font-weight:700;font-size:.78rem;border-radius:999px;padding:.05rem .6rem;margin-inline-end:.3rem}
+.f .f-end .btn-line{margin-inline-end:auto}
+.rq-dlg{border:0;padding:0;border-radius:18px;width:min(720px,94vw);max-height:92vh;background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgb(0 0 0 / .35);overflow:hidden}
+.rq-dlg[open]{display:flex;flex-direction:column}
+.rq-dlg::backdrop{background:rgb(30 4 18 / .6)}
+.rq-hd{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.8rem 1rem;border-bottom:1px solid var(--line);background:var(--paper-2)}
+.rq-hd b{font-family:var(--ff-ar-display);color:var(--green);font-size:1rem}
+.rq-x{border:0;background:transparent;font-size:1.2rem;cursor:pointer;color:var(--ink);width:40px;height:40px;border-radius:50%}
+.rq-x:hover{background:var(--line)}
+.rq-bd{padding:1rem;overflow:auto;overscroll-behavior:contain}
+#rqImg{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff;box-shadow:0 6px 18px rgb(84 10 47 / .12)}
+.rq-act{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.9rem}
+.rq-act .btn{flex:1 1 calc(50% - .5rem);justify-content:center}.rq-act .btn[hidden]{display:none}
+.rq-act .btn-ink{flex-basis:100%}
+.rq-hint{font-size:.82rem;color:var(--ink-soft);margin:.7rem 0 0}.rq-hint:empty{display:none}
+.ml-dlg{width:min(420px,92vw)}
+.ml-to{direction:ltr;text-align:center;font-weight:700;color:var(--green);margin:0 0 .8rem;word-break:break-all}
+.ml-l{display:flex;flex-direction:column;gap:.5rem}.ml-l .btn{justify-content:center}
+#prtImg{display:none}
+@media print{html.prt body>*:not(#prtImg){display:none!important}html.prt #prtImg{display:block!important;width:100%;height:auto}html.prt,html.prt body{background:#fff!important;margin:0;padding:0}}
+
 /* ===== أخبار التعليم (#akhbar) ===== */
 /* «الأكثر قراءة»: trending sector news strip (TREND), 2026-12-12 */
 .nwt{background:linear-gradient(160deg,#7A1145,#540A2F);color:#FFEAF3;border-radius:var(--r);padding:.9rem 1rem 1rem;margin:0 0 1.1rem;box-shadow:inset 0 0 0 2px rgb(226 167 43 / .55)}
@@ -884,7 +908,7 @@ dialog.cdlg::backdrop{background:rgba(20,4,12,.72);backdrop-filter:blur(3px)}
 @media (max-width:640px){.nt-img{width:calc(100% + 1.5rem);margin:-.7rem -.75rem .45rem}}
 .inst{display:none}
 @media (max-width:960px){.off-grid,.nt-row{grid-template-columns:1fr 1fr}.poll{grid-template-columns:1fr}}
-@media (max-width:640px){.off-grid{grid-template-columns:1fr 1fr}.off.lead{grid-column:1/-1}.nt-row{grid-template-columns:1fr 1fr;gap:.6rem}.nt{aspect-ratio:1;display:flex;flex-direction:column;padding:.7rem .75rem;font-size:.8rem;line-height:1.55}.nt .nt-k{font-size:.7rem}.nt time{margin-top:auto;padding-top:.3rem;font-size:.68rem}.off{flex-direction:column;text-align:center;padding:.8rem .5rem}.off.lead{flex-direction:row;text-align:start}.mcard-box{flex-direction:column;align-items:flex-start}.mc-qr{width:92px;height:92px}.svc-tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}.svc-tabs button{flex:none}}
+@media (max-width:640px){.off-grid{grid-template-columns:1fr 1fr}.off.lead{grid-column:1/-1}.nt-row{grid-template-columns:1fr 1fr;gap:.6rem}.nt{aspect-ratio:1;display:flex;flex-direction:column;padding:.7rem .75rem;font-size:.8rem;line-height:1.55}.nt .nt-k{font-size:.7rem}.nt time{margin-top:auto;padding-top:.3rem;font-size:.68rem}.off{flex-direction:column;text-align:center;padding:.8rem .5rem}.off.lead{flex-direction:row;text-align:start}.mcard-box{flex-direction:column;align-items:flex-start}.mc-qr{width:92px;height:92px}.svc-tabs{display:flex;flex-wrap:wrap;justify-content:center;border-radius:20px;max-width:100%}.svc-tabs button{flex:none}}
 @media (hover:hover){.off,.ex-c,.nt{transition:transform .25s ease,box-shadow .25s ease}.off:hover,.ex-c:hover,.nt:hover{transform:translateY(-3px);box-shadow:0 14px 28px -18px color-mix(in srgb,var(--green) 55%,transparent)}}
 .mem-id{margin-top:.6rem;display:grid;gap:.3rem}
 .mem-id label{font-size:.82rem;font-weight:600}
@@ -1513,6 +1537,7 @@ dialog.srch::backdrop{background:rgb(20 5 12 / .5);backdrop-filter:blur(3px)}
             <div class="tabs svc-tabs" role="tablist">
         <button type="button" role="tab" id="tabJoin" aria-selected="true" aria-controls="pJoin"><span class="ar">الانخراط</span><span class="fr">Adhésion</span></button>
         <button type="button" role="tab" id="tabGriev" aria-selected="false" aria-controls="pGriev"><span class="ar">شكاية سرية</span><span class="fr">Réclamation confidentielle</span></button>
+        <button type="button" role="tab" id="tabReq" aria-selected="false" aria-controls="pReq"><span class="ar">طلب تدخل نقابي</span><span class="fr">Demande d’intervention</span></button>
         <button type="button" role="tab" id="tabLegal" aria-selected="false" aria-controls="pLegal"><span class="ar">استشارة قانونية</span><span class="fr">Conseil juridique</span></button>
         <button type="button" role="tab" id="tabContact" aria-selected="false" aria-controls="pContact"><span class="ar">تواصل معنا</span><span class="fr">Nous contacter</span></button>
       </div>
@@ -1545,7 +1570,7 @@ dialog.srch::backdrop{background:rgb(20 5 12 / .5);backdrop-filter:blur(3px)}
             </div>
           </div>
         </div>
-        <form class="f" id="joinForm" novalidate>
+        <form class="f" id="joinForm" novalidate data-rq="join">
           <h3><span class="ar">طلب الانخراط</span><span class="fr">Demande d'adhésion</span></h3>
           <div class="fld"><label for="jn"><span class="ar">الاسم الكامل</span><span class="fr">Nom complet</span> *</label><input id="jn" name="nom" required autocomplete="name"></div>
           <div class="fld"><label for="jppr"><span class="ar">رقم التأجير</span><span class="fr">N° PPR / Somme</span></label><input id="jppr" name="ppr" inputmode="numeric" dir="ltr"></div>
@@ -1557,7 +1582,7 @@ dialog.srch::backdrop{background:rgb(20 5 12 / .5);backdrop-filter:blur(3px)}
             <option>أستاذ(ة) التعليم الابتدائي / Primaire</option><option>أستاذ(ة) الثانوي الإعدادي / Collège</option><option>أستاذ(ة) الثانوي التأهيلي / Lycée</option><option>إطار إداري أو تربوي / Cadre administratif</option><option>أخرى / Autre</option></select></div>
           <label class="chk full"><input type="checkbox" id="jok" name="accord" required> <span><span class="ar">أصرّح بصحة المعلومات وأوافق على استعمالها لمعالجة طلب الانخراط فقط.</span><span class="fr">Je certifie l'exactitude des informations et accepte leur usage pour ma demande uniquement.</span></span></label>
           <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
-          <div class="full f-end"><span class="note"><span class="ar">سيتصل بك أحد أعضاء المكتب لإتمام الانخراط.</span><span class="fr">Un membre du bureau vous contactera pour finaliser.</span></span><button class="btn btn-ink" type="submit"><span class="ar">إرسال طلب الانخراط</span><span class="fr">Envoyer la demande</span></button></div>
+          <div class="full f-end"><span class="note"><span class="ar">سيتصل بك أحد أعضاء المكتب لإتمام الانخراط.</span><span class="fr">Un membre du bureau vous contactera pour finaliser.</span></span><button class="btn btn-line" type="button" data-rq-prev><span class="ar">حمّل طلبك PDF</span><span class="fr">Ma demande en PDF</span></button><button class="btn btn-ink" type="submit"><span class="ar">إرسال طلب الانخراط</span><span class="fr">Envoyer la demande</span></button></div>
           <div class="ok full" hidden></div>
         </form>
       </div>
@@ -1565,7 +1590,7 @@ dialog.srch::backdrop{background:rgb(20 5 12 / .5);backdrop-filter:blur(3px)}
       <div id="pGriev" role="tabpanel" aria-labelledby="tabGriev" class="svc" hidden>
         <div>
           <h3 class="p-h"><span class="ar">شكايتك تبقى سرية</span><span class="fr">Votre réclamation reste confidentielle</span></h3>
-          <p class="p-t"><span class="ar">هذا النموذج منفصل عن نموذج التواصل، ولا يطّلع عليه إلا الكاتب الإقليمي والعضو المكلف بالملفات.</span><span class="fr">Ce formulaire est distinct du contact. Seuls le secrétaire provincial et le membre chargé des dossiers y ont accès.</span></p>
+          <p class="p-t"><span class="rq-conf">🔒 <span class="ar">سري</span><span class="fr">Confidentiel</span></span> <span class="ar">شكايتك تصل مباشرة إلى المكتب، ولا يُصنع لها أي ملف للطباعة أو التحميل. هذا النموذج منفصل عن نموذج التواصل، ولا يطّلع عليه إلا الكاتب الإقليمي والعضو المكلف بالملفات.</span><span class="fr">Ce formulaire est distinct du contact. Seuls le secrétaire provincial et le membre chargé des dossiers y ont accès.</span></p>
           <ol class="steps">
             <li><span class="ar">تصف وضعيتك وتختار نوع الشكاية.</span><span class="fr">Vous décrivez votre situation et choisissez la catégorie.</span></li>
             <li><span class="ar">يطّلع المكتب على شكايتك ويتصل بك لطلب الوثائق اللازمة.</span><span class="fr">Le bureau lit votre réclamation et vous recontacte pour les pièces utiles.</span></li>
@@ -1598,6 +1623,47 @@ dialog.srch::backdrop{background:rgb(20 5 12 / .5);backdrop-filter:blur(3px)}
         </form>
       </div>
 
+      <div id="pReq" role="tabpanel" aria-labelledby="tabReq" class="svc" hidden>
+        <div>
+          <h3 class="p-h"><span class="ar">طلبك جاهز في دقيقة</span><span class="fr">Votre demande prête en une minute</span></h3>
+          <p class="p-t"><span class="ar">املأ الخانات مرة واحدة، فتحصل على طلب مكتوب باسمك ومعطياتك، جاهز للاستعمال الإداري.</span><span class="fr">Remplissez les champs une seule fois et obtenez une demande écrite à votre nom, prête à l’usage administratif.</span></p>
+          <ol class="steps">
+            <li><span class="ar"><b>أرسله إلى المكتب بنقرة واحدة</b>، فيصل مباشرة إلى بريد المكتب الإقليمي.</span><span class="fr"><b>Envoyez-la au bureau en un clic</b> : elle arrive directement dans la boîte du bureau provincial.</span></li>
+            <li><span class="ar"><b>حمّله PDF أو صورة</b>، أو اطبعه ووقّعه.</span><span class="fr"><b>Téléchargez-la en PDF ou en image</b>, ou imprimez-la et signez-la.</span></li>
+            <li><span class="ar"><b>أو قدّمه للمديرية الإقليمية</b>: اختر «طلب إداري إلى المدير الإقليمي» فيُكتب الطلب عبر السلم الإداري مع نسخة للجامعة.</span><span class="fr"><b>Ou déposez-la à la direction provinciale</b> : choisissez « demande administrative au directeur provincial », rédigée par voie hiérarchique avec copie au syndicat.</span></li>
+          </ol>
+          <p class="p-t rq-note"><span class="ar">للشكايات السرية استعمل تبويب «شكاية سرية»: تصل إلى المكتب وحده ولا يُصنع لها أي ملف.</span><span class="fr">Pour une réclamation confidentielle, utilisez l’onglet « Réclamation confidentielle » : elle va au bureau seul, sans aucun fichier.</span></p>
+        </div>
+        <form class="f" id="reqForm" novalidate data-rq="req">
+          <h3><span class="ar">نموذج طلب تدخل نقابي</span><span class="fr">Formulaire de demande d’intervention</span></h3>
+          <div class="fld full"><span class="lbl-s"><span class="ar">الطلب موجّه إلى</span><span class="fr">Destinataire</span> *</span>
+            <div class="seg">
+              <input type="radio" name="destinataire" id="rqd1" value="union" checked><label for="rqd1"><span class="ar">الكاتب الإقليمي للجامعة (تدخل النقابة)</span><span class="fr">Secrétaire provincial (intervention)</span></label>
+              <input type="radio" name="destinataire" id="rqd2" value="direction"><label for="rqd2"><span class="ar">المدير الإقليمي (طلب إداري)</span><span class="fr">Directeur provincial (demande administrative)</span></label>
+            </div>
+          </div>
+          <div class="fld"><label for="rqn"><span class="ar">الاسم الكامل</span><span class="fr">Nom complet</span> *</label><input id="rqn" name="nom" required autocomplete="name"></div>
+          <div class="fld"><label for="rqcin"><span class="ar">رقم البطاقة الوطنية</span><span class="fr">N° CIN</span></label><input id="rqcin" name="cin" dir="ltr" autocapitalize="characters"></div>
+          <div class="fld"><label for="rqca"><span class="ar">الإطار والدرجة</span><span class="fr">Cadre et grade</span></label><input id="rqca" name="cadre" data-ph-ar="مثال: أستاذ التعليم الابتدائي، الدرجة الأولى" data-ph-fr="Ex. : professeur du primaire, 1er grade"></div>
+          <div class="fld"><label for="rqppr"><span class="ar">رقم التأجير</span><span class="fr">N° PPR / Somme</span></label><input id="rqppr" name="ppr" inputmode="numeric" dir="ltr"></div>
+          <div class="fld"><label for="rqw"><span class="ar">مقر العمل (المؤسسة والجماعة)</span><span class="fr">Lieu de travail</span> *</label><input id="rqw" name="travail" required></div>
+          <div class="fld"><label for="rqph"><span class="ar">رقم الهاتف</span><span class="fr">Téléphone</span> *</label><input id="rqph" name="telephone" type="tel" dir="ltr" required placeholder="06 XX XX XX XX" autocomplete="tel"></div>
+          <div class="fld full"><span class="lbl-s"><span class="ar">طبيعة الوضعية</span><span class="fr">Nature</span></span>
+            <div class="seg">
+              <input type="radio" name="nature" id="rqt1" value="الإدارية" checked><label for="rqt1"><span class="ar">إدارية</span><span class="fr">Administrative</span></label>
+              <input type="radio" name="nature" id="rqt2" value="المالية"><label for="rqt2"><span class="ar">مالية</span><span class="fr">Financière</span></label>
+              <input type="radio" name="nature" id="rqt3" value="الإدارية والمالية"><label for="rqt3"><span class="ar">إدارية ومالية</span><span class="fr">Les deux</span></label>
+            </div>
+          </div>
+          <div class="fld full"><label for="rqo"><span class="ar">موضوع الطلب: التدخل بخصوص…</span><span class="fr">Objet : intervention au sujet de…</span> *</label><input id="rqo" name="objet" required maxlength="120" data-ph-ar="مثال: عدم صرف مستحقات الترقية برسم 2025" data-ph-fr="Ex. : non-versement du rappel de promotion 2025"></div>
+          <div class="fld full"><label for="rqx"><span class="ar">تفاصيل الملف</span><span class="fr">Détails du dossier</span> *</label><textarea id="rqx" name="details" required maxlength="1200" data-ph-ar="ماذا حدث؟ منذ متى؟ ما الوثائق أو المراسلات السابقة؟" data-ph-fr="Que s’est-il passé ? Depuis quand ? Quels documents ou courriers ?"></textarea></div>
+          <label class="chk full"><input type="checkbox" name="accord" required> <span><span class="ar">أصرّح بصحة المعلومات وأوافق على استعمالها لمعالجة طلبي فقط.</span><span class="fr">Je certifie l’exactitude des informations et accepte leur usage pour ma demande uniquement.</span></span></label>
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+          <div class="full f-end"><button class="btn btn-line" type="button" data-rq-prev><span class="ar">معاينة الطلب وتحميله</span><span class="fr">Aperçu et téléchargement</span></button><button class="btn btn-ink" type="submit"><span class="ar">إرسال الطلب إلى المكتب</span><span class="fr">Envoyer au bureau</span></button></div>
+          <div class="ok full" hidden></div>
+        </form>
+      </div>
+
       <div id="pLegal" role="tabpanel" aria-labelledby="tabLegal" class="svc" hidden>
         <div>
           <h3 class="p-h"><span class="ar">استشارة قانونية مجانية للمنخرطين</span><span class="fr">Conseil juridique gratuit pour les adhérents</span></h3>
@@ -1609,7 +1675,7 @@ dialog.srch::backdrop{background:rgb(20 5 12 / .5);backdrop-filter:blur(3px)}
             <li><span class="ar"><b>حوادث الشغل</b> والرخص المرضية والتقاعد.</span><span class="fr"><b>Accidents du travail</b>, congés maladie et retraite.</span></li>
           </ul>
         </div>
-        <form class="f" id="legalForm" novalidate>
+        <form class="f" id="legalForm" novalidate data-rq="legal">
           <h3><span class="ar">حجز موعد استشارة</span><span class="fr">Réserver un rendez-vous</span></h3>
           <div class="fld"><label for="ln"><span class="ar">الاسم الكامل</span><span class="fr">Nom complet</span> *</label><input id="ln" name="nom" required autocomplete="name"></div>
           <div class="fld"><label for="lph"><span class="ar">رقم الهاتف</span><span class="fr">Téléphone</span> *</label><input id="lph" name="telephone" type="tel" dir="ltr" required placeholder="06 XX XX XX XX" autocomplete="tel"></div>
@@ -1626,7 +1692,7 @@ dialog.srch::backdrop{background:rgb(20 5 12 / .5);backdrop-filter:blur(3px)}
           </div>
           <div class="fld full"><label for="lms"><span class="ar">باختصار، ما هي وضعيتك؟</span><span class="fr">En bref, votre situation</span></label><textarea id="lms" name="details"></textarea></div>
           <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
-          <div class="full f-end"><span class="note">🔒 <span class="ar">سرية تامة.</span><span class="fr">Strictement confidentiel.</span></span><button class="btn btn-ink" type="submit"><span class="ar">تأكيد الحجز</span><span class="fr">Confirmer</span></button></div>
+          <div class="full f-end"><span class="note">🔒 <span class="ar">سرية تامة.</span><span class="fr">Strictement confidentiel.</span></span><button class="btn btn-line" type="button" data-rq-prev><span class="ar">حمّل طلبك PDF</span><span class="fr">Ma demande en PDF</span></button><button class="btn btn-ink" type="submit"><span class="ar">تأكيد الحجز</span><span class="fr">Confirmer</span></button></div>
           <div class="ok full" hidden></div>
         </form>
       </div>
@@ -1757,6 +1823,23 @@ dialog.srch::backdrop{background:rgb(20 5 12 / .5);backdrop-filter:blur(3px)}
   <a href="#guide"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><span><span class="ar">دليل الأستاذ</span><span class="fr">Guide</span></span></a>
   <button type="button" id="mMenuBtn" aria-expanded="false" aria-controls="msheet"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span><span class="ar">المزيد</span><span class="fr">Plus</span></span></button>
 </nav>
+<dialog class="rq-dlg" id="reqDlg" aria-labelledby="rqTitle"><div class="rq-hd"><b id="rqTitle"></b><button type="button" class="rq-x" data-rq-close aria-label="إغلاق / Fermer">✕</button></div>
+<div class="rq-bd"><img id="rqImg" alt=""><div class="rq-act" id="rqAct">
+<button type="button" class="btn btn-ink" data-rq-do="send"><span class="ar">إرسال الطلب إلى المكتب</span><span class="fr">Envoyer au bureau</span></button>
+<button type="button" class="btn btn-line" data-rq-do="pdf"><span class="ar">تحميل PDF</span><span class="fr">Télécharger le PDF</span></button>
+<button type="button" class="btn btn-line" data-rq-do="jpg"><span class="ar">تحميل صورة</span><span class="fr">Télécharger l’image</span></button>
+<button type="button" class="btn btn-line" data-rq-do="print"><span class="ar">طباعة</span><span class="fr">Imprimer</span></button>
+<button type="button" class="btn btn-line" data-rq-do="mail"><span class="ar">إرسال عبر البريد</span><span class="fr">Par e-mail</span></button>
+<button type="button" class="btn btn-line" data-rq-do="share" hidden><span class="ar">مشاركة الملف</span><span class="fr">Partager le fichier</span></button>
+</div><p class="rq-hint" id="rqHint"></p></div></dialog>
+<dialog class="rq-dlg ml-dlg" id="mailDlg" aria-labelledby="mlTitle"><div class="rq-hd"><b id="mlTitle"><span class="ar">مراسلتنا عبر البريد</span><span class="fr">Nous écrire par e-mail</span></b><button type="button" class="rq-x" data-ml-close aria-label="إغلاق / Fermer">✕</button></div>
+<div class="rq-bd"><p class="ml-to">ugtm.fae.taounate@outlook.com</p><div class="ml-l">
+<a class="btn btn-line" data-ml="gmail" href="#" target="_blank" rel="noopener">Gmail</a>
+<a class="btn btn-line" data-ml="outlook" href="#" target="_blank" rel="noopener">Outlook / Hotmail</a>
+<a class="btn btn-line" data-ml="app" href="#"><span class="ar">تطبيق البريد في جهازي</span><span class="fr">Application e-mail de l’appareil</span></a>
+<button type="button" class="btn btn-line" data-ml="copy"><span class="ar">نسخ العنوان</span><span class="fr">Copier l’adresse</span></button>
+</div><p class="rq-hint" id="mlHint"></p></div></dialog>
+<img id="prtImg" alt="">
 <dialog class="cdlg" id="cardDlg" aria-label="بطاقة المنخرط"><div class="cd-in" id="cardIn"></div></dialog>
 <div class="msheet" id="msheet" hidden>
   <div class="msheet-bg" data-close></div>
@@ -2539,6 +2622,7 @@ dialog.srch::backdrop{background:rgb(20 5 12 / .5);backdrop-filter:blur(3px)}
   /* Membership + grievance forms → Formspree (same ID as the contact form, or set one per form) */
   var FORMS={join:'xbgylnze',griev:'xrpkbnod',legal:'',poll:''};  // join = انخراط; griev (شكاية سرية) has its own private form: never falls back to the contact form
   function mkRef(){var d=new Date(),p=function(n){return ('0'+n).slice(-2)};var c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r='';for(var i=0;i<4;i++)r+=c[Math.floor(Math.random()*c.length)];return 'FAE-'+String(d.getFullYear()).slice(2)+p(d.getMonth()+1)+p(d.getDate())+'-'+r}
+  window.faeMkRef=mkRef;
   function fsId(k){if(k==='griev')return FORMS.griev;return FORMS[k]||(typeof FORMSPREE_ID!=='undefined'?FORMSPREE_ID:'')}
   function wire(id,key,subject){var fm=document.getElementById(id),okEl=fm.querySelector('.ok'),btn=fm.querySelector('button[type=submit]');
     function m(ar,fr,bad){okEl.textContent=root.lang==='ar'?ar:fr;okEl.classList.toggle('bad',!!bad);okEl.hidden=false}
@@ -2547,22 +2631,24 @@ dialog.srch::backdrop{background:rgb(20 5 12 / .5);backdrop-filter:blur(3px)}
       var miss=[].slice.call(fm.querySelectorAll('[required]')).filter(function(x){return x.type==='checkbox'?!x.checked:!x.value.trim()});
       if(miss.length){miss[0].focus();m('المرجو ملء الخانات الإجبارية (*) والموافقة على الشروط.','Merci de remplir les champs obligatoires (*) et d\'accepter les conditions.',true);return}
       var fid=fsId(key);
-      var ref=(key==='griev'||key==='legal')?mkRef():'';
+      var ref=(key==='griev'||key==='legal'||key==='req')?(fm.dataset.ref||mkRef()):'';
+      var rq=(window.faeRq&&fm.dataset.rq)?faeRq.snap(fm,ref):null;
       if(!fid){m('نسخة تجريبية: لم يُرسَل الطلب بعد. بعد التفعيل سيصل مباشرة إلى بريد المكتب.','Prototype : rien n\'a été envoyé. Une fois activé, le formulaire arrivera dans la boîte du bureau.',true);if(ref)addRef(ref,true);return}
-      btn.disabled=true;var fd=new FormData(fm);fd.append('_subject',(fm.dataset.mtag||'')+subject+' · '+(fd.get('categorie')||fd.get('nom')||''));if(ref)fd.append('reference',ref);
+      btn.disabled=true;var fd=new FormData(fm);fd.append('_subject',(fm.dataset.mtag||'')+subject+' · '+(fd.get('categorie')||fd.get('nom')||''));if(ref)fd.append('reference',ref);if(rq)fd.append('رابط الطلب جاهزا للطباعة',rq.link);
       fetch('https://formspree.io/f/'+fid,{method:'POST',body:fd,headers:{'Accept':'application/json'}})
-        .then(function(r){if(!r.ok)throw 0;fm.reset();m('تم الإرسال بنجاح. سيتصل بك المكتب قريبًا.','Envoyé avec succès. Le bureau vous contactera bientôt.');if(ref)addRef(ref)})
+        .then(function(r){if(!r.ok)throw 0;fm.reset();delete fm.dataset.ref;m('تم الإرسال بنجاح. سيتصل بك المكتب قريبًا.','Envoyé avec succès. Le bureau vous contactera bientôt.');if(ref)addRef(ref);if(rq)faeRq.after(okEl,rq.o)})
         .catch(function(){m('تعذّر الإرسال. المرجو المحاولة لاحقًا أو مراسلتنا عبر البريد الإلكتروني.','Échec de l\'envoi. Réessayez plus tard ou écrivez-nous par e-mail.',true)})
         .then(function(){btn.disabled=false})})}
   wire('joinForm','join','طلب انخراط جديد');
   wire('grievForm','griev','شكاية سرية');
+  wire('reqForm','req','طلب تدخل نقابي');
   /* generic tabs */
   function tabset(pairs){pairs.forEach(function(p){var b=document.getElementById(p[0]);if(!b)return;b.addEventListener('click',function(){pairs.forEach(function(x){var on=x===p;var bx=document.getElementById(x[0]);if(!bx)return;bx.setAttribute('aria-selected',String(on));document.getElementById(x[1]).hidden=!on})})})}
-  tabset([['tabJoin','pJoin'],['tabGriev','pGriev'],['tabLegal','pLegal'],['tabContact','pContact']]);
+  tabset([['tabJoin','pJoin'],['tabGriev','pGriev'],['tabReq','pReq'],['tabLegal','pLegal'],['tabContact','pContact']]);
   tabset([['tabDocs','pDocs'],['tabCur','pCur'],['tabSch','pSch'],['tabExam','pExam'],['tabLinks','pLinks']]);
   tabset([['tabStm','pStm'],['tabRep','pRep']]);
   /* links that open a specific services tab and jump to its form */
-  (function(){var SL={adhesion:'tabJoin',chikaya:'tabGriev',istichara:'tabLegal',contact:'tabContact'};
+  (function(){var SL={adhesion:'tabJoin',chikaya:'tabGriev',talab:'tabReq',istichara:'tabLegal',contact:'tabContact'};
     function go(id,smooth){var b=document.getElementById(id);if(!b)return;b.click();var p=document.getElementById(b.getAttribute('aria-controls'));var f=p&&p.querySelector('form');(f||document.getElementById('services')).scrollIntoView({behavior:smooth?'smooth':'auto',block:'start'})}
     document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-tab]');if(!a)return;e.preventDefault();go(a.dataset.tab,true);try{history.replaceState(null,'','#'+a.dataset.slug)}catch(_){}});
     var h=location.hash.slice(1);if(SL[h])setTimeout(function(){go(SL[h],false)},60);
@@ -2690,6 +2776,133 @@ dialog.srch::backdrop{background:rgb(20 5 12 / .5);backdrop-filter:blur(3px)}
       return '<input type="radio" name="date_souhaitee" id="ls'+j+'" value="'+v+'"'+((cur?cur===v:j===0)?' checked':'')+'><label for="ls'+j+'">'+lab+'</label>'}).join('')}
   slots();onLang(slots);
   wire('legalForm','legal','طلب استشارة قانونية');
+  /* ===== Smart requests (طلب تدخل نقابي، انخراط، استشارة) — 2026-12-12، طلب المستخدم =====
+     The member fills a form once and gets a ready letter (union letterhead, after the office's one-page model): preview, PDF, JPG, print,
+     e-mail, phone share, or one-tap send to the office (Formspree, with a #talab= link that rebuilds the same letter for the office to print).
+     Drawn on a <canvas> (Arabic shaping is right there), wrapped in a one-page A4 PDF written by hand (no library).
+     شكاية سرية: NO letter, no file (user 2026-12-12). تواصل معنا: no letter either. */
+  window.faeRq=(function(){
+    var EM='ugtm.fae.taounate@outlook.com',MIN='وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل';
+    var K='"Noto Kufi Arabic","IBM Plex Sans Arabic",Tahoma,sans-serif',A='Amiri,"Times New Roman",serif',B='#7A1145',G='#E2A72B',INK='#2B1320';
+    var W=1654,H=2339,M=150;
+    var dlg=document.getElementById('reqDlg'),img=document.getElementById('rqImg'),hint=document.getElementById('rqHint'),ttl=document.getElementById('rqTitle');
+    var mdlg=document.getElementById('mailDlg'),mhint=document.getElementById('mlHint');
+    var cur=null,emb=new Image();emb.src='assets/emblem.png';
+    function Lg(a,f){return root.lang==='fr'?f:a}
+    function ar(v){return String(v||'').split(' / ')[0].trim()}
+    function dmy(d){d=d||new Date();var p=function(n){return ('0'+n).slice(-2)};return p(d.getDate())+'/'+p(d.getMonth()+1)+'/'+d.getFullYear()}
+    function enc(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+    function dec(s){try{s=s.replace(/-/g,'+').replace(/_/g,'/');return JSON.parse(decodeURIComponent(escape(atob(s))))}catch(e){return null}}
+    function link(o){return location.origin+location.pathname+'#talab='+enc(o)}
+    function snap(fm,ref){var f=new FormData(fm),g=function(k){return (f.get(k)||'').toString().trim()},k=fm.dataset.rq,o={k:k,ref:ref||'',d:dmy(),nom:g('nom'),tel:g('telephone')};
+      if(k==='req'){o.to=g('destinataire')||'union';o.cin=g('cin');o.cadre=g('cadre');o.ppr=g('ppr');o.work=g('travail');o.nat=g('nature')||'الإدارية';o.obj=g('objet');o.det=g('details')}
+      else if(k==='join'){o.cin=g('cin');o.ppr=g('ppr');o.cadre=ar(g('cadre'));o.work=[g('etablissement'),g('commune')].filter(Boolean).join('، ')}
+      else if(k==='legal'){o.suj=ar(g('sujet'));o.mode=ar(g('mode'));var ds=g('date_souhaitee');if(ds){var q=ds.split('-');o.when=q[2]+'/'+q[1]+'/'+q[0]}o.num=g('numero_adherent');o.det=g('details')}
+      return {o:o,link:link(o)}}
+    function letter(o){var dir=o.k==='req'&&o.to==='direction',t={union:!dir};
+      t.from=[['من: الأستاذ(ة):',o.nom]];
+      if(o.k!=='legal'){t.from.push(['رقم البطاقة الوطنية للتعريف:',o.cin],['الإطار والدرجة:',o.cadre],['رقم التأجير:',o.ppr],['مقر العمل:',o.work?o.work+' - تاونات':''])}
+      else if(o.num)t.from.push(['رقم المنخرط:',o.num]);
+      t.from.push(['رقم الهاتف:',o.tel]);
+      t.to=dir?['إلى السيد المدير الإقليمي ل'+MIN+' بتاونات','تحت إشراف السيد(ة) مدير(ة) المؤسسة']:['إلى السيد الكاتب الإقليمي للجامعة الحرة للتعليم','بإقليم تاونات'];
+      var S='سلام تام بوجود مولانا الإمام،',E='والسلام.';
+      if(o.k==='req'&&!dir){t.title='طلب تدخل نقابي';t.subj='طلب التدخل بخصوص '+o.obj;t.body=[S,
+        'وبعد، يشرفني أن أتقدم إلى سيادتكم بهذا الطلب، راجيا منكم التفضل بالتدخل لدى المصالح المختصة بالمديرية الإقليمية ل'+MIN+' بتاونات، قصد تسوية وضعيتي '+o.nat+' المتعلقة بموضوع: '+o.obj+'.',
+        'وأحيطكم علما، السيد الكاتب الإقليمي، بتفاصيل هذا الملف: '+o.det,
+        'لذا، ألتمس منكم الترافع في هذا الملف وتتبعه مع الجهات الإدارية المعنية، قصد إنصافي وتسوية وضعيتي في أقرب الآجال.',
+        'وفي انتظار تدخلكم الإيجابي، تقبلوا فائق التقدير والاحترام.',E]}
+      else if(dir){t.title='طلب إداري';t.subj='طلب تسوية وضعيتي '+o.nat+' بخصوص '+o.obj;t.body=[S,
+        'وبعد، يشرفني أن ألتمس من سيادتكم التفضل بتسوية وضعيتي '+o.nat+' المتعلقة بموضوع: '+o.obj+'.',
+        'وأحيطكم علما، السيد المدير الإقليمي، بتفاصيل هذا الملف: '+o.det,
+        'لذا، ألتمس منكم التفضل بإعطاء تعليماتكم إلى المصالح المختصة قصد معالجة هذا الملف وإنصافي في أقرب الآجال.',
+        'وتقبلوا، السيد المدير الإقليمي، فائق التقدير والاحترام.',E];t.copy='نسخة إلى: الكاتب الإقليمي للجامعة الحرة للتعليم بتاونات، للتتبع.'}
+      else if(o.k==='join'){t.title='طلب انخراط';t.subj='طلب انخراط في الجامعة الحرة للتعليم';t.body=[S,
+        'وبعد، يشرفني أن أتقدم إلى سيادتكم بطلب الانخراط في الجامعة الحرة للتعليم، المنضوية تحت لواء الاتحاد العام للشغالين بالمغرب، إيمانا مني بدورها في الدفاع عن حقوق نساء ورجال التعليم ومكتسباتهم.',
+        'وألتزم بأداء واجب الانخراط السنوي، المحدد في 100 درهم، نقدا بمقر المكتب الإقليمي مقابل وصل.',
+        'وفي انتظار قبول طلبي، تقبلوا فائق التقدير والاحترام.',E]}
+      else{t.title='طلب استشارة قانونية';t.subj='طلب استشارة قانونية بخصوص: '+(o.suj||'');t.body=[S,
+        'وبعد، يشرفني أن ألتمس من سيادتكم تخصيص موعد لاستشارة قانونية '+(/هاتف/.test(o.mode||'')?'عبر مكالمة هاتفية':'حضوريا بمقر المكتب الإقليمي')+(o.when?'، يوم '+o.when+' إن أمكن،':'')+' بخصوص: '+(o.suj||'')+'.'].concat(o.det?['وأحيطكم علما بأن وضعيتي كالتالي: '+o.det]:[]).concat(['وتقبلوا فائق التقدير والاحترام.',E])}
+      t.file=t.title+' - '+(o.nom||'').replace(/[\\\/:*?"<>|]/g,'').trim();
+      return t}
+    function wrap(c,txt,w){var out=[],line='';String(txt).split(/\s+/).forEach(function(wd){if(!wd)return;var tr=line?line+' '+wd:wd;if(c.measureText(tr).width>w&&line){out.push(line);line=wd}else line=tr});if(line)out.push(line);return out}
+    function draw(o){var t=letter(o),cv=document.createElement('canvas');cv.width=W;cv.height=H;var c=cv.getContext('2d');
+      function paint(sc){c.setTransform(1,0,0,1,0,0);c.fillStyle='#fff';c.fillRect(0,0,W,H);c.direction='rtl';c.textBaseline='alphabetic';var R=W-M,y;
+        function tx(s,x,yy,font,col,al){c.font=font;c.fillStyle=col||INK;c.textAlign=al||'right';c.fillText(s,x,yy)}
+        if(t.union){c.fillStyle=B;c.fillRect(0,0,W,20);c.fillStyle=G;c.fillRect(0,20,W,6);
+          if(emb.complete&&emb.naturalWidth){var es=200;c.drawImage(emb,W/2-es/2,62,es,es*emb.naturalHeight/emb.naturalWidth)}
+          tx('الجامعة الحرة للتعليم',R,118,'800 50px '+K,B);tx('الاتحاد العام للشغالين بالمغرب U.G.T.M',R,172,'600 27px '+K,INK);
+          tx('المكتب الإقليمي بتاونات',R,226,'700 35px '+K,B);tx('جهة فاس - مكناس',R,274,'600 27px '+K,INK);
+          tx('تاونات في: '+o.d,M,150,'600 30px '+K,INK,'left');if(o.ref)tx('رقم الطلب: '+o.ref,M,200,'500 24px '+K,'#6d5562','left');
+          c.fillStyle=G;c.fillRect(M,318,W-2*M,3);c.save();c.translate(W/2,319.5);c.rotate(Math.PI/4);c.fillRect(-9,-9,18,18);c.restore();y=400}
+        else{c.fillStyle='#BBB';c.fillRect(M,70,W-2*M,2);tx('تاونات في: '+o.d,M,140,'600 30px '+K,INK,'left');y=140}
+        var lh=60*sc;t.from.forEach(function(r){c.font='700 '+Math.round(30*sc)+'px '+K;var lw=c.measureText(r[0]).width;tx(r[0],R,y,c.font,B);
+          if(r[1]){tx(r[1],R-lw-14,y,'700 '+Math.round(34*sc)+'px '+A,INK)}else{c.font='400 30px '+A;var dots='',dw=R-lw-14-(M+420);while(c.measureText(dots+'.').width<dw)dots+='.';tx(dots,R-lw-14,y,c.font,'#999')}
+          y+=lh});
+        y+=24*sc;t.to.forEach(function(l,i){c.font=(i===t.to.length-1&&!t.union?'600 ':'800 ')+Math.round(34*sc)+'px '+K;wrap(c,l,W-2*M-200).forEach(function(x){tx(x,W/2,y,c.font,i===t.to.length-1&&!t.union?INK:B,'center');y+=54*sc})});
+        y+=34*sc;c.font='800 '+Math.round(34*sc)+'px '+K;var sl=c.measureText('الموضوع: ').width;tx('الموضوع:',R,y,c.font,B);
+        c.font='700 '+Math.round(36*sc)+'px '+A;wrap(c,t.subj,W-2*M-sl-10).forEach(function(x,i){tx(x,R-sl-6,y,c.font,INK);y+=58*sc});
+        c.fillStyle=G;c.fillRect(R-sl+20,y-36*sc,sl-20,2);
+        y+=28*sc;var bf='400 '+Math.round(38*sc)+'px '+A,bl=68*sc;
+        t.body.forEach(function(p,i){var center=(i===0||i===t.body.length-1);c.font=(center?'700 ':'400 ')+Math.round(38*sc)+'px '+A;
+          wrap(c,p,W-2*M).forEach(function(x){tx(x,center?W/2:R,y,c.font,INK,center?'center':'right');y+=bl});y+=18*sc});
+        var sx=M+260;y+=10*sc;tx('الإمضاء:',sx,y,'800 '+Math.round(32*sc)+'px '+K,B,'center');y+=56*sc;if(o.nom)tx(o.nom,sx,y,'700 '+Math.round(32*sc)+'px '+A,INK,'center');y+=40*sc;
+        if(t.copy){y+=70*sc;tx(t.copy,R,y,'600 '+Math.round(26*sc)+'px '+K,'#5a4450');y+=20}
+        c.fillStyle='#E7D3DD';c.fillRect(M,H-120,W-2*M,2);
+        tx((o.ref?'رقم الطلب '+o.ref+'  ·  ':'')+'نموذج من موقع الجامعة الحرة للتعليم بتاونات  ·  ugtm-fae-taounate.org',W/2,H-78,'500 22px '+K,'#8a7480','center');
+        return y}
+      var sc=1,y=paint(sc);while(y>H-150&&sc>.62){sc-=.06;y=paint(sc)}return {cv:cv,t:t}}
+    function pdfBlob(jpg,w,h,title){var te=new TextEncoder(),parts=[],off=0,offs=[];
+      function add(x){var b=typeof x==='string'?te.encode(x):x;parts.push(b);off+=b.length}
+      function obj(n,str){offs[n]=off;add(n+' 0 obj\n'+str+'\nendobj\n')}
+      function hex(s){var r='FEFF';for(var i=0;i<s.length;i++)r+=('000'+s.charCodeAt(i).toString(16)).slice(-4).toUpperCase();return '<'+r+'>'}
+      var cs='q 595.28 0 0 841.89 0 0 cm /Im0 Do Q';
+      add('%PDF-1.4\n');obj(1,'<</Type/Catalog/Pages 2 0 R>>');obj(2,'<</Type/Pages/Kids[3 0 R]/Count 1>>');
+      obj(3,'<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</XObject<</Im0 4 0 R>>>>/Contents 5 0 R>>');
+      offs[4]=off;add('4 0 obj\n<</Type/XObject/Subtype/Image/Width '+w+'/Height '+h+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length '+jpg.length+'>>\nstream\n');add(jpg);add('\nendstream\nendobj\n');
+      obj(5,'<</Length '+cs.length+'>>\nstream\n'+cs+'\nendstream');obj(6,'<</Title '+hex(title)+'/Producer (FAE Taounate)>>');
+      var xo=off,x='xref\n0 7\n0000000000 65535 f \n';for(var i=1;i<=6;i++)x+=('000000000'+offs[i]).slice(-10)+' 00000 n \n';
+      add(x+'trailer\n<</Size 7/Root 1 0 R/Info 6 0 R>>\nstartxref\n'+xo+'\n%%EOF\n');return new Blob(parts,{type:'application/pdf'})}
+    function fonts(){if(!document.fonts||!document.fonts.load)return Promise.resolve();return Promise.all(['800 50px "Noto Kufi Arabic"','600 30px "Noto Kufi Arabic"','400 38px Amiri','700 38px Amiri'].map(function(f){return document.fonts.load(f,'الجامعة الحرة للتعليم U.G.T.M 0123').catch(function(){})})).then(function(){return new Promise(function(r){if(emb.complete)r();else{emb.onload=emb.onerror=r}})})}
+    function dl(blob,name){var a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove()},4000)}
+    function open(o,fm){hint.textContent=Lg('جاري تحضير الطلب…','Préparation…');ttl.textContent='';img.removeAttribute('src');
+      if(dlg.showModal&&!dlg.open)dlg.showModal();else dlg.setAttribute('open','');
+      fonts().then(function(){var r=draw(o);r.cv.toBlob(function(jb){jb.arrayBuffer().then(function(ab){
+        var jpg=new Uint8Array(ab),pdf=pdfBlob(jpg,W,H,r.t.title+' - '+(o.nom||''));cur={o:o,fm:fm,t:r.t,jpg:jb,pdf:pdf,url:URL.createObjectURL(jb)};
+        img.src=cur.url;ttl.textContent=r.t.title+(o.nom?' · '+o.nom:'');hint.textContent=fm?Lg('راجع الطلب، ثم أرسله إلى المكتب أو حمّله. للمديرية: اطبعه ووقّعه.','Vérifiez la demande, puis envoyez-la au bureau ou téléchargez-la.'):Lg('نسخة الطلب كما أرسلها صاحبه.','Copie de la demande telle qu’envoyée.');
+        dlg.querySelector('[data-rq-do="send"]').hidden=!fm;
+        var sh=dlg.querySelector('[data-rq-do="share"]'),file=null;try{file=new File([pdf],r.t.file+'.pdf',{type:'application/pdf'})}catch(e){}
+        sh.hidden=!(file&&navigator.canShare&&navigator.canShare({files:[file]}));cur.file=file;
+        if(window.faeEv)faeEv('طلب/معاينة/'+o.k)})},'image/jpeg',.9)})}
+    function check(fm){var miss=[].slice.call(fm.querySelectorAll('[required]')).filter(function(x){return x.type!=='checkbox'&&!x.value.trim()});
+      if(miss.length){miss[0].focus();var ok=fm.querySelector('.ok');if(ok){ok.textContent=Lg('المرجو ملء الخانات الإجبارية (*) أولا.','Merci de remplir d’abord les champs obligatoires (*).');ok.classList.add('bad');ok.hidden=false}return false}return true}
+    function bodyText(t,o){return [t.to.join('\n'),'','الموضوع: '+t.subj,''].concat(t.body).concat(['','الاسم: '+(o.nom||''),'الهاتف: '+(o.tel||''),o.ref?'رقم الطلب: '+o.ref:'']).join('\n')}
+    function mail(subj,body){var q=function(k,v){return k+'='+encodeURIComponent(v||'')};
+      mdlg.querySelector('[data-ml="gmail"]').href='https://mail.google.com/mail/?view=cm&fs=1&'+q('to',EM)+'&'+q('su',subj)+'&'+q('body',body);
+      mdlg.querySelector('[data-ml="outlook"]').href='https://outlook.live.com/mail/0/deeplink/compose?'+q('to',EM)+'&'+q('subject',subj)+'&'+q('body',body);
+      mdlg.querySelector('[data-ml="app"]').href='mailto:'+EM+(subj||body?'?'+q('subject',subj)+'&'+q('body',body):'');
+      mhint.textContent=body?Lg('حمّل ملف PDF أولا ثم أرفقه بالرسالة.','Téléchargez d’abord le PDF, puis joignez-le au message.'):'';
+      if(mdlg.showModal&&!mdlg.open)mdlg.showModal();else mdlg.setAttribute('open','')}
+    function closeD(d){if(d.close)d.close();else d.removeAttribute('open')}
+    document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-rq-prev],[data-rq-do],[data-rq-close],[data-ml-close],[data-ml],[data-link="email"]');if(!b)return;
+      if(b.hasAttribute('data-link')){e.preventDefault();mail('','');return}
+      if(b.hasAttribute('data-rq-prev')){var fm=b.closest('form');if(!check(fm))return;if(!fm.dataset.ref)fm.dataset.ref=window.faeMkRef?faeMkRef():'';open(snap(fm,fm.dataset.ref).o,fm);return}
+      if(b.hasAttribute('data-rq-close')){closeD(dlg);return}
+      if(b.hasAttribute('data-ml-close')){closeD(mdlg);return}
+      var ml=b.dataset.ml;if(ml){if(ml==='copy'){e.preventDefault();(navigator.clipboard?navigator.clipboard.writeText(EM):Promise.reject()).then(function(){mhint.textContent=Lg('تم نسخ العنوان.','Adresse copiée.')},function(){mhint.textContent=EM})}
+        else if(ml!=='app'&&window.faeOpenOut){e.preventDefault();faeOpenOut(b.href)}return}
+      if(!cur)return;var d=b.dataset.rqDo;
+      if(d==='pdf'){dl(cur.pdf,cur.t.file+'.pdf');if(window.faeEv)faeEv('طلب/PDF/'+cur.o.k)}
+      else if(d==='jpg'){dl(cur.jpg,cur.t.file+'.jpg')}
+      else if(d==='print'){var pi=document.getElementById('prtImg');pi.onload=function(){root.classList.add('prt');setTimeout(function(){window.print();setTimeout(function(){root.classList.remove('prt')},400)},50)};pi.src=cur.url}
+      else if(d==='mail'){mail(cur.t.subj,bodyText(cur.t,cur.o))}
+      else if(d==='share'&&cur.file){navigator.share({files:[cur.file],title:cur.t.title}).catch(function(){})}
+      else if(d==='send'&&cur.fm){var f=cur.fm;closeD(dlg);if(f.requestSubmit)f.requestSubmit();else f.dispatchEvent(new Event('submit',{cancelable:true}));f.scrollIntoView({block:'end',behavior:'smooth'})}});
+    window.addEventListener('afterprint',function(){root.classList.remove('prt')});
+    function route(){var h=location.hash;if(h.indexOf('#talab=')!==0)return;var o=dec(h.slice(7));if(o)open(o,null)}
+    setTimeout(route,300);window.addEventListener('hashchange',route);
+    function after(okEl,o){var b=document.createElement('button');b.type='button';b.className='btn btn-line btn-sm';b.style.marginTop='.5rem';b.textContent=Lg('حمّل نسختك من الطلب (PDF)','Télécharger votre demande (PDF)');b.addEventListener('click',function(){open(o,null)});okEl.appendChild(document.createElement('br'));okEl.appendChild(b)}
+    return {snap:snap,open:open,after:after}
+  })();
 
   /* ----- 6. Members' poll ----- */
   var POLL={id:'2026-12-trial', trial:true /* true = trial poll: "تجريبي مؤقت" note shown, voting ON (user 2026-12-09). For a real poll: new id + trial:false */, q:{ar:'ما هو الملف الذي تريد أن يعطيه المكتب الأولوية هذا الموسم؟',fr:'Quel dossier le bureau doit-il prioriser cette saison ?'},
