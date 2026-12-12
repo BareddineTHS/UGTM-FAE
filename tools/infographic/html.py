@@ -123,7 +123,7 @@ h1{{font-family:'Noto Kufi Arabic';font-weight:800;font-size:35px;line-height:1.
 <section class="top"><div class="intro">{intro}{note}</div><div class="stats">{stats}</div></section>
 <div class="sec"><h2><i></i>{e(spec.get("section", "التوضيحات والمعطيات"))}<i></i></h2></div>
 <main class="grid" data-cols="{cols}">{cards}</main>
-<footer class="ft"><div class="slo">معا من أجل مدرسة عمومية ذات جودة، ومن أجل كرامة نساء ورجال التعليم</div><div class="fo">الجامعة الحرة للتعليم · المكتب الإقليمي بتاونات</div></footer>
+<footer class="ft"><div class="slo">معا من أجل مدرسة عمومية ذات جودة، ومن أجل كرامة نساء ورجال التعل<span style="font-feature-settings:'curs' 0">ي</span>م</div><div class="fo">الجامعة الحرة للتعليم · المكتب الإقليمي بتاونات</div></footer>
 <div class="tri"><i></i><i></i><i></i></div>
 <script>
 // split the cards into {{cols}} columns, keeping their order (right column first), with the most even heights
