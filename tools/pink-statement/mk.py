@@ -4,6 +4,7 @@ b64=lambda f,m='image/png':'data:'+m+';base64,'+base64.b64encode(open(f,'rb').re
 import os as _os;_D=_os.path.dirname(_os.path.abspath(__file__))
 emb=b64(_os.path.join(_D,'emblem.png'));crowd=b64(_os.path.join(_D,'crowd.png'))
 e=html.escape
+# spec: see tad.json; optional "format":"phone" = 9:16 phone-screen page for short bulletins (see the end of this file)
 def rich(t):  # **x** -> highlighted
   p=e(t).split('**');return ''.join(f'<b class="hl">{x}</b>' if i%2 else x for i,x in enumerate(p))
 w1,w2=spec['title']
@@ -74,4 +75,21 @@ html{{overflow:hidden}}body{{margin:0;width:1440px;overflow:hidden;font-family:C
 <div class="ft"><img class="crowd" src="{crowd}" alt="">
 <div class="band">عاشت الشغيلة التعليمية موحّدة ومناضلة<br>عاشت الجامعة الحرة للتعليم وفية لمبادئها</div></div>
 </body></html>'''
+# "format":"phone" (2026-12-12, user: a short bulletin should fit the phone screen): 9:16 page (1080x1920 CSS, shot at 1.5x),
+# same theme; the text size adapts to the length (bigger for short texts) so the page stays one phone screen.
+if spec.get('format')=='phone':
+  PH='''<style>
+body{width:1080px;min-height:1920px;display:flex;flex-direction:column;--s:1.3}
+.pg{flex:1;display:flex;flex-direction:column;justify-content:center;padding:34px 46px 0}
+.hd{grid-template-columns:150px 1fr 120px}.logo img{width:130px;height:130px}.logo div{font-size:16px}
+.org .a{font-size:24px}.org .b{font-size:50px}.org .c{font-size:28px}
+.strokes{gap:16px;padding-inline-start:6px}.strokes i{height:8px;max-width:110px}
+.rib{height:100px;margin-top:18px}.rib .tail{top:18px;height:78px;width:48px}.rib h1{font-size:58px}
+.date{font-size:calc(22px*var(--s));margin:22px 10px 8px 0}.sub{font-size:calc(26px*var(--s))}.note{font-size:calc(17px*var(--s))}
+.intro{font-size:calc(23px*var(--s))}.box li{font-size:calc(22px*var(--s))}.pill{font-size:calc(22px*var(--s))}
+.row p{font-size:calc(22px*var(--s))}.row .n{width:calc(46px*var(--s));height:calc(46px*var(--s));font-size:calc(22px*var(--s))}
+.close{gap:20px;margin:26px 0 30px}.close p{font-size:calc(23px*var(--s))}.sign{font-size:calc(20px*var(--s))}.sign b{font-size:calc(28px*var(--s))}.seal{width:130px;height:130px}
+.ft{padding:0 30px 50px}.ft .band{font-size:25px;padding:16px 14px 44px}.ft .crowd{width:1080px;height:92px}
+</style><script>addEventListener('load',function(){document.fonts.ready.then(function(){var s=1.3;while(document.body.scrollHeight>1920&&s>.78){s-=.03;document.body.style.setProperty('--s',s)}document.body.dataset.fit=document.body.scrollHeight<=1920?'ok':'long'})})</script>'''
+  doc=doc.replace('</head>',PH+'</head>',1)
 open(out,'w',encoding='utf-8').write(doc);print('ok')
